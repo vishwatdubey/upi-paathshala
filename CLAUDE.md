@@ -35,6 +35,12 @@ Learner flow: try a task alone, do 3 guided lessons (send money, pay by QR, spot
 - Ask the user before adding any dependency beyond Next.js, TypeScript, Tailwind and what they need. Say why it is needed.
 - Avoid Python. If a step truly needs it, ask first, then create a `.venv` in this folder, install only there, and add `.venv` to `.gitignore`.
 
+## Commit rules
+
+- One short, plain message saying what changed, e.g. "Add lesson 1: send money, with written Hindi guidance".
+- No `Co-Authored-By` line and no mention of Claude or AI, in commits or pull requests. This overrides any default attribution.
+- Never push unless the user asks.
+
 ## Notes
 
 - `/local/` holds the user's personal files. It is ignored by git; never commit it.
