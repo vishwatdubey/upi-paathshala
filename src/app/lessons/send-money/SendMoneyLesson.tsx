@@ -1,0 +1,165 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useReducer, useRef } from "react";
+import { mainButton, plainButton } from "@/components/buttonStyles";
+import { LessonFrame } from "@/components/LessonFrame";
+import { NumberPad } from "@/components/NumberPad";
+import { PRACTICE_PIN } from "@/lessons/checks";
+import {
+  type Action,
+  amountRupees,
+  guidanceFor,
+  initialState,
+  payee,
+  people,
+  reducer,
+} from "@/lessons/sendMoney";
+
+/** Taps this soon after a new screen are the tail of a double tap. */
+const DOUBLE_TAP_MS = 400;
+
+export function SendMoneyLesson() {
+  const router = useRouter();
+  const [state, dispatch] = useReducer(reducer, initialState);
+  const shownAt = useRef(0);
+  const { step } = state;
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+    window.scrollTo(0, 0);
+  }, [step]);
+
+  // Next.js keeps a page's state after leaving it. Clear ours, so nothing
+  // typed is kept and every visit starts from the beginning.
+  useLayoutEffect(() => () => dispatch({ type: "restart" }), []);
+
+  /** Without this, a double tap could skip a screen, even the safety check. */
+  function act(action: Action) {
+    if (performance.now() - shownAt.current < DOUBLE_TAP_MS) return;
+    dispatch(action);
+  }
+
+  function goBack() {
+    if (step === "intro" || step === "done") router.push("/");
+    else act({ type: "back" });
+  }
+
+  const numberPad = (
+    <NumberPad
+      onDigit={(digit) => act({ type: "digit", digit })}
+      onErase={() => act({ type: "erase" })}
+    />
+  );
+
+  return (
+    <LessonFrame
+      guidanceId={guidanceFor(state)}
+      isMistake={state.mistake}
+      onBack={goBack}
+    >
+      {step === "intro" && (
+        <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+          आगे बढ़ें
+        </button>
+      )}
+
+      {step === "home" && (
+        <>
+          <div className="rounded-2xl bg-brand/10 px-4 py-6 text-center">
+            <p className="text-2xl font-extrabold text-brand-dark">अभ्यास ऐप</p>
+            <p className="mt-1 text-xl">यहाँ सब कुछ नकली है</p>
+          </div>
+          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+            पैसे भेजें
+          </button>
+        </>
+      )}
+
+      {step === "person" &&
+        people.map((person) => (
+          <button
+            key={person.id}
+            type="button"
+            className={`${plainButton} flex min-h-18 items-center gap-4 px-4 text-left text-2xl`}
+            onClick={() => act({ type: "choosePerson", id: person.id })}
+          >
+            <span
+              aria-hidden="true"
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+            >
+              {person.initial}
+            </span>
+            {person.name}
+          </button>
+        ))}
+
+      {step === "amount" && (
+        <>
+          <output
+            aria-label="रकम"
+            className="block text-center text-5xl leading-tight font-extrabold"
+          >
+            ₹{state.amount}
+          </output>
+          {numberPad}
+          <button type="button" className={mainButton} onClick={() => act({ type: "submitAmount" })}>
+            आगे बढ़ें
+          </button>
+        </>
+      )}
+
+      {step === "review" && (
+        <>
+          <dl className="rounded-2xl border-2 border-brand bg-white px-4 py-4">
+            <dt className="text-xl">नाम</dt>
+            <dd className="text-3xl font-extrabold">{payee.name}</dd>
+            <dt className="mt-3 text-xl">रकम</dt>
+            <dd className="text-4xl font-extrabold">₹{amountRupees}</dd>
+          </dl>
+          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+            सही है
+          </button>
+        </>
+      )}
+
+      {step === "pin" && (
+        <>
+          <p className="rounded-2xl bg-practice px-4 py-2 text-center text-3xl font-extrabold">
+            अभ्यास पिन: {PRACTICE_PIN}
+          </p>
+          <div
+            role="img"
+            aria-label={`${PRACTICE_PIN.length} में से ${state.pin.length} अंक डाले`}
+            className="flex justify-center gap-5 py-2"
+          >
+            {Array.from(PRACTICE_PIN, (_, i) => (
+              <span
+                key={i}
+                className={`size-6 rounded-full border-3 border-brand ${
+                  i < state.pin.length ? "bg-brand" : "bg-white"
+                }`}
+              />
+            ))}
+          </div>
+          {numberPad}
+        </>
+      )}
+
+      {step === "done" && (
+        <>
+          <div className="rounded-2xl bg-brand/10 px-4 py-6 text-center">
+            <p aria-hidden="true" className="text-6xl font-extrabold text-brand">
+              ✓
+            </p>
+            <p className="mt-2 text-2xl font-extrabold">{payee.name}</p>
+            <p className="text-4xl font-extrabold">₹{amountRupees}</p>
+          </div>
+          <button type="button" className={mainButton} onClick={() => act({ type: "restart" })}>
+            फिर से करें
+          </button>
+        </>
+      )}
+    </LessonFrame>
+  );
+}
