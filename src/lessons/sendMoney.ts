@@ -46,7 +46,7 @@ export type Action =
   | { type: "digit"; digit: string }
   | { type: "erase" }
   | { type: "submitAmount" }
-  | { type: "back" }
+  | { type: "backTo"; stepIndex: number }
   | { type: "restart" };
 
 export const initialState: State = {
@@ -56,14 +56,18 @@ export const initialState: State = {
   mistake: false,
 };
 
-function move(state: State, by: 1 | -1): State {
-  const step = steps[steps.indexOf(state.step) + by] ?? state.step;
+export function stepIndexOf(state: State): number {
+  return steps.indexOf(state.step);
+}
+
+function goTo(state: State, stepIndex: number): State {
+  const step = steps[stepIndex] ?? state.step;
   return { ...state, step, pin: "", mistake: false };
 }
 
 /** Moves on if the try was right; otherwise stays and shows the mistake line. */
 function answer(state: State, right: boolean): State {
-  return right ? move(state, 1) : { ...state, pin: "", mistake: true };
+  return right ? goTo(state, stepIndexOf(state) + 1) : { ...state, pin: "", mistake: true };
 }
 
 function typeDigit(state: State, digit: string): State {
@@ -85,7 +89,7 @@ export function reducer(state: State, action: Action): State {
     case "next":
       // Steps with something to check can only be passed by a right answer.
       return ["intro", "home", "review"].includes(state.step)
-        ? move(state, 1)
+        ? goTo(state, stepIndexOf(state) + 1)
         : state;
     case "choosePerson":
       return state.step === "person"
@@ -102,8 +106,11 @@ export function reducer(state: State, action: Action): State {
       return state.step === "amount"
         ? answer(state, isRightAmount(state.amount, amountRupees))
         : state;
-    case "back":
-      return move(state, -1);
+    case "backTo":
+      // Only ever backwards, so it cannot be used to pass a check.
+      return action.stepIndex < stepIndexOf(state)
+        ? goTo(state, action.stepIndex)
+        : state;
     case "restart":
       return initialState;
   }

@@ -21,16 +21,23 @@ Read this first. Update it after each step.
 - Next.js keeps page state after leaving, so the lesson clears itself on exit. New lessons must do the same.
 - Taps within 0.4 seconds of a new screen are ignored, so a double tap cannot skip the name and amount check.
 - Tested in headless Chrome at 360px wide: correct path, all three mistakes, back, restart, button heights.
+- The user tested it by hand: the correct path and wrong name, amount and PIN all worked.
+
+### Step 3, part A: Back button and small screens
+- `src/lessons/useStepHistory.ts`: the phone's own back button goes back one step. Reuse for lessons 2 and 3.
+- The browser's forward button or a reload cannot skip a check. Back from the first screen leaves the lesson.
+- All lesson 1 screens fit 360x640 without scrolling, with buttons at least 56px tall.
+- The empty space kept for the help button was removed to fit. Its place beside the back button is free.
+- Tested in headless Chrome at 360x640: every screen's size, back, forward, reload, restart.
 
 ## Known limits
 
-- The phone's own back button leaves the lesson; the on-screen back button goes back one step.
-- On short phones the amount and PIN screens need a little scrolling.
+- On the last screen, the phone's back button returns to the PIN screen; the on-screen one goes home.
 - Not tested on a real phone or with a screen reader.
 
 ## Next
 
-- Wait for the user's next step. Likely: lesson 2, "pay by QR".
+- Step 3, parts B and C: add a Hindi voice to lesson 1.
 
 ## Not started
 

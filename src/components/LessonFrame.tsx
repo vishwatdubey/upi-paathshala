@@ -15,7 +15,7 @@ export function LessonFrame({
   children: ReactNode;
 }) {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-3 px-4 pt-3">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 py-2">
       <button
         type="button"
         onClick={onBack}
@@ -26,19 +26,16 @@ export function LessonFrame({
 
       <div
         aria-live="polite"
-        className={`flex min-h-44 items-center rounded-2xl border-2 px-4 py-3 ${
+        className={`flex min-h-32 items-center rounded-2xl border-2 px-3 py-1 ${
           isMistake ? "border-practice bg-practice/30" : "border-brand/20 bg-white"
         }`}
       >
-        <p data-guidance-id={guidanceId} className="text-[1.375rem] leading-normal font-semibold">
+        <p data-guidance-id={guidanceId} className="text-[1.375rem] leading-snug font-semibold">
           {guidance[guidanceId]}
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3">{children}</div>
-
-      {/* Room kept for the help button, which is a later step. */}
-      <div aria-hidden="true" className="h-20 shrink-0" />
+      <div className="flex flex-1 flex-col gap-2">{children}</div>
     </main>
   );
 }

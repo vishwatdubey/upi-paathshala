@@ -14,7 +14,9 @@ import {
   payee,
   people,
   reducer,
+  stepIndexOf,
 } from "@/lessons/sendMoney";
+import { useStepHistory } from "@/lessons/useStepHistory";
 
 /** Taps this soon after a new screen are the tail of a double tap. */
 const DOUBLE_TAP_MS = 400;
@@ -34,15 +36,24 @@ export function SendMoneyLesson() {
   // typed is kept and every visit starts from the beginning.
   useLayoutEffect(() => () => dispatch({ type: "restart" }), []);
 
+  useStepHistory(stepIndexOf(state), (stepIndex) =>
+    dispatch({ type: "backTo", stepIndex }),
+  );
+
+  function isDoubleTap() {
+    return performance.now() - shownAt.current < DOUBLE_TAP_MS;
+  }
+
   /** Without this, a double tap could skip a screen, even the safety check. */
   function act(action: Action) {
-    if (performance.now() - shownAt.current < DOUBLE_TAP_MS) return;
+    if (isDoubleTap()) return;
     dispatch(action);
   }
 
   function goBack() {
     if (step === "intro" || step === "done") router.push("/");
-    else act({ type: "back" });
+    // Same path as the phone's own back button, so the two always agree.
+    else if (!isDoubleTap()) window.history.back();
   }
 
   const numberPad = (
@@ -98,7 +109,7 @@ export function SendMoneyLesson() {
         <>
           <output
             aria-label="रकम"
-            className="block text-center text-5xl leading-tight font-extrabold"
+            className="block text-center text-5xl leading-none font-extrabold"
           >
             ₹{state.amount}
           </output>
@@ -125,13 +136,13 @@ export function SendMoneyLesson() {
 
       {step === "pin" && (
         <>
-          <p className="rounded-2xl bg-practice px-4 py-2 text-center text-3xl font-extrabold">
+          <p className="rounded-2xl bg-practice px-4 py-1 text-center text-2xl font-extrabold">
             अभ्यास पिन: {PRACTICE_PIN}
           </p>
           <div
             role="img"
             aria-label={`${PRACTICE_PIN.length} में से ${state.pin.length} अंक डाले`}
-            className="flex justify-center gap-5 py-2"
+            className="flex justify-center gap-5"
           >
             {Array.from(PRACTICE_PIN, (_, i) => (
               <span

@@ -18,7 +18,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="hi" className={`${hindiFont.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
         {/* Lives in the layout so that every screen always shows it. */}
-        <p className="sticky top-0 z-10 bg-practice px-4 py-3 text-center text-xl font-extrabold">
+        <p className="sticky top-0 z-10 bg-practice px-4 py-2 text-center text-xl font-extrabold">
           सिर्फ़ अभ्यास, असली पैसे नहीं
         </p>
         {children}
