@@ -27,19 +27,30 @@ Read this first. Update it after each step.
 - `src/lessons/useStepHistory.ts`: the phone's own back button goes back one step. Reuse for lessons 2 and 3.
 - The browser's forward button or a reload cannot skip a check. Back from the first screen leaves the lesson.
 - All lesson 1 screens fit 360x640 without scrolling, with buttons at least 56px tall.
-- The empty space kept for the help button was removed to fit. Its place beside the back button is free.
 - Tested in headless Chrome at 360x640: every screen's size, back, forward, reload, restart.
+
+### Step 3, parts B and C: Hindi voice in lesson 1
+- Voice picked by the user: `aparna_hi_customer`, `bulbul:v4-flash`, pace 0.9. ₹2 per 1,000 characters.
+- `npm run voice` lists lines with no audio, or whose text or voice settings changed. It makes no calls.
+- `npm run voice -- --max-calls N` makes them. N includes retries. Ask the user before more than 5 calls.
+- Audio is in `public/audio/<guidance id>.mp3`; `scripts/voice-record.json` remembers how each was made.
+- `src/lessons/voice.ts`: one player for the whole site, so lines never overlap. Reuse for new lessons.
+- `StartLink` starts the first line inside the tap, because phones block sound before one.
+- "फिर से सुनें" is beside "पीछे" on every lesson screen. An equal space beside it is kept for the help button.
+- Going back from the last screen, by phone or on screen, goes home.
+- Tested in headless Chrome: every line, repeated mistakes, sound blocked until a tap, audio files missing.
+- The website makes no Sarvam calls. Total calls so far: 12 (3 samples, 9 lines; one sample was reused).
 
 ## Known limits
 
-- On the last screen, the phone's back button returns to the PIN screen; the on-screen one goes home.
+- Nobody has listened to the 9 new lines yet; check them for pronunciation.
 - Not tested on a real phone or with a screen reader.
 
 ## Next
 
-- Step 3, parts B and C: add a Hindi voice to lesson 1.
+- Wait for the user's next step. Likely: lesson 2, "pay by QR".
 
 ## Not started
 
 - First alone task, lessons 2 and 3, final alone task with surprise scam, results screen.
-- Anything using Sarvam (voice lines, help button). No Sarvam calls made so far.
+- The help button, and voice for later lessons.

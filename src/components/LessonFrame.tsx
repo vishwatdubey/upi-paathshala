@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { guidance, type GuidanceId } from "@/lessons/guidance";
+import { replayLine } from "@/lessons/voice";
 import { plainButton } from "./buttonStyles";
 
-/** Shared by every lesson screen, so back and guidance never change place. */
+/** Shared by every lesson screen, so the top buttons and guidance never move. */
 export function LessonFrame({
   guidanceId,
   isMistake,
@@ -16,13 +17,23 @@ export function LessonFrame({
 }) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 py-2">
-      <button
-        type="button"
-        onClick={onBack}
-        className={`${plainButton} self-start px-5 text-xl`}
-      >
-        <span aria-hidden="true">← </span>पीछे
-      </button>
+      {/* The third column is kept free for the help button, a later step. */}
+      <div className="grid grid-cols-[auto_1fr_1fr] gap-2">
+        <button
+          type="button"
+          onClick={onBack}
+          className={`${plainButton} px-2 text-xl`}
+        >
+          <span aria-hidden="true">← </span>पीछे
+        </button>
+        <button
+          type="button"
+          onClick={() => replayLine(guidanceId)}
+          className={`${plainButton} text-xl whitespace-nowrap`}
+        >
+          फिर से सुनें
+        </button>
+      </div>
 
       <div
         aria-live="polite"

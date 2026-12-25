@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { mainButton } from "@/components/buttonStyles";
+import { StartLink } from "@/components/StartLink";
 
 export default function WelcomePage() {
   return (
@@ -13,9 +12,7 @@ export default function WelcomePage() {
         </p>
       </div>
 
-      <Link href="/lessons/send-money" className={mainButton}>
-        शुरू करें
-      </Link>
+      <StartLink />
     </main>
   );
 }

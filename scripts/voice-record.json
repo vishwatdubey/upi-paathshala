@@ -1,0 +1,92 @@
+{
+  "send-money.review": {
+    "text": "रुकिए और जाँचिए। नाम रमेश किराना स्टोर है और रकम पचास रुपये है। दोनों सही हों, तो 'सही है' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.home": {
+    "text": "'पैसे भेजें' वाला बटन दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.person": {
+    "text": "आपको रमेश किराना स्टोर को पैसे भेजने हैं। सही नाम ढूँढकर दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.intro": {
+    "text": "चलिए, दुकानदार को पचास रुपये भेजना सीखते हैं। ये असली पैसे नहीं हैं।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.person.wrong": {
+    "text": "यह सही नाम नहीं है। पूरा नाम पढ़िए और रमेश किराना स्टोर चुनिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.amount.wrong": {
+    "text": "रकम पचास रुपये होनी चाहिए। मिटाकर फिर से लिखिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.amount": {
+    "text": "अब पचास रुपये लिखिए। पाँच दबाइए, फिर शून्य। फिर 'आगे बढ़ें' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.pin": {
+    "text": "पैसे भेजने के लिए पिन लगता है। यहाँ स्क्रीन पर दिखा अभ्यास पिन डालिए। अपना असली पिन यहाँ कभी मत डालिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.pin.wrong": {
+    "text": "यह अभ्यास पिन नहीं है। स्क्रीन पर दिखा पिन डालिए। अपना असली पिन यहाँ मत डालिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "send-money.done": {
+    "text": "बहुत बढ़िया! आपने पैसे भेजना सीख लिया। याद रखिए, पैसे भेजने से पहले हमेशा नाम और रकम जाँचिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  }
+}

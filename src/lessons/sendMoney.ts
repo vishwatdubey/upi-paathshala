@@ -38,6 +38,8 @@ export type State = {
   pin: string;
   /** True after a wrong try, until the learner gets it right or moves away. */
   mistake: boolean;
+  /** Goes up on every wrong try, so a repeated mistake is spoken again. */
+  wrongTries: number;
 };
 
 export type Action =
@@ -54,6 +56,7 @@ export const initialState: State = {
   amount: "",
   pin: "",
   mistake: false,
+  wrongTries: 0,
 };
 
 export function stepIndexOf(state: State): number {
@@ -67,7 +70,9 @@ function goTo(state: State, stepIndex: number): State {
 
 /** Moves on if the try was right; otherwise stays and shows the mistake line. */
 function answer(state: State, right: boolean): State {
-  return right ? goTo(state, stepIndexOf(state) + 1) : { ...state, pin: "", mistake: true };
+  return right
+    ? goTo(state, stepIndexOf(state) + 1)
+    : { ...state, pin: "", mistake: true, wrongTries: state.wrongTries + 1 };
 }
 
 function typeDigit(state: State, digit: string): State {

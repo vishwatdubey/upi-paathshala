@@ -17,6 +17,7 @@ import {
   stepIndexOf,
 } from "@/lessons/sendMoney";
 import { useStepHistory } from "@/lessons/useStepHistory";
+import { playLine, stopVoice } from "@/lessons/voice";
 
 /** Taps this soon after a new screen are the tail of a double tap. */
 const DOUBLE_TAP_MS = 400;
@@ -25,20 +26,30 @@ export function SendMoneyLesson() {
   const router = useRouter();
   const [state, dispatch] = useReducer(reducer, initialState);
   const shownAt = useRef(0);
-  const { step } = state;
+  const { step, wrongTries } = state;
+  const guidanceId = guidanceFor(state);
 
   useEffect(() => {
     shownAt.current = performance.now();
     window.scrollTo(0, 0);
   }, [step]);
 
+  useEffect(() => {
+    playLine(guidanceId);
+  }, [guidanceId, wrongTries]);
+
+  useEffect(() => stopVoice, []);
+
   // Next.js keeps a page's state after leaving it. Clear ours, so nothing
   // typed is kept and every visit starts from the beginning.
   useLayoutEffect(() => () => dispatch({ type: "restart" }), []);
 
-  useStepHistory(stepIndexOf(state), (stepIndex) =>
-    dispatch({ type: "backTo", stepIndex }),
-  );
+  useStepHistory({
+    stepIndex: stepIndexOf(state),
+    isFinished: step === "done",
+    onBackTo: (stepIndex) => dispatch({ type: "backTo", stepIndex }),
+    onLeaveFinished: () => router.replace("/"),
+  });
 
   function isDoubleTap() {
     return performance.now() - shownAt.current < DOUBLE_TAP_MS;
@@ -51,7 +62,7 @@ export function SendMoneyLesson() {
   }
 
   function goBack() {
-    if (step === "intro" || step === "done") router.push("/");
+    if (step === "intro") router.push("/");
     // Same path as the phone's own back button, so the two always agree.
     else if (!isDoubleTap()) window.history.back();
   }
@@ -65,7 +76,7 @@ export function SendMoneyLesson() {
 
   return (
     <LessonFrame
-      guidanceId={guidanceFor(state)}
+      guidanceId={guidanceId}
       isMistake={state.mistake}
       onBack={goBack}
     >
