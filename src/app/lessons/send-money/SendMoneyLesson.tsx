@@ -6,6 +6,7 @@ import { mainButton, plainButton } from "@/components/buttonStyles";
 import { LessonFrame } from "@/components/LessonFrame";
 import { NumberPad } from "@/components/NumberPad";
 import { PRACTICE_PIN } from "@/lessons/checks";
+import { guidance } from "@/lessons/guidance";
 import {
   type Action,
   amountRupees,
@@ -16,18 +17,31 @@ import {
   reducer,
   stepIndexOf,
 } from "@/lessons/sendMoney";
+import { answerFor } from "@/lessons/sendMoneyHelp";
+import { useHelp } from "@/lessons/useHelp";
 import { useStepHistory } from "@/lessons/useStepHistory";
-import { playLine, stopVoice } from "@/lessons/voice";
+import { playLine, replayLine, stopVoice } from "@/lessons/voice";
 
 /** Taps this soon after a new screen are the tail of a double tap. */
 const DOUBLE_TAP_MS = 400;
 
-export function SendMoneyLesson() {
+/** `helpOn` is the one switch for the help button and its 10-second reminder. */
+export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
   const router = useRouter();
   const [state, dispatch] = useReducer(reducer, initialState);
   const shownAt = useRef(0);
   const { step, wrongTries } = state;
   const guidanceId = guidanceFor(state);
+  /** The first screen also teaches the help button. */
+  const lineAfter = helpOn && step === "intro" ? "help.teach" : undefined;
+
+  const help = useHelp({
+    enabled: helpOn,
+    screen: `send-money.${step}`,
+    view: `${step}.${wrongTries}`,
+    guidanceId,
+    answerFor: (question, lineOnScreen) => answerFor(question, step, lineOnScreen),
+  });
 
   useEffect(() => {
     shownAt.current = performance.now();
@@ -35,8 +49,8 @@ export function SendMoneyLesson() {
   }, [step]);
 
   useEffect(() => {
-    playLine(guidanceId);
-  }, [guidanceId, wrongTries]);
+    playLine(guidanceId, lineAfter);
+  }, [guidanceId, lineAfter, wrongTries]);
 
   useEffect(() => stopVoice, []);
 
@@ -67,6 +81,11 @@ export function SendMoneyLesson() {
     else if (!isDoubleTap()) window.history.back();
   }
 
+  function listenAgain() {
+    help?.clear();
+    replayLine(guidanceId, lineAfter);
+  }
+
   const numberPad = (
     <NumberPad
       onDigit={(digit) => act({ type: "digit", digit })}
@@ -78,12 +97,21 @@ export function SendMoneyLesson() {
     <LessonFrame
       guidanceId={guidanceId}
       isMistake={state.mistake}
+      help={help}
       onBack={goBack}
+      onListenAgain={listenAgain}
     >
       {step === "intro" && (
-        <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
-          आगे बढ़ें
-        </button>
+        <>
+          {helpOn && (
+            <p className="rounded-2xl bg-brand/10 px-4 py-4 text-[1.375rem] leading-snug font-semibold">
+              {guidance["help.teach"]}
+            </p>
+          )}
+          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+            आगे बढ़ें
+          </button>
+        </>
       )}
 
       {step === "home" && (

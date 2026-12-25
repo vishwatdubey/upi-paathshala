@@ -9,23 +9,53 @@ import type { GuidanceId } from "./guidance";
  */
 let player: HTMLAudioElement | undefined;
 let currentId: GuidanceId | undefined;
+/** Spoken straight after the current line, unless something else plays first. */
+let nextId: GuidanceId | undefined;
+
+/** Lines kept on the phone, for when the internet is gone. */
+const kept = new Map<GuidanceId, string>();
+
+function audioUrl(id: GuidanceId): string {
+  return `/audio/${id}.mp3`;
+}
 
 /** Stops any older line and plays this one from the start. */
-export function replayLine(id: GuidanceId) {
-  player ??= new Audio();
+export function replayLine(id: GuidanceId, then?: GuidanceId) {
+  if (!player) {
+    player = new Audio();
+    player.addEventListener("ended", () => {
+      if (nextId) replayLine(nextId);
+    });
+  }
   player.pause();
-  player.src = `/audio/${id}.mp3`;
+  player.src = kept.get(id) ?? audioUrl(id);
   currentId = id;
+  nextId = then;
   player.play().catch(() => {});
 }
 
 /** The same, but leaves the line alone if it is already being spoken. */
-export function playLine(id: GuidanceId) {
-  const speaking =
-    player && !player.paused && !player.ended && !player.error;
-  if (!speaking || currentId !== id) replayLine(id);
+export function playLine(id: GuidanceId, then?: GuidanceId) {
+  if (!isSpeaking() || currentId !== id) replayLine(id, then);
+  else nextId = then;
+}
+
+export function isSpeaking(): boolean {
+  return Boolean(player && !player.paused && !player.ended && !player.error);
 }
 
 export function stopVoice() {
+  nextId = undefined;
   player?.pause();
+}
+
+/** Downloads a line now, so it can still be spoken without internet. */
+export async function keepLine(id: GuidanceId) {
+  if (kept.has(id)) return;
+  try {
+    const response = await fetch(audioUrl(id));
+    if (response.ok) kept.set(id, URL.createObjectURL(await response.blob()));
+  } catch {
+    // The words are on screen anyway.
+  }
 }

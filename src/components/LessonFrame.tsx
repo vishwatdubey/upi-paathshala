@@ -1,23 +1,36 @@
 import type { ReactNode } from "react";
 import { guidance, type GuidanceId } from "@/lessons/guidance";
-import { replayLine } from "@/lessons/voice";
+import type { Help } from "@/lessons/useHelp";
 import { plainButton } from "./buttonStyles";
+import { HelpButton } from "./HelpButton";
 
 /** Shared by every lesson screen, so the top buttons and guidance never move. */
 export function LessonFrame({
   guidanceId,
   isMistake,
+  help,
   onBack,
+  onListenAgain,
   children,
 }: {
   guidanceId: GuidanceId;
   isMistake: boolean;
+  /** Null when help is off. */
+  help: Help | null;
   onBack: () => void;
+  onListenAgain: () => void;
   children: ReactNode;
 }) {
+  const lineId = help?.line ?? guidanceId;
+  const look = help?.line
+    ? "border-brand bg-brand/10"
+    : isMistake || help?.phase === "listening"
+      ? "border-practice bg-practice/30"
+      : "border-brand/20 bg-white";
+
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 py-2">
-      {/* The third column is kept free for the help button, a later step. */}
+      {/* The third column stays empty when help is off. */}
       <div className="grid grid-cols-[auto_1fr_1fr] gap-2">
         <button
           type="button"
@@ -28,22 +41,38 @@ export function LessonFrame({
         </button>
         <button
           type="button"
-          onClick={() => replayLine(guidanceId)}
+          onClick={onListenAgain}
           className={`${plainButton} text-xl whitespace-nowrap`}
         >
           फिर से सुनें
         </button>
+        {help && <HelpButton help={help} />}
       </div>
 
       <div
         aria-live="polite"
-        className={`flex min-h-32 items-center rounded-2xl border-2 px-3 py-1 ${
-          isMistake ? "border-practice bg-practice/30" : "border-brand/20 bg-white"
-        }`}
+        className={`flex min-h-32 items-center rounded-2xl border-2 px-3 py-0.5 ${look}`}
       >
-        <p data-guidance-id={guidanceId} className="text-[1.375rem] leading-snug font-semibold">
-          {guidance[guidanceId]}
-        </p>
+        {help?.phase === "listening" ? (
+          <div className="w-full text-center font-extrabold">
+            <p className="text-xl">
+              <span
+                aria-hidden="true"
+                className="mr-2 inline-block size-4 animate-pulse rounded-full bg-red-700"
+              />
+              सुन रही हूँ, बोलिए
+            </p>
+            <p className="text-3xl leading-tight">अपना असली पिन मत बोलिए।</p>
+          </div>
+        ) : help?.phase === "thinking" ? (
+          <p className="w-full text-center text-2xl font-extrabold">
+            सोच रही हूँ, ज़रा रुकिए…
+          </p>
+        ) : (
+          <p data-guidance-id={lineId} className="text-[1.375rem] leading-snug font-semibold">
+            {guidance[lineId]}
+          </p>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col gap-2">{children}</div>

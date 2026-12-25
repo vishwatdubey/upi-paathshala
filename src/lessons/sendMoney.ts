@@ -19,7 +19,7 @@ export const amountRupees = 50;
 
 const MAX_AMOUNT_DIGITS = 5;
 
-const steps = [
+export const steps = [
   "intro",
   "home",
   "person",
