@@ -30,7 +30,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
   const step = stepOf(state);
   const guidanceId = guidanceFor(state);
   const hasNext = useNextPart("spot-scam", step === "done") === "after";
-  const { help, stop, act, goBack, listenAgain, leaveFor } = useLesson({
+  const { help, stop, isGlowing, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `spot-scam.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: step === "done",
@@ -71,7 +71,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
               {guidance["help.teach"]}
             </p>
           )}
-          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+          <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
             आगे बढ़ें
           </button>
         </>
@@ -114,6 +114,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
             ))}
           </ol>
           <LessonEnd
+            isGlowing={isGlowing}
             onNext={hasNext ? () => leaveFor("/test/after") : null}
             onAgain={() => act({ type: "restart" })}
           />

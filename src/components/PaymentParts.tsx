@@ -4,14 +4,17 @@ import { NumberPad } from "./NumberPad";
 
 /** The pretend payment app, shared by lesson 1 and both tests. */
 
-export function PracticeHome({ onSend }: { onSend: () => void }) {
+/** Lessons only. The tests must never pass it, because it is a hint. */
+type Glowing = { isGlowing?: boolean };
+
+export function PracticeHome({ isGlowing, onSend }: Glowing & { onSend: () => void }) {
   return (
     <>
       <div className="rounded-2xl bg-brand/10 px-4 py-6 text-center">
         <p className="text-2xl font-extrabold text-brand-dark">अभ्यास ऐप</p>
         <p className="mt-1 text-xl">यहाँ सब कुछ नकली है</p>
       </div>
-      <button type="button" className={mainButton} onClick={onSend}>
+      <button type="button" className={mainButton} data-glow={isGlowing} onClick={onSend}>
         पैसे भेजें
       </button>
     </>
@@ -69,8 +72,9 @@ export function AmountEntry({
 export function PaymentReview({
   name,
   amount,
+  isGlowing,
   onConfirm,
-}: {
+}: Glowing & {
   name: string;
   amount: number;
   onConfirm: () => void;
@@ -83,7 +87,7 @@ export function PaymentReview({
         <dt className="mt-3 text-xl">रकम</dt>
         <dd className="text-4xl font-extrabold">₹{amount}</dd>
       </dl>
-      <button type="button" className={mainButton} onClick={onConfirm}>
+      <button type="button" className={mainButton} data-glow={isGlowing} onClick={onConfirm}>
         सही है
       </button>
     </>

@@ -12,11 +12,32 @@ let currentId: GuidanceId | undefined;
 /** Spoken straight after the current line, unless something else plays first. */
 let nextIds: readonly GuidanceId[] = [];
 
+/** A line that has not started, or got stuck, after this long counts as failed. */
+const STUCK_MS = 5_000;
+let hasFailed = false;
+let stuckTimer: ReturnType<typeof setTimeout> | undefined;
+const listeners = new Set<() => void>();
+
 /** Lines kept on the phone, for when the internet is gone. */
 const kept = new Map<GuidanceId, string>();
 
 function audioUrl(id: GuidanceId): string {
   return `/audio/${id}.mp3`;
+}
+
+function tellListeners() {
+  listeners.forEach((listener) => listener());
+}
+
+function setFailed(failed: boolean) {
+  clearTimeout(stuckTimer);
+  hasFailed = failed;
+  tellListeners();
+}
+
+function failIfStuck() {
+  clearTimeout(stuckTimer);
+  stuckTimer = setTimeout(() => setFailed(true), STUCK_MS);
 }
 
 /** Stops any older line and plays this one from the start. */
@@ -26,12 +47,24 @@ export function replayLine(id: GuidanceId, ...then: GuidanceId[]) {
     player.addEventListener("ended", () => {
       if (nextIds.length > 0) replayLine(nextIds[0], ...nextIds.slice(1));
     });
+    // A slow line may still start after all.
+    player.addEventListener("playing", () => setFailed(false));
+    player.addEventListener("waiting", failIfStuck);
+    for (const event of ["pause", "ended", "error"]) {
+      player.addEventListener(event, tellListeners);
+    }
   }
   player.pause();
   player.src = kept.get(id) ?? audioUrl(id);
   currentId = id;
   nextIds = then;
-  player.play().catch(() => {});
+  const { src } = player;
+  player.play().catch(() => {
+    // A newer line also ends up here, by cutting this one off.
+    if (player?.src === src && !isSpeaking()) setFailed(true);
+  });
+  setFailed(false);
+  failIfStuck();
 }
 
 /** The same, but leaves the line alone if it is already being spoken. */
@@ -44,9 +77,22 @@ export function isSpeaking(): boolean {
   return Boolean(player && !player.paused && !player.ended && !player.error);
 }
 
+/** True until the last line has been spoken, or has failed. */
+export function isVoiceBusy(): boolean {
+  if (hasFailed) return false;
+  return isSpeaking() || Boolean(player?.ended && nextIds.length > 0);
+}
+
+/** Calls back whenever `isVoiceBusy` may have changed. */
+export function onVoiceChange(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export function stopVoice() {
   nextIds = [];
   player?.pause();
+  setFailed(false);
 }
 
 /** Stops whatever is being said, unless it is this line. */

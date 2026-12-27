@@ -4,6 +4,7 @@ import type { GuidanceId } from "./guidance";
 import type { HelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
 import { useDoubleTap } from "./useDoubleTap";
+import { useGlow } from "./useGlow";
 import { useHelp } from "./useHelp";
 import { useStepHistory } from "./useStepHistory";
 import { playLine, replayLine, stopOtherLines, stopVoice } from "./voice";
@@ -68,6 +69,10 @@ export function useLesson<Action>({
     answerFor,
   });
 
+  // A spoken answer counts as voice, so only the earlier parts of help are open.
+  const isHelpOpen = help !== null && help.phase !== "idle" && help.phase !== "answering";
+  const isGlowing = useGlow(screen, isHelpOpen || isStopping);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [screen, isStopping]);
@@ -126,6 +131,8 @@ export function useLesson<Action>({
   return {
     help,
     stop,
+    /** Always false on screens with a choice, and in the tests. */
+    isGlowing,
     /** Without this, a double tap could skip a screen, even a safety check. */
     act(action: Action | SharedAction) {
       if (!isDoubleTap()) dispatch(action);

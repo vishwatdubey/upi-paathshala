@@ -115,6 +115,17 @@ Read this first. Update it after each step.
 - `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
 - 20 voice lines: 20 calls, about 1,300 characters, about ₹2.60. No other Sarvam calls.
 - `npm test` now has 71 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
+- Pushed and live on 27 December 2026. The user tested it on the laptop. Not yet tried on a real phone.
+
+### Step 8: A glow on the one button to press
+- Why: the user watched their mother use the app. On screens with one button, it was not clear what to do once the voice stopped.
+- Glows on six screens only: both lessons' first screens, lesson 1's `पैसे भेजें` and `सही है`, and `आगे बढ़ें` at the end of each lesson when the path goes on.
+- Never glows: choices, the scam message and fake page, the question, "stop here?", number pads, `फिर से करें`, the top buttons and both tests. The amount screen is left out because she must type first.
+- `src/lessons/useGlow.ts`: the list of allowed screens. A new screen does not glow until it is added there. Add only screens with one way on and nothing to choose or type.
+- It starts 0.3 seconds after the last voice line ends, about 1 second on and 1 second off. It stops while the voice speaks again, while help is listening or thinking, and during the 10-second reminder.
+- `voice.ts` now says when the voice is done (`isVoiceBusy`). A missing file or blocked sound counts as done at once, a line that never starts after 5 seconds.
+- The look is in `globals.css`: only a shadow, so nothing moves. With reduced motion on, it is a steady highlight.
+- No new audio and no Sarvam calls. `npm test` now has 79 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
 - Not pushed yet.
 
 ## Known limits
@@ -133,7 +144,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user tries the full path on the laptop. Then ask before pushing it to the live site.
+- The user tries the glow on the laptop. Then ask before pushing it to the live site.
 - After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started

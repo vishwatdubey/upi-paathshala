@@ -26,7 +26,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
   const { step } = state;
   const guidanceId = guidanceFor(state);
   const hasNext = useNextPart("send-money", step === "done") === "spot-scam";
-  const { help, stop, act, goBack, listenAgain, leaveFor } = useLesson({
+  const { help, stop, isGlowing, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `send-money.${step}`,
     stepIndex: stepIndexOf(state),
     isFinished: step === "done",
@@ -64,13 +64,15 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
               {guidance["help.teach"]}
             </p>
           )}
-          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+          <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
             आगे बढ़ें
           </button>
         </>
       )}
 
-      {step === "home" && <PracticeHome onSend={() => act({ type: "next" })} />}
+      {step === "home" && (
+        <PracticeHome isGlowing={isGlowing} onSend={() => act({ type: "next" })} />
+      )}
 
       {step === "person" && (
         <PersonChoices people={people} onChoose={(id) => act({ type: "choosePerson", id })} />
@@ -88,6 +90,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
         <PaymentReview
           name={payee.name}
           amount={amountRupees}
+          isGlowing={isGlowing}
           onConfirm={() => act({ type: "next" })}
         />
       )}
@@ -104,6 +107,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
             <p className="text-4xl font-extrabold">₹{amountRupees}</p>
           </div>
           <LessonEnd
+            isGlowing={isGlowing}
             onNext={hasNext ? () => leaveFor("/lessons/spot-scam") : null}
             onAgain={() => act({ type: "restart" })}
           />

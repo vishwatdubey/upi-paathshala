@@ -16,3 +16,34 @@
   --color-practice: var(--practice);
   --font-sans: var(--font-hindi);
 }
+
+/*
+ * The one button to press next, once the voice is done: about a second on, a
+ * second off. Only a shadow, so nothing moves or changes size.
+ */
+:root {
+  --glow: 0 0 0 4px #e08a00, 0 0 18px 8px rgb(224 138 0 / 0.6);
+}
+
+[data-glow="true"] {
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  62%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(224 138 0 / 0), 0 0 0 0 rgb(224 138 0 / 0);
+  }
+  12%,
+  50% {
+    box-shadow: var(--glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-glow="true"] {
+    animation: none;
+    box-shadow: var(--glow);
+  }
+}
