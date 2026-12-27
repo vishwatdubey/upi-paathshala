@@ -100,7 +100,7 @@ Read this first. Update it after each step.
 ### Step 7: Before test, after test and results
 - Path: before test, lesson 1, lesson 2, after test, results. The large welcome button always opens the next part. Both lessons still open on their own.
 - `src/lessons/soloTest.ts`: both tests' details and rules. `src/app/test/SoloTest.tsx` shows them, at `/test/before` and `/test/after`. A test opens only at its place in the path.
-- No help, reminder, hint or correction. The task is spoken once. Scam messages are read out as "संदेश में लिखा है", never as our advice.
+- No help, reminder, hint or correction. The task is spoken once. It stays written on top, except on the scam message and fake page, where the user found it confusing. Scam messages are read out as "संदेश में लिखा है", never as our advice.
 - The right name is third in the before test, first in the after test, and second in lesson 1.
 - Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
 - Time runs from the practice app's first screen, and pauses while the page is hidden.

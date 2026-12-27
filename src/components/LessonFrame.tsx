@@ -15,7 +15,8 @@ export function LessonFrame({
   onListenAgain,
   children,
 }: {
-  guidanceId: GuidanceId;
+  /** Null when the screen stands on its own, with nothing written above it. */
+  guidanceId: GuidanceId | null;
   isMistake: boolean;
   /** Null when help is off. */
   help: Help | null;
@@ -62,7 +63,7 @@ export function LessonFrame({
         )}
       </div>
 
-      <div
+      {(lineId || help) && <div
         aria-live="polite"
         className={`flex min-h-32 items-center rounded-2xl border-2 px-3 py-0.5 ${look}`}
       >
@@ -83,7 +84,7 @@ export function LessonFrame({
           </p>
         ) : (
           <div className="text-[1.375rem] leading-snug font-semibold">
-            <p data-guidance-id={lineId}>{guidance[lineId]}</p>
+            {lineId && <p data-guidance-id={lineId}>{guidance[lineId]}</p>}
             {help?.micSteps && (
               <ol className="mt-1 list-decimal pl-7 text-xl leading-tight">
                 {writtenMicSteps[help.micSteps].map((line) => (
@@ -93,7 +94,7 @@ export function LessonFrame({
             )}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="flex flex-1 flex-col gap-2">{children}</div>
     </main>

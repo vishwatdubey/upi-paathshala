@@ -166,7 +166,7 @@ export function reducer(state: State, action: Action): State {
   }
 }
 
-/** What is spoken. The written task stays on screen all the time. */
+/** What is spoken. The written task stays on screen, except during the scam. */
 export function lineFor(state: State): GuidanceId {
   const { test } = state;
   switch (stepOf(state)) {

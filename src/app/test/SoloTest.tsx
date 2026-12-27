@@ -28,6 +28,7 @@ export function SoloTest({ test }: { test: TestName }) {
   const task = `${test}.task` as const;
   const line = lineFor(state);
   const isEnd = step === "end";
+  const isScam = step === "message" || step === "page";
   const isTask = !["start", "stop", "end"].includes(step);
 
   const activeSeconds = useActiveSeconds(!["start", "end"].includes(step));
@@ -68,7 +69,8 @@ export function SoloTest({ test }: { test: TestName }) {
 
   return (
     <LessonFrame
-      guidanceId={isTask ? task : line}
+      // The scam has nothing to do with her task, so the task is hidden meanwhile.
+      guidanceId={isScam ? null : isTask ? task : line}
       isMistake={false}
       help={null}
       onStop={isTask ? () => act({ type: "askToStop" }) : undefined}
