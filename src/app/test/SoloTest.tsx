@@ -10,6 +10,7 @@ import { StopQuestion } from "@/components/StopQuestion";
 import { finishPart, getProgress } from "@/lessons/progress";
 import {
   didAllRight,
+  didStop,
   initialState,
   lineFor,
   reducer,
@@ -36,7 +37,7 @@ export function SoloTest({ test }: { test: TestName }) {
   // Only the payment is timed, not how long she thinks about the scam.
   const activeSeconds = useActiveSeconds(!state.paid && !["start", "end"].includes(step));
 
-  const { act, goBack, listenAgain, leaveFor } = useLesson({
+  const { act, goBack, listenAgain, leaveFor, leaveNow } = useLesson({
     screen: `test.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: isEnd,
@@ -57,7 +58,7 @@ export function SoloTest({ test }: { test: TestName }) {
   useEffect(() => {
     if (!isEnd) return;
     finishPart(test, resultOf(state, activeSeconds()));
-    if (test === "after") leaveFor("/results");
+    if (test === "after") leaveNow("/results");
     // Once, when the test ends. Nothing can change after that.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isEnd]);
@@ -151,8 +152,8 @@ export function SoloTest({ test }: { test: TestName }) {
         </button>
       )}
 
-      {/* She may not need the lessons, so she can choose. */}
-      {isEnd && didAllRight(state) && (
+      {/* She may not need the lessons, or may want to stop for today. */}
+      {isEnd && (didAllRight(state) || didStop(state)) && (
         <button
           type="button"
           className={`${plainButton} text-2xl`}

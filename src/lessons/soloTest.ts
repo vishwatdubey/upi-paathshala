@@ -191,6 +191,11 @@ export function didAllRight(state: State): boolean {
   return isPerfect(resultOf(state, 0));
 }
 
+/** True if the test ended because she asked to stop. */
+export function didStop(state: State): boolean {
+  return stepOf(state) === "end" && state.avoidedScam === null;
+}
+
 /** Wrong name and wrong amount count once, and only if she really paid that way. */
 export function resultOf(state: State, seconds: number): TestResult {
   const { payeeId, amountRupees } = tests[state.test];

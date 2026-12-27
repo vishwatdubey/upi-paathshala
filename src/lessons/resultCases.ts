@@ -66,7 +66,7 @@ export const resultCases: {
     name: "Mixed: fewer mistakes and faster, but fell for the scam",
     before: { finished: true, mistakes: 3, seconds: 150, avoidedScam: true },
     after: { finished: true, mistakes: 1, seconds: 60, avoidedScam: false },
-    expected: ["results.improved.mistakes", "results.improved.faster", "results.watch.check", "results.watch.pin"],
+    expected: ["results.improved.mistakes", "results.watch.check", "results.watch.pin"],
   },
   {
     name: "Stopped the second test",

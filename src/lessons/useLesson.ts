@@ -3,12 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GuidanceId } from "./guidance";
 import type { HelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
+import { useDoubleTap } from "./useDoubleTap";
 import { useHelp } from "./useHelp";
 import { useStepHistory } from "./useStepHistory";
 import { playLine, replayLine, stopOtherLines, stopVoice } from "./voice";
-
-/** Taps this soon after a new screen are the tail of a double tap. */
-const DOUBLE_TAP_MS = 400;
 
 /** What every lesson can do, besides its own actions. */
 type SharedAction = { type: "backTo"; stepIndex: number } | { type: "restart" };
@@ -51,13 +49,13 @@ export function useLesson<Action>({
   dispatch: (action: Action | SharedAction) => void;
 }) {
   const router = useRouter();
-  const shownAt = useRef(0);
   /** Where to go after the end. The phone's back button goes home. */
   const destination = useRef<Destination>("/");
   const [stopping, setStopping] = useState<"no" | "asking" | "leaving">("no");
   const isStopping = stopping !== "no";
   // The question is one more screen on top of the lesson, which waits underneath.
   const stepIndex = lessonIndex + (isStopping ? 1 : 0);
+  const isDoubleTap = useDoubleTap(`${screen}.${isStopping}`);
   const guidanceId = isStopping ? "test.stop" : lessonLine;
   const lineAfter = isStopping ? undefined : lessonLineAfter;
 
@@ -71,7 +69,6 @@ export function useLesson<Action>({
   });
 
   useEffect(() => {
-    shownAt.current = performance.now();
     window.scrollTo(0, 0);
   }, [screen, isStopping]);
 
@@ -105,12 +102,8 @@ export function useLesson<Action>({
     },
   });
 
-  function isDoubleTap() {
-    return performance.now() - shownAt.current < DOUBLE_TAP_MS;
-  }
-
   /** From the last screen only. Clears its steps from the browser's history first. */
-  function leaveFor(href: Destination) {
+  function leaveNow(href: Destination) {
     destination.current = href;
     window.history.go(-stepIndex);
   }
@@ -120,13 +113,13 @@ export function useLesson<Action>({
     onAsk() {
       if (isDoubleTap()) return;
       // Nothing is lost by leaving a finished lesson, so there is nothing to ask.
-      if (isFinished) leaveFor("/");
+      if (isFinished) leaveNow("/");
       else setStopping("asking");
     },
     onConfirm() {
       if (isDoubleTap() || stopping !== "asking") return;
       setStopping("leaving");
-      leaveFor("/");
+      leaveNow("/");
     },
   };
 
@@ -146,6 +139,10 @@ export function useLesson<Action>({
       help?.clear();
       replayLine(guidanceId, ...(lineAfter ? [lineAfter] : []));
     },
-    leaveFor,
+    leaveNow,
+    /** The same, for a button on the last screen. */
+    leaveFor(href: Destination) {
+      if (!isDoubleTap()) leaveNow(href);
+    },
   };
 }

@@ -7,7 +7,7 @@ import { finishPart, getProgress, readProgress, resetProgress } from "@/lessons/
 import { resultCases } from "@/lessons/resultCases";
 import { compare, spokenLines } from "@/lessons/results";
 import { people as lessonPeople, payee } from "@/lessons/sendMoney";
-import { initialState, lineFor, reducer, resultOf, stepOf, tests } from "@/lessons/soloTest";
+import { didAllRight, didStop, initialState, lineFor, reducer, resultOf, stepOf, tests } from "@/lessons/soloTest";
 
 const next = { type: "next" };
 const done = { type: "submitAmount" };
@@ -130,6 +130,20 @@ test("only a perfect before test is called right, and the rest get the same than
   ]) assert.equal(lineAfter(...actions), "before.thanks");
 });
 
+test("going home is offered after a perfect test or after stopping, not after a mistake", () => {
+  const stop = [{ type: "askToStop" }, { type: "stop" }];
+  const offered = (...actions) => {
+    const state = run("before", ...actions);
+    return [didAllRight(state), didStop(state)];
+  };
+  assert.deepEqual(offered(toScam("before"), refuse), [true, false]);
+  assert.deepEqual(offered(next, next, stop), [false, true]);
+  assert.deepEqual(offered(toReview("before"), stop), [false, true]);
+  assert.deepEqual(offered(toScam("before"), openLink, stop), [false, true]);
+  assert.deepEqual(offered(toScam("before", "geeta-sharma"), refuse), [false, false]);
+  assert.deepEqual(offered(toScam("before"), openLink, givePin), [false, false]);
+});
+
 test("the right name is third, then first, and second in lesson 1", () => {
   const place = (people, id) => people.findIndex((person) => person.id === id) + 1;
   assert.equal(place(tests.before.people, right.before[0]), 3);
@@ -177,7 +191,7 @@ test("no improvement is ever claimed when nothing improved", () => {
       assert.ok(watchFor.length > 0);
       if (improved.includes("results.improved.scam")) assert.ok(a.avoidedScam === false && b.avoidedScam);
       if (improved.includes("results.improved.mistakes")) assert.ok(b.mistakes < a.mistakes);
-      if (improved.includes("results.improved.faster")) assert.ok(b.seconds < a.seconds && b.mistakes <= a.mistakes);
+      if (improved.includes("results.improved.faster")) assert.ok(b.seconds < a.seconds && b.mistakes <= a.mistakes && b.avoidedScam !== false);
       if (noChange === "results.perfect") assert.ok(a.finished && b.finished && !b.mistakes && b.avoidedScam);
     }
 });

@@ -1,4 +1,5 @@
 import type { TestResult } from "@/lessons/progress";
+import { useDoubleTap } from "@/lessons/useDoubleTap";
 
 type Results = { before: TestResult | null; after: TestResult | null };
 
@@ -49,6 +50,7 @@ export function ResetPanel({
   onKeep,
   ...results
 }: Results & { onDelete: () => void; onKeep: () => void }) {
+  const isDoubleTap = useDoubleTap("reset");
   const button =
     "min-h-14 rounded-2xl border-2 border-brand px-3 text-xl font-extrabold focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-brand";
   return (
@@ -61,7 +63,13 @@ export function ResetPanel({
       <button type="button" className={`${button} bg-brand text-white`} onClick={onKeep}>
         नहीं, रहने दें
       </button>
-      <button type="button" className={`${button} bg-white text-brand-dark`} onClick={onDelete}>
+      <button
+        type="button"
+        className={`${button} bg-white text-brand-dark`}
+        onClick={() => {
+          if (!isDoubleTap()) onDelete();
+        }}
+      >
         हाँ, मिटाकर नए व्यक्ति के लिए शुरू करें
       </button>
     </main>

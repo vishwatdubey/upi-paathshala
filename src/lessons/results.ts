@@ -25,8 +25,10 @@ export function compare(before: TestResult | null, after: TestResult): ResultLin
     if (bothFinished && after.mistakes < before.mistakes) {
       improved.push("results.improved.mistakes");
     }
+    // Never praise speed when she gave the scam her PIN.
     if (
       bothFinished &&
+      after.avoidedScam !== false &&
       after.mistakes <= before.mistakes &&
       after.seconds <= before.seconds * FASTER_SHARE
     ) {
