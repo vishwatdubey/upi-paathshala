@@ -23,9 +23,9 @@ export function LessonFrame({
   isMistake: boolean;
   /** Null when help is off. */
   help: Help | null;
-  /** Lessons only. Asks before stopping, in place of the lesson's screen. */
+  /** Asks before going home, in place of the screen. For lessons and a test's first slide. */
   stop?: Stop;
-  /** The tests ask in their own way, as one of their screens. */
+  /** During a test, asking is one of its own screens, and the result is saved. */
   onStop?: () => void;
   onBack: () => void;
   onListenAgain: () => void;

@@ -39,7 +39,7 @@ export function SoloTest({ test }: { test: TestName }) {
   // Only the payment is timed, not how long she thinks about the scam.
   const activeSeconds = useActiveSeconds(!state.paid && !["start", "end"].includes(step));
 
-  const { isGlowing, act, goBack, listenAgain, leaveFor, leaveNow } = useLesson({
+  const { stop, isGlowing, act, goBack, listenAgain, leaveFor, leaveNow } = useLesson({
     screen: `test.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: isEnd,
@@ -79,6 +79,8 @@ export function SoloTest({ test }: { test: TestName }) {
       guidanceId={isScam ? null : isTask ? task : line}
       isMistake={false}
       help={null}
+      // Before the test begins, stopping goes home and saves nothing.
+      stop={step === "start" ? stop : undefined}
       onStop={isTask ? () => act({ type: "askToStop" }) : undefined}
       onBack={goBack}
       onListenAgain={listenAgain}

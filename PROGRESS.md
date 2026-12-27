@@ -106,6 +106,7 @@ Read this first. Update it after each step.
 - End of the before test: if everything was right (no mistakes, scam avoided), it says so and offers `आगे बढ़ें` to practise or `घर जाएँ`. Anyone else gets the same thanks as before, with no word about a mistake. If she stopped the test, `घर जाएँ` is there too.
 - In every written line, a number she has to use is also in digits: चालीस (40) रुपये. The digits are not spoken (`spokenText` in `guidance.ts`), so no audio was remade.
 - `यहीं रुकें` is in both lessons too, next to help. It asks first, then goes home. `जारी रखें` opens that lesson again from its start. On a lesson's last screen it goes home at once, and the lesson counts as done. The rules are in `useLesson.ts`. No new audio.
+- `यहीं रुकें` is also on the first slide of both tests, because the text there mentions it. The test has not begun, so it asks, goes home and saves nothing, and that test is still next. From the second slide on, stopping saves the test as stopped.
 - A tap within 0.4 seconds of a new screen is ignored (`useDoubleTap.ts`), so a double tap cannot skip an ending or delete the results. Any new screen with its own buttons needs it too.
 - Time runs from the practice app's first screen until she pays or stops, and pauses while the page is hidden.
 - `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time, and is never said if she gave the scam a PIN. It never says she did worse.
