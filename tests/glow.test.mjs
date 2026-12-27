@@ -60,15 +60,16 @@ test("only screens with one button to go on may glow", () => {
     "spot-scam.intro",
     "spot-scam.done",
     "test.start",
+    "test.home",
     "test.end",
     "results",
   ]);
 });
 
-test("nothing glows during a test's task", () => {
+test("in a test, nothing glows from choosing the name on", () => {
   const page = readFileSync(new URL("../src/app/test/SoloTest.tsx", import.meta.url), "utf8");
-  // The shared screens glow only if told to, and here only two buttons are.
-  assert.doesNotMatch(page, /isGlowing=/);
+  // The shared screens glow only if told to, and only the practice app's first is.
+  assert.deepEqual(page.match(/<\w+ isGlowing=/g), ["<PracticeHome isGlowing="]);
   assert.equal(page.match(/data-glow=/g).length, 2);
 });
 

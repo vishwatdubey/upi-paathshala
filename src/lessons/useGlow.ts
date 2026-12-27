@@ -5,11 +5,11 @@ import { isVoiceBusy, onVoiceChange } from "./voice";
 /**
  * The only screens where the button may glow: one button moves her on,
  * and there is nothing to choose or type first. A glow anywhere else could give
- * an answer away, so new screens stay off until they are added here. Of the
- * tests, only the slides before and after the task: the task has no hints.
+ * an answer away, so new screens stay off until they are added here. In a test,
+ * nothing may glow from choosing the name until the task is over.
  */
 export const glowScreens: ReadonlySet<string> = new Set<
-  HelpScreen | "test.start" | "test.end" | "results"
+  HelpScreen | "test.start" | "test.home" | "test.end" | "results"
 >([
   "send-money.intro",
   "send-money.home",
@@ -18,6 +18,7 @@ export const glowScreens: ReadonlySet<string> = new Set<
   "spot-scam.intro",
   "spot-scam.done",
   "test.start",
+  "test.home",
   "test.end",
   "results",
 ]);

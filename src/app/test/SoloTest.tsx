@@ -89,7 +89,9 @@ export function SoloTest({ test }: { test: TestName }) {
         </button>
       )}
 
-      {step === "home" && <PracticeHome onSend={() => act({ type: "next" })} />}
+      {step === "home" && (
+        <PracticeHome isGlowing={isGlowing} onSend={() => act({ type: "next" })} />
+      )}
 
       {step === "person" && (
         <PersonChoices people={people} onChoose={(id) => act({ type: "choosePerson", id })} />
