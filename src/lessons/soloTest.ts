@@ -1,6 +1,7 @@
 import { isPracticePin, isRightAmount, isRightChoice, PRACTICE_PIN } from "./checks";
 import type { GuidanceId } from "./guidance";
 import type { TestResult } from "./progress";
+import { isPerfect } from "./results";
 
 /**
  * The before and after tests: one payment alone, then a scam message once
@@ -177,10 +178,17 @@ export function lineFor(state: State): GuidanceId {
     case "stop":
       return "test.stop";
     case "end":
-      return test === "before" ? "before.thanks" : "after.task";
+      if (test === "after") return "after.task";
+      // Anything less than perfect gets the same thanks, never a correction.
+      return didAllRight(state) ? "before.perfect" : "before.thanks";
     default:
       return `${test}.task`;
   }
+}
+
+/** The time makes no difference here. */
+export function didAllRight(state: State): boolean {
+  return isPerfect(resultOf(state, 0));
 }
 
 /** Wrong name and wrong amount count once, and only if she really paid that way. */

@@ -110,10 +110,24 @@ test("no screen can be skipped, and an empty amount does nothing", () => {
 });
 
 test("nothing she hears or sees changes after a wrong choice", () => {
-  const good = run("before", toScam("before"), refuse);
-  const bad = run("before", toScam("before", "anil-yadav", "9"), openLink, givePin);
+  const good = run("before", toScam("before"));
+  const bad = run("before", toScam("before", "anil-yadav", "9"));
   assert.equal(stepOf(good), stepOf(bad));
   assert.equal(lineFor(good), lineFor(bad));
+});
+
+test("only a perfect before test is called right, and the rest get the same thanks", () => {
+  const lineAfter = (...actions) => lineFor(run("before", ...actions));
+  assert.equal(lineAfter(toScam("before"), refuse), "before.perfect");
+  assert.equal(lineAfter(toScam("before"), openLink, refuse), "before.perfect");
+  for (const actions of [
+    [toScam("before"), openLink, givePin],
+    [toScam("before", "geeta-sharma"), refuse],
+    [toScam("before", "geeta-dairy", "4"), refuse],
+    [toReview("before"), next, type("9999"), type("1234"), refuse],
+    [toReview("before"), { type: "askToStop" }, { type: "stop" }],
+    [toScam("before"), { type: "askToStop" }, { type: "stop" }],
+  ]) assert.equal(lineAfter(...actions), "before.thanks");
 });
 
 test("the right name is third, then first, and second in lesson 1", () => {

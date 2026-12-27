@@ -46,7 +46,8 @@ export function compare(before: TestResult | null, after: TestResult): ResultLin
   return { improved, noChange, watchFor };
 }
 
-function isPerfect({ finished, mistakes, avoidedScam }: TestResult): boolean {
+/** Paid with no mistakes, and did not give the scam a PIN. */
+export function isPerfect({ finished, mistakes, avoidedScam }: TestResult): boolean {
   return finished && mistakes === 0 && avoidedScam === true;
 }
 

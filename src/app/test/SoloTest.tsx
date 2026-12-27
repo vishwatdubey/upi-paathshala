@@ -2,12 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer } from "react";
-import { mainButton } from "@/components/buttonStyles";
+import { mainButton, plainButton } from "@/components/buttonStyles";
 import { LessonFrame } from "@/components/LessonFrame";
 import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
 import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
 import { finishPart, getProgress } from "@/lessons/progress";
 import {
+  didAllRight,
   initialState,
   lineFor,
   reducer,
@@ -149,6 +150,17 @@ export function SoloTest({ test }: { test: TestName }) {
           onClick={() => leaveFor("/lessons/send-money")}
         >
           आगे बढ़ें
+        </button>
+      )}
+
+      {/* She may not need the lessons, so she can choose. */}
+      {isEnd && didAllRight(state) && (
+        <button
+          type="button"
+          className={`${plainButton} text-2xl`}
+          onClick={() => leaveFor("/")}
+        >
+          घर जाएँ
         </button>
       )}
     </LessonFrame>
