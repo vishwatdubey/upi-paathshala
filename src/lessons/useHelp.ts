@@ -221,11 +221,7 @@ async function askServer(
     const response = await fetch(`/api/help?screen=${screen}`, {
       method: "POST",
       body: recorded,
-      headers: {
-        "Content-Type": recorded.type,
-        // For trying things out: add ?fake=error and so on to the lesson address.
-        "x-fake-reply": new URLSearchParams(location.search).get("fake") ?? "",
-      },
+      headers: { "Content-Type": recorded.type },
       signal: AbortSignal.any([signal, AbortSignal.timeout(replyTimeoutMs)]),
     });
     if (!response.ok) return "failed";

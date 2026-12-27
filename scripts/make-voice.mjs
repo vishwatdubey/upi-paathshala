@@ -3,7 +3,7 @@
  * Run by hand on this computer only; the website just plays the saved files.
  *
  * npm run voice                      shows what is missing, makes no calls
- * npm run voice -- --max-calls 10    makes the missing files, retries included
+ * npm run voice -- --max-calls 10    makes the missing files, never more than 10 calls
  *
  * A line is made again only if its text or the voice settings changed.
  */
@@ -59,12 +59,8 @@ function callSarvam(request) {
 }
 
 async function make({ id, request }) {
-  let response = await callSarvam(request);
-  // Other errors (bad request, bad key, no credit) would only fail again.
-  if (response.status === 429 || response.status >= 500) {
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    response = await callSarvam(request);
-  }
+  // Never retried on its own, to protect the credits. Run the script again instead.
+  const response = await callSarvam(request);
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     throw new Error(`Sarvam answered ${response.status}: ${body?.error?.message ?? "no details"}`);

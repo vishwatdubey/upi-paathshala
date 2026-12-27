@@ -1,9 +1,9 @@
 import type { NextRequest } from "next/server";
 import type { HelpReply } from "@/lessons/helpQuestions";
-import { maxAudioBytes } from "@/lessons/helpSettings";
 import { isHelpScreen } from "@/lessons/helpScreens";
-import { scoreQuestions, transcribe } from "@/server/help/fakeSarvam";
-import { pickQuestion } from "@/server/help/pickQuestion";
+import { maxAudioBytes, replyTimeoutMs } from "@/lessons/helpSettings";
+import { pickQuestion, topTwo } from "@/server/help/pickQuestion";
+import { SarvamError, scoreQuestions, transcribe } from "@/server/help/sarvam";
 import { isOverLimit } from "@/server/help/visitorLimit";
 
 /**
@@ -19,20 +19,35 @@ export async function POST(request: NextRequest) {
   if (!isHelpScreen(screen)) return problem(400);
 
   // Other websites cannot send this type here without our permission.
-  if (!request.headers.get("content-type")?.startsWith("audio/")) return problem(415);
+  const type = request.headers.get("content-type") ?? "";
+  if (!type.startsWith("audio/")) return problem(415);
 
   const audio = await readAudio(request);
   if (audio === "too big") return problem(413);
   if (audio.byteLength === 0) return problem(400);
 
-  const fake = request.headers.get("x-fake-reply") ?? "";
+  // Covers both Sarvam calls, and stops them if the learner leaves.
+  const signal = AbortSignal.any([request.signal, AbortSignal.timeout(replyTimeoutMs)]);
   try {
-    const said = await transcribe(audio, fake);
-    if (said.trim() === "") return reply("silence");
-    return reply(pickQuestion(await scoreQuestions(said, screen, fake)));
-  } catch {
+    const said = await transcribe(audio, type, signal);
+    if (said.trim() === "") {
+      showTester("silence, no words heard");
+      return reply("silence");
+    }
+    const scores = await scoreQuestions(said, screen, signal);
+    const chosen = pickQuestion(scores);
+    showTester(`${chosen} | ${topTwo(scores)}`);
+    return reply(chosen);
+  } catch (error) {
+    // Any other error could quote Sarvam's reply, and so what was said.
+    showTester(`failed: ${error instanceof SarvamError ? error.message : "slow, or no connection"}`);
     return problem(502);
   }
+}
+
+/** For tuning the cut-offs with `npm run dev`. Never what was said. */
+function showTester(result: string) {
+  if (process.env.NODE_ENV === "development") console.log(`[help] ${result}`);
 }
 
 function reply(result: HelpReply["result"]) {
@@ -44,7 +59,9 @@ function problem(status: number) {
 }
 
 /** Stops reading as soon as the recording is too big. */
-async function readAudio(request: Request): Promise<Uint8Array | "too big"> {
+async function readAudio(
+  request: Request,
+): Promise<Uint8Array<ArrayBuffer> | "too big"> {
   const parts: Uint8Array[] = [];
   let size = 0;
   const reader = request.body?.getReader();

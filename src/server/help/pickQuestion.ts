@@ -23,3 +23,12 @@ export function pickQuestion({ choice, probabilities }: ScoredChoice): HelpQuest
   // Written so that a missing score fails too.
   return top >= cutoffs.minTop && lead >= cutoffs.minLead ? choice : "not-understood";
 }
+
+/** The two best ids with their scores, for tuning the cut-offs. */
+export function topTwo({ probabilities }: ScoredChoice): string {
+  return Object.entries(probabilities)
+    .sort(([, a], [, b]) => b - a)
+    .slice(0, 2)
+    .map(([id, score]) => `${id} ${score.toFixed(2)}`)
+    .join(", ");
+}

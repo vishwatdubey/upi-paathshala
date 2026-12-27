@@ -32,46 +32,51 @@ Read this first. Update it after each step.
 ### Step 3, parts B and C: Hindi voice in lesson 1
 - Voice picked by the user: `aparna_hi_customer`, `bulbul:v4-flash`, pace 0.9. ₹2 per 1,000 characters.
 - `npm run voice` lists lines with no audio, or whose text or voice settings changed. It makes no calls.
-- `npm run voice -- --max-calls N` makes them. N includes retries. Ask the user before more than 5 calls.
+- `npm run voice -- --max-calls N` makes them. Each line is one call, never retried. Ask the user before more than 5 calls.
 - Audio is in `public/audio/<guidance id>.mp3`; `scripts/voice-record.json` remembers how each was made.
 - `src/lessons/voice.ts`: one player for the whole site, so lines never overlap. Reuse for new lessons.
 - `StartLink` starts the first line inside the tap, because phones block sound before one.
 - "फिर से सुनें" is beside "पीछे" on every lesson screen. An equal space beside it is kept for the help button.
 - Going back from the last screen, by phone or on screen, goes home.
 - Tested in headless Chrome: every line, repeated mistakes, sound blocked until a tap, audio files missing.
-- The website makes no Sarvam calls. Total calls so far: 12 (3 samples, 9 lines; one sample was reused).
+- Playing a line makes no Sarvam call. Calls in this step: 12 (3 samples, 9 lines; one sample was reused).
 
-### Step 4, parts A and B: Help button in lesson 1 (fake Sarvam replies only)
-- The user approved the Hindi lines. All are in `src/lessons/guidance.ts`; 27 have no audio yet, so they show as text only.
+### Step 4, parts A and B: Help button in lesson 1
+- The user approved the Hindi lines. All are in `src/lessons/guidance.ts`.
 - `src/lessons/helpQuestions.ts`: the fixed list of 11 question ids. `sendMoneyHelp.ts`: our answer for each id on each screen.
-- `src/lessons/helpSettings.ts`: every number to tune, including the two cut-offs (top score 0.5, lead 0.2; both are first guesses).
+- `src/lessons/helpSettings.ts`: every number to tune, including the two cut-offs (top score 0.5, lead 0.2).
 - `src/lessons/useHelp.ts`: the button's states, the 10-second reminder and all failure messages. It cannot move the lesson.
 - `src/lessons/recorder.ts`: stops after 2 quiet seconds, a tap, or 15 seconds. Gives up after 7 seconds of silence and sends nothing.
 - `src/app/api/help/route.ts`: recording in, one question id out. Saves and logs nothing. Limits: 500 KB, 30 requests per 10 minutes per address.
 - `src/server/help/pickQuestion.ts`: an unknown id, a low score or two close scores become "not understood".
 - `<SendMoneyLesson helpOn={false} />` turns off help, the teaching line and the reminder, for the "alone" tasks.
 - Any playing line is stopped before the mic starts. The mic goes off when the screen changes or the learner leaves.
-- To try a case, add `?fake=` to the lesson address: any question id, or `unsure`, `close`, `unknown`, `silence`, `slow`, `error`.
-- Tested in headless Chrome at 360x640 with a pretend mic, plus the server route directly. No Sarvam calls were made.
+- Tested in headless Chrome at 360x640 with a pretend mic, plus the server route directly, using pretend replies (now removed).
 
-Decisions for part C:
+### Step 4, part C: Real help in lesson 1
+- The 27 help lines now have audio: 27 calls, 1,636 characters, about ₹3.27.
+- `src/server/help/sarvam.ts`: the only file that calls Sarvam. Two calls per question, never retried, 10 seconds for both.
 - Speech to text: `saaras:v4`, REST, `hi-IN`, ₹0.49 a minute. Picking the id: `sarvam-prism`, `POST /v2/systemone`, a `choice` question, ₹4 per 10 lakh tokens.
+- `src/server/help/prismGuide.ts`: what each question id means, with example phrases. Widen these if a fair question is missed.
+- While developing, the terminal prints only the chosen id and its top two scores, never what was said.
 - Backup only, not built: `sarvam-105b` chat with a strict JSON list of ids, if Prism does badly in Hindi.
-- Real calls replace `src/server/help/fakeSarvam.ts`. Remove the `x-fake-reply` header at the same time.
+- Tested with a pretend Sarvam: low and close scores, silence, errors, a slow reply. No retries, no spoken words in the log.
+- Two real requests with our own saved lines chose the right id, at 0.93 and 0.95, in under a second.
+- The user tried it with their own voice and said it works fine. The cut-offs were kept.
+- Real help requests: limit 10 (2 by us, up to 8 by the user). Ask before making more.
 
 ## Known limits
 
-- Help answers are pretend until part C, so do not put this version online.
+- Help makes real, paid Sarvam calls, in development too. Staying silent sends nothing.
+- Early in testing, the user saw some related questions, worded differently, come back as "not understood". No scores were noted. If it happens again, check the `[help]` line first.
 - The request limit is counted in the server's memory, so it resets on restart and each server copy counts alone.
 - Browsers allow the mic only on https or localhost, so a phone test of help needs an https address.
-
 - The user tested lesson 1 with voice on a laptop: all good. The phone test is still to do (sound after the first tap, back button, fit).
 - Not tested on a real phone or with a screen reader.
 
 ## Next
 
-- Step 4, part C, only after the user says go: make the 27 audio lines, switch to real Sarvam calls (at most 10 test requests, no automatic retries), then the user tries it by voice.
-- After that, likely lesson 2, "pay by QR".
+- Likely lesson 2, "pay by QR". Wait for the user to say go.
 
 ## Not started
 
