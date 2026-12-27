@@ -47,7 +47,7 @@ Read this first. Update it after each step.
 - `src/lessons/helpSettings.ts`: every number to tune, including the two cut-offs (top score 0.5, lead 0.2).
 - `src/lessons/useHelp.ts`: the button's states, the 10-second reminder and all failure messages. It cannot move the lesson.
 - `src/lessons/recorder.ts`: stops after 2 quiet seconds, a tap, or 15 seconds. Gives up after 7 seconds of silence and sends nothing.
-- `src/app/api/help/route.ts`: recording in, one question id out. Saves and logs nothing. Limits: 500 KB, 30 requests per 10 minutes per address.
+- `src/app/api/help/route.ts`: recording in, one question id out. Saves and logs nothing. Recordings up to 500 KB. Question limits: see step 5.
 - `src/server/help/pickQuestion.ts`: an unknown id, a low score or two close scores become "not understood".
 - `<SendMoneyLesson helpOn={false} />` turns off help, the teaching line and the reminder, for the "alone" tasks.
 - Any playing line is stopped before the mic starts. The mic goes off when the screen changes or the learner leaves.
@@ -63,20 +63,36 @@ Read this first. Update it after each step.
 - Tested with a pretend Sarvam: low and close scores, silence, errors, a slow reply. No retries, no spoken words in the log.
 - Two real requests with our own saved lines chose the right id, at 0.93 and 0.95, in under a second.
 - The user tried it with their own voice and said it works fine. The cut-offs were kept.
-- Real help requests: limit 10 (2 by us, up to 8 by the user). Ask before making more.
+- Real help requests while testing: we agreed on 10 (2 by us, up to 8 by the user). Ask before making more. This is not in the code.
+
+### Step 5, part A: Ready to go online
+- No key or `.env` file is in any commit. `?fake=` does nothing in the production build.
+- `src/server/help/limits.ts`: 20 questions per visitor per 10 minutes, 100 a day for everyone, reset at midnight in India.
+- Each question is counted before any Sarvam call, in Upstash Redis (free plan, plain web requests, no package added).
+- Live site: if Upstash is missing or down, help is blocked. `npm run dev` uses the in-memory visitor limit only, never Upstash.
+- `HELP_LIMIT_PER_VISITOR` and `HELP_LIMIT_PER_DAY` in Vercel's settings change the limits. Redeploy after changing them.
+- When blocked, the learner gets the usual "help not available" message and the lesson goes on. The log says only why.
+- Upstash holds only counts and a scrambled visitor address, never recordings or words.
+- `npm test`: 21 tests of the help route in `tests/`, with pretend Upstash and Sarvam. No web calls.
+- Also checked on the production build with a real local Redis: exactly 20 and 100 with everyone asking at once.
+- Checked in headless Chrome: the message shows and the lesson goes on, with Upstash not set up and with the daily total reached.
+- Sarvam lists both WebM (Android, newer iPhones) and MP4 (older iPhones) as supported. Not tried with a real iPhone recording.
+- Sarvam calls in this step: none.
 
 ## Known limits
 
 - Help makes real, paid Sarvam calls, in development too. Staying silent sends nothing.
 - Early in testing, the user saw some related questions, worded differently, come back as "not understood". No scores were noted. If it happens again, check the `[help]` line first.
-- The request limit is counted in the server's memory, so it resets on restart and each server copy counts alone.
+- People on the same Wi-Fi or mobile network may share one visitor limit. Raise it in Vercel for judging if needed.
+- `npm start` on a laptop counts as the live site, so help is blocked there. Use `npm run dev`.
 - Browsers allow the mic only on https or localhost, so a phone test of help needs an https address.
 - The user tested lesson 1 with voice on a laptop: all good. The phone test is still to do (sound after the first tap, back button, fit).
 - Not tested on a real phone or with a screen reader.
 
 ## Next
 
-- Likely lesson 2, "pay by QR". Wait for the user to say go.
+- Step 5, part B: the user puts the site online (GitHub, Vercel, Upstash). When they say it is live, give a short phone test checklist.
+- After that, likely lesson 2, "pay by QR". Wait for the user to say go.
 
 ## Not started
 

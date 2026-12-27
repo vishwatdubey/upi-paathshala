@@ -31,5 +31,17 @@ export const replyTimeoutMs = 10_000;
 /** 15 seconds of speech is usually under 250 KB. */
 export const maxAudioBytes = 500_000;
 
-/** Many phones can share one address in India, so this is not very strict. */
-export const visitorLimit = { requests: 30, windowMs: 10 * 60_000 };
+/**
+ * How many questions help will answer. Many phones can share one address in
+ * India, so the visitor limit is not very strict. On Vercel, change them with
+ * HELP_LIMIT_PER_VISITOR and HELP_LIMIT_PER_DAY, then redeploy.
+ */
+export const helpLimits = {
+  perVisitor: 20,
+  visitorWindowMs: 10 * 60_000,
+  /** Everyone together, from midnight to midnight in India. */
+  perDay: 100,
+};
+
+/** If the online counter is slower than this, help is off for that question. */
+export const counterTimeoutMs = 3_000;

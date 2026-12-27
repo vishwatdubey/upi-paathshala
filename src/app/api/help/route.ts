@@ -2,19 +2,15 @@ import type { NextRequest } from "next/server";
 import type { HelpReply } from "@/lessons/helpQuestions";
 import { isHelpScreen } from "@/lessons/helpScreens";
 import { maxAudioBytes, replyTimeoutMs } from "@/lessons/helpSettings";
+import { countQuestion } from "@/server/help/limits";
 import { pickQuestion, topTwo } from "@/server/help/pickQuestion";
 import { SarvamError, scoreQuestions, transcribe } from "@/server/help/sarvam";
-import { isOverLimit } from "@/server/help/visitorLimit";
 
 /**
  * Takes a recording and the current screen, and answers with one question id.
  * The recording and its words are never saved, logged or sent back.
  */
 export async function POST(request: NextRequest) {
-  if (isOverLimit(request.headers.get("x-forwarded-for") ?? "unknown")) {
-    return problem(429);
-  }
-
   const screen = request.nextUrl.searchParams.get("screen");
   if (!isHelpScreen(screen)) return problem(400);
 
@@ -26,8 +22,19 @@ export async function POST(request: NextRequest) {
   if (audio === "too big") return problem(413);
   if (audio.byteLength === 0) return problem(400);
 
-  // Covers both Sarvam calls, and stops them if the learner leaves.
+  // Covers the count and both Sarvam calls, and stops them if the learner leaves.
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(replyTimeoutMs)]);
+
+  // Must stay before any Sarvam call. Vercel sets this header itself, so a
+  // visitor cannot fake their address.
+  const address = request.headers.get("x-forwarded-for") ?? "unknown";
+  const blocked = await countQuestion(address, signal);
+  if (blocked) {
+    // Shown in Vercel's logs too. Says only why, never who or what.
+    console.warn(`[help] blocked: ${blocked}`);
+    return problem(blocked === "visitor limit" || blocked === "daily total" ? 429 : 503);
+  }
+
   try {
     const said = await transcribe(audio, type, signal);
     if (said.trim() === "") {
