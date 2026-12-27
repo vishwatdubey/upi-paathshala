@@ -10,6 +10,7 @@ export function LessonFrame({
   guidanceId,
   isMistake,
   help,
+  onStop,
   onBack,
   onListenAgain,
   children,
@@ -18,6 +19,8 @@ export function LessonFrame({
   isMistake: boolean;
   /** Null when help is off. */
   help: Help | null;
+  /** Tests only. Takes the place of the help button. */
+  onStop?: () => void;
   onBack: () => void;
   onListenAgain: () => void;
   children: ReactNode;
@@ -48,6 +51,15 @@ export function LessonFrame({
           फिर से सुनें
         </button>
         {help && <HelpButton help={help} />}
+        {onStop && (
+          <button
+            type="button"
+            onClick={onStop}
+            className={`${plainButton} text-xl whitespace-nowrap`}
+          >
+            यहीं रुकें
+          </button>
+        )}
       </div>
 
       <div

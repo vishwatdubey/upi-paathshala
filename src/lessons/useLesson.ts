@@ -5,13 +5,15 @@ import type { HelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
 import { useHelp } from "./useHelp";
 import { useStepHistory } from "./useStepHistory";
-import { playLine, replayLine, stopVoice } from "./voice";
+import { playLine, replayLine, stopOtherLines, stopVoice } from "./voice";
 
 /** Taps this soon after a new screen are the tail of a double tap. */
 const DOUBLE_TAP_MS = 400;
 
 /** What every lesson can do, besides its own actions. */
 type SharedAction = { type: "backTo"; stepIndex: number } | { type: "restart" };
+
+type Destination = "/" | "/lessons/send-money" | "/lessons/spot-scam" | "/test/after" | "/results";
 
 /** Everything the lessons share: voice, help, both back buttons and clearing up. */
 export function useLesson<Action>({
@@ -21,11 +23,12 @@ export function useLesson<Action>({
   wrongTries,
   guidanceId,
   lineAfter,
+  isSilent = false,
   helpOn,
   answerFor,
   dispatch,
 }: {
-  screen: HelpScreen;
+  screen: HelpScreen | `test.${string}`;
   /** 0 on the first screen. Goes up by one with every screen after it. */
   stepIndex: number;
   isFinished: boolean;
@@ -33,6 +36,8 @@ export function useLesson<Action>({
   guidanceId: GuidanceId;
   /** Spoken straight after `guidanceId`. */
   lineAfter?: GuidanceId;
+  /** True when the line is spoken only if she asks for it. */
+  isSilent?: boolean;
   /** The one switch for the help button and its 10-second reminder. */
   helpOn: boolean;
   answerFor: (question: HelpQuestion, lineOnScreen: GuidanceId) => GuidanceId;
@@ -40,6 +45,8 @@ export function useLesson<Action>({
 }) {
   const router = useRouter();
   const shownAt = useRef(0);
+  /** Where to go after the end. The phone's back button goes home. */
+  const destination = useRef<Destination>("/");
   const help = useHelp({
     enabled: helpOn,
     screen,
@@ -54,8 +61,9 @@ export function useLesson<Action>({
   }, [screen]);
 
   useEffect(() => {
-    playLine(guidanceId, lineAfter);
-  }, [guidanceId, lineAfter, wrongTries]);
+    if (isSilent) stopOtherLines(guidanceId);
+    else playLine(guidanceId, ...(lineAfter ? [lineAfter] : []));
+  }, [guidanceId, lineAfter, isSilent, wrongTries]);
 
   useEffect(() => stopVoice, []);
 
@@ -67,7 +75,10 @@ export function useLesson<Action>({
     stepIndex,
     isFinished,
     onBackTo: (index) => dispatch({ type: "backTo", stepIndex: index }),
-    onLeaveFinished: () => router.replace("/"),
+    onLeaveFinished: () => {
+      router.replace(destination.current);
+      destination.current = "/";
+    },
   });
 
   function isDoubleTap() {
@@ -87,7 +98,12 @@ export function useLesson<Action>({
     },
     listenAgain() {
       help?.clear();
-      replayLine(guidanceId, lineAfter);
+      replayLine(guidanceId, ...(lineAfter ? [lineAfter] : []));
+    },
+    /** From the last screen only. Clears its steps from the browser's history first. */
+    leaveFor(href: Destination) {
+      destination.current = href;
+      window.history.go(-stepIndex);
     },
   };
 }

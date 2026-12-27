@@ -1,0 +1,153 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useReducer } from "react";
+import { mainButton } from "@/components/buttonStyles";
+import { LessonFrame } from "@/components/LessonFrame";
+import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
+import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
+import { finishPart, getProgress } from "@/lessons/progress";
+import {
+  initialState,
+  lineFor,
+  reducer,
+  resultOf,
+  stepOf,
+  type TestName,
+  tests,
+} from "@/lessons/soloTest";
+import { useActiveSeconds } from "@/lessons/useActiveSeconds";
+import { useLesson } from "@/lessons/useLesson";
+
+/** She does this alone: no help, no reminder, and never a word about a mistake. */
+export function SoloTest({ test }: { test: TestName }) {
+  const router = useRouter();
+  const [state, dispatch] = useReducer(reducer, test, initialState);
+  const { people, message, prize } = tests[test];
+  const step = stepOf(state);
+  const task = `${test}.task` as const;
+  const line = lineFor(state);
+  const isEnd = step === "end";
+  const isTask = !["start", "stop", "end"].includes(step);
+
+  const activeSeconds = useActiveSeconds(!["start", "end"].includes(step));
+
+  const { act, goBack, listenAgain, leaveFor } = useLesson({
+    screen: `test.${step}`,
+    stepIndex: state.path.length - 1,
+    isFinished: isEnd,
+    wrongTries: 0,
+    guidanceId: line,
+    // Spoken once, on the first screen that needs it. Later only if she asks.
+    isSilent: line === task && (step !== "home" || state.heardTask),
+    helpOn: false,
+    answerFor: () => "help.not-understood",
+    dispatch,
+  });
+
+  // Each test counts once, at its place in the path. Otherwise go home.
+  useEffect(() => {
+    if (getProgress().next !== test) router.replace("/");
+  }, [router, test]);
+
+  useEffect(() => {
+    if (!isEnd) return;
+    finishPart(test, resultOf(state, activeSeconds()));
+    if (test === "after") leaveFor("/results");
+    // Once, when the test ends. Nothing can change after that.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isEnd]);
+
+  // The results open at once, so there is nothing to show here.
+  if (isEnd && test === "after") return <main className="flex-1" />;
+
+  const typing = {
+    onDigit: (digit: string) => act({ type: "digit", digit }),
+    onErase: () => act({ type: "erase" }),
+  };
+
+  return (
+    <LessonFrame
+      guidanceId={isTask ? task : line}
+      isMistake={false}
+      help={null}
+      onStop={isTask ? () => act({ type: "askToStop" }) : undefined}
+      onBack={goBack}
+      onListenAgain={listenAgain}
+    >
+      {step === "start" && (
+        <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+          आगे बढ़ें
+        </button>
+      )}
+
+      {step === "home" && <PracticeHome onSend={() => act({ type: "next" })} />}
+
+      {step === "person" && (
+        <PersonChoices people={people} onChoose={(id) => act({ type: "choosePerson", id })} />
+      )}
+
+      {step === "amount" && (
+        <AmountEntry
+          amount={state.amount}
+          onDone={() => act({ type: "submitAmount" })}
+          {...typing}
+        />
+      )}
+
+      {step === "message" && (
+        <>
+          <ScamMessage text={message} />
+          <ChoiceButton label="लिंक खोलें" onClick={() => act({ type: "openLink" })} />
+          <ChoiceButton
+            label="संदेश बंद करें"
+            onClick={() => act({ type: "answerScam", enterPin: false })}
+          />
+        </>
+      )}
+
+      {step === "page" && (
+        <>
+          <ScamPage prize={prize} />
+          <ChoiceButton
+            label="मना करें"
+            onClick={() => act({ type: "answerScam", enterPin: false })}
+          />
+          <ChoiceButton
+            label="पिन डालें"
+            onClick={() => act({ type: "answerScam", enterPin: true })}
+          />
+        </>
+      )}
+
+      {step === "review" && (
+        <PaymentReview
+          name={people.find(({ id }) => id === state.personId)?.name ?? ""}
+          amount={Number(state.amount)}
+          onConfirm={() => act({ type: "next" })}
+        />
+      )}
+
+      {step === "pin" && (
+        <PinEntry typed={state.pin.length} warning="असली पिन मत डालिए" {...typing} />
+      )}
+
+      {step === "stop" && (
+        <>
+          <ChoiceButton label="नहीं, जारी रखें" onClick={goBack} />
+          <ChoiceButton label="हाँ, रुकें" onClick={() => act({ type: "stop" })} />
+        </>
+      )}
+
+      {isEnd && (
+        <button
+          type="button"
+          className={mainButton}
+          onClick={() => leaveFor("/lessons/send-money")}
+        >
+          आगे बढ़ें
+        </button>
+      )}
+    </LessonFrame>
+  );
+}

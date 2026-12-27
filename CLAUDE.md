@@ -43,4 +43,5 @@ Learner flow: try a task alone, do 3 guided lessons (send money, spot a prize sc
 
 ## Notes
 
+- Whenever the user asks for a plan, also save the whole plan as one Markdown file in `/local/plans/`, with a short clear name, so they can copy and share it. Tell them the file path. Update the same file if the plan changes.
 - `/local/` holds the user's personal files. It is ignored by git; never commit it.

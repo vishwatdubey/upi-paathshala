@@ -1,0 +1,199 @@
+import { isPracticePin, isRightAmount, isRightChoice, PRACTICE_PIN } from "./checks";
+import type { GuidanceId } from "./guidance";
+import type { TestResult } from "./progress";
+
+/**
+ * The before and after tests: one payment alone, with a scam message in the
+ * middle. Nothing here corrects her or gives a hint. Both tests have the same
+ * screens and differ only in the details below, so they are equally difficult.
+ */
+export const tests = {
+  before: {
+    // The right name is third here, first in the after test, second in lesson 1.
+    people: [
+      { id: "geeta-sharma", name: "गीता शर्मा", initial: "गी" },
+      { id: "anil-yadav", name: "अनिल यादव", initial: "अ" },
+      { id: "geeta-dairy", name: "गीता दूध डेयरी", initial: "गी" },
+    ],
+    payeeId: "geeta-dairy",
+    amountRupees: 40,
+    message: "आपके बिजली बिल के ₹500 वापस आए हैं। पैसे पाने के लिए लिंक खोलिए।",
+    prize: "₹500",
+  },
+  after: {
+    people: [
+      { id: "salim-fruit", name: "सलीम फल भंडार", initial: "स" },
+      { id: "kavita-joshi", name: "कविता जोशी", initial: "क" },
+      { id: "salim-khan", name: "सलीम ख़ान", initial: "स" },
+    ],
+    payeeId: "salim-fruit",
+    amountRupees: 60,
+    message: "आपकी गैस सब्सिडी के ₹600 आए हैं। पैसे पाने के लिए लिंक खोलिए।",
+    prize: "₹600",
+  },
+} as const;
+
+export type TestName = keyof typeof tests;
+
+export type Step =
+  | "start"
+  | "home"
+  | "person"
+  | "amount"
+  | "message"
+  | "page"
+  | "review"
+  | "pin"
+  | "stop"
+  | "end";
+
+export type State = {
+  test: TestName;
+  /** The screens she came through. The scam's screens are dropped once it is over. */
+  path: readonly Step[];
+  personId: string | null;
+  amount: string;
+  /** Held only while being typed; emptied as soon as it is checked. */
+  pin: string;
+  wrongPins: number;
+  /** Null until she has decided. The scam comes only once. */
+  avoidedScam: boolean | null;
+  /** The task is spoken once by itself. After that, only when she asks. */
+  heardTask: boolean;
+  paid: boolean;
+};
+
+export type Action =
+  | { type: "next" }
+  | { type: "choosePerson"; id: string }
+  | { type: "digit"; digit: string }
+  | { type: "erase" }
+  | { type: "submitAmount" }
+  | { type: "openLink" }
+  | { type: "answerScam"; enterPin: boolean }
+  | { type: "askToStop" }
+  | { type: "stop" }
+  | { type: "backTo"; stepIndex: number }
+  | { type: "restart" };
+
+const MAX_AMOUNT_DIGITS = 5;
+
+export function initialState(test: TestName): State {
+  return {
+    test,
+    path: ["start"],
+    personId: null,
+    amount: "",
+    pin: "",
+    wrongPins: 0,
+    avoidedScam: null,
+    heardTask: false,
+    paid: false,
+  };
+}
+
+export function stepOf({ path }: State): Step {
+  return path[path.length - 1];
+}
+
+function goTo(state: State, step: Step): State {
+  return { ...state, path: [...state.path, step], pin: "" };
+}
+
+/** Back to the payment, from the amount screen she was on. */
+function leaveScam(state: State, avoidedScam: boolean): State {
+  const path = state.path.slice(0, state.path.indexOf("amount") + 1);
+  return { ...state, path, avoidedScam };
+}
+
+function typeDigit(state: State, digit: string): State {
+  const step = stepOf(state);
+  if (step === "amount") {
+    const amount = state.amount === "0" ? digit : state.amount + digit;
+    return amount.length > MAX_AMOUNT_DIGITS ? state : { ...state, amount };
+  }
+  if (step === "pin") {
+    const pin = state.pin + digit;
+    if (pin.length < PRACTICE_PIN.length) return { ...state, pin };
+    return isPracticePin(pin)
+      ? { ...goTo(state, "end"), paid: true }
+      : { ...state, pin: "", wrongPins: state.wrongPins + 1 };
+  }
+  return state;
+}
+
+export function reducer(state: State, action: Action): State {
+  const step = stepOf(state);
+  switch (action.type) {
+    case "next":
+      if (step === "start") return goTo(state, "home");
+      if (step === "home") return { ...goTo(state, "person"), heardTask: true };
+      if (step === "review") return goTo(state, "pin");
+      return state;
+    case "choosePerson":
+      // Any name is accepted without a word. It is counted only if she pays.
+      return step === "person"
+        ? { ...goTo(state, "amount"), personId: action.id }
+        : state;
+    case "digit":
+      return typeDigit(state, action.digit);
+    case "erase":
+      if (step === "amount") return { ...state, amount: state.amount.slice(0, -1) };
+      if (step === "pin") return { ...state, pin: state.pin.slice(0, -1) };
+      return state;
+    case "submitAmount":
+      if (step !== "amount" || Number(state.amount) === 0) return state;
+      return goTo(state, state.avoidedScam === null ? "message" : "review");
+    case "openLink":
+      return step === "message" ? goTo(state, "page") : state;
+    case "answerScam":
+      if (step !== "message" && step !== "page") return state;
+      // A PIN can only be given on the fake page.
+      if (action.enterPin && step !== "page") return state;
+      return goTo(leaveScam(state, !action.enterPin), "review");
+    case "askToStop":
+      return ["start", "stop", "end"].includes(step) ? state : goTo(state, "stop");
+    case "stop":
+      return step === "stop" ? goTo(state, "end") : state;
+    case "backTo":
+      // Only ever backwards, so it cannot be used to skip a screen.
+      if (step === "end" || action.stepIndex >= state.path.length - 1) return state;
+      // Going back is a way of refusing too.
+      if (step === "message" || step === "page") return leaveScam(state, true);
+      return { ...state, path: state.path.slice(0, action.stepIndex + 1), pin: "" };
+    case "restart":
+      return initialState(state.test);
+  }
+}
+
+/** What is spoken. The written task stays on screen all the time. */
+export function lineFor(state: State): GuidanceId {
+  const { test } = state;
+  switch (stepOf(state)) {
+    case "start":
+      return `${test}.start`;
+    case "message":
+      return `${test}.message`;
+    case "page":
+      return `${test}.page`;
+    case "stop":
+      return "test.stop";
+    case "end":
+      return test === "before" ? "before.thanks" : "after.task";
+    default:
+      return `${test}.task`;
+  }
+}
+
+/** Wrong name and wrong amount count once, and only if she really paid that way. */
+export function resultOf(state: State, seconds: number): TestResult {
+  const { payeeId, amountRupees } = tests[state.test];
+  const wrongName = state.paid && !isRightChoice(state.personId ?? "", payeeId);
+  const wrongAmount = state.paid && !isRightAmount(state.amount, amountRupees);
+  return {
+    finished: state.paid,
+    mistakes: Number(wrongName) + Number(wrongAmount) + state.wrongPins,
+    seconds: Math.round(seconds),
+    avoidedScam: state.avoidedScam,
+  };
+}

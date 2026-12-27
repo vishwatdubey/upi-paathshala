@@ -1,10 +1,10 @@
 "use client";
 
 import { useReducer } from "react";
-import { mainButton, plainButton } from "@/components/buttonStyles";
+import { mainButton } from "@/components/buttonStyles";
+import { LessonEnd } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
-import { NumberPad } from "@/components/NumberPad";
-import { PRACTICE_PIN } from "@/lessons/checks";
+import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
 import { guidance } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import {
@@ -18,13 +18,15 @@ import {
 } from "@/lessons/sendMoney";
 import { sendMoneyAnswers } from "@/lessons/sendMoneyHelp";
 import { useLesson } from "@/lessons/useLesson";
+import { useNextPart } from "@/lessons/useNextPart";
 
 /** `helpOn` is the one switch for the help button and its 10-second reminder. */
 export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const { step } = state;
   const guidanceId = guidanceFor(state);
-  const { help, act, goBack, listenAgain } = useLesson({
+  const hasNext = useNextPart("send-money", step === "done") === "spot-scam";
+  const { help, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `send-money.${step}`,
     stepIndex: stepIndexOf(state),
     isFinished: step === "done",
@@ -34,16 +36,17 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
     lineAfter: helpOn && step === "intro" ? "help.teach" : undefined,
     helpOn,
     answerFor: (question, lineOnScreen) =>
-      pickAnswer(sendMoneyAnswers, question, step, lineOnScreen),
+      // With "go on" showing at the end, the first screen's answer fits better.
+      hasNext && step === "done" && question === "press-now"
+        ? "send-money.help.press-now.intro"
+        : pickAnswer(sendMoneyAnswers, question, step, lineOnScreen),
     dispatch,
   });
 
-  const numberPad = (
-    <NumberPad
-      onDigit={(digit) => act({ type: "digit", digit })}
-      onErase={() => act({ type: "erase" })}
-    />
-  );
+  const typing = {
+    onDigit: (digit: string) => act({ type: "digit", digit }),
+    onErase: () => act({ type: "erase" }),
+  };
 
   return (
     <LessonFrame
@@ -66,87 +69,29 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
         </>
       )}
 
-      {step === "home" && (
-        <>
-          <div className="rounded-2xl bg-brand/10 px-4 py-6 text-center">
-            <p className="text-2xl font-extrabold text-brand-dark">अभ्यास ऐप</p>
-            <p className="mt-1 text-xl">यहाँ सब कुछ नकली है</p>
-          </div>
-          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
-            पैसे भेजें
-          </button>
-        </>
+      {step === "home" && <PracticeHome onSend={() => act({ type: "next" })} />}
+
+      {step === "person" && (
+        <PersonChoices people={people} onChoose={(id) => act({ type: "choosePerson", id })} />
       )}
 
-      {step === "person" &&
-        people.map((person) => (
-          <button
-            key={person.id}
-            type="button"
-            className={`${plainButton} flex min-h-18 items-center gap-4 px-4 text-left text-2xl`}
-            onClick={() => act({ type: "choosePerson", id: person.id })}
-          >
-            <span
-              aria-hidden="true"
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand text-white"
-            >
-              {person.initial}
-            </span>
-            {person.name}
-          </button>
-        ))}
-
       {step === "amount" && (
-        <>
-          <output
-            aria-label="रकम"
-            className="block text-center text-5xl leading-none font-extrabold"
-          >
-            ₹{state.amount}
-          </output>
-          {numberPad}
-          <button type="button" className={mainButton} onClick={() => act({ type: "submitAmount" })}>
-            आगे बढ़ें
-          </button>
-        </>
+        <AmountEntry
+          amount={state.amount}
+          onDone={() => act({ type: "submitAmount" })}
+          {...typing}
+        />
       )}
 
       {step === "review" && (
-        <>
-          <dl className="rounded-2xl border-2 border-brand bg-white px-4 py-4">
-            <dt className="text-xl">नाम</dt>
-            <dd className="text-3xl font-extrabold">{payee.name}</dd>
-            <dt className="mt-3 text-xl">रकम</dt>
-            <dd className="text-4xl font-extrabold">₹{amountRupees}</dd>
-          </dl>
-          <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
-            सही है
-          </button>
-        </>
+        <PaymentReview
+          name={payee.name}
+          amount={amountRupees}
+          onConfirm={() => act({ type: "next" })}
+        />
       )}
 
-      {step === "pin" && (
-        <>
-          <p className="rounded-2xl bg-practice px-4 py-1 text-center text-2xl font-extrabold">
-            अभ्यास पिन: {PRACTICE_PIN}
-          </p>
-          <div
-            role="img"
-            aria-label={`${PRACTICE_PIN.length} में से ${state.pin.length} अंक डाले`}
-            className="flex justify-center gap-5"
-          >
-            {Array.from(PRACTICE_PIN, (_, i) => (
-              <span
-                key={i}
-                className={`size-6 rounded-full border-3 border-brand ${
-                  i < state.pin.length ? "bg-brand" : "bg-white"
-                }`}
-              />
-            ))}
-          </div>
-          {numberPad}
-        </>
-      )}
+      {step === "pin" && <PinEntry typed={state.pin.length} {...typing} />}
 
       {step === "done" && (
         <>
@@ -157,9 +102,10 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
             <p className="mt-2 text-2xl font-extrabold">{payee.name}</p>
             <p className="text-4xl font-extrabold">₹{amountRupees}</p>
           </div>
-          <button type="button" className={mainButton} onClick={() => act({ type: "restart" })}>
-            फिर से करें
-          </button>
+          <LessonEnd
+            onNext={hasNext ? () => leaveFor("/lessons/spot-scam") : null}
+            onAgain={() => act({ type: "restart" })}
+          />
         </>
       )}
     </LessonFrame>

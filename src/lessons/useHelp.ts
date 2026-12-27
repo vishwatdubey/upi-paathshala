@@ -48,7 +48,8 @@ export function useHelp({
 }: {
   /** The one switch for help and the 10-second reminder. Off for "alone" tasks. */
   enabled: boolean;
-  screen: HelpScreen;
+  /** Tests have no help, so the server does not know their screens. */
+  screen: HelpScreen | `test.${string}`;
   /** Changes when the lesson moves or a mistake is made; that ends any help. */
   view: string;
   guidanceId: GuidanceId;
@@ -132,7 +133,8 @@ export function useHelp({
     const say = (line: GuidanceId, micSteps: MicSteps | null = null) => {
       if (signal.aborted) return;
       setState({ view, phase: "answering", line, micSteps, answer });
-      replayLine(line, micSteps ?? undefined);
+      if (micSteps) replayLine(line, micSteps);
+      else replayLine(line);
     };
 
     if (!navigator.onLine) return say("help.unavailable");
@@ -225,7 +227,7 @@ export function useHelp({
 
 async function askServer(
   recorded: Blob,
-  screen: HelpScreen,
+  screen: string,
   signal: AbortSignal,
 ): Promise<HelpReply["result"] | "failed"> {
   try {

@@ -1,8 +1,10 @@
 "use client";
 
 import { useReducer } from "react";
-import { mainButton, plainButton } from "@/components/buttonStyles";
+import { mainButton } from "@/components/buttonStyles";
+import { LessonEnd } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
+import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
 import { guidance } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import {
@@ -14,6 +16,7 @@ import {
 } from "@/lessons/spotScam";
 import { spotScamAnswers } from "@/lessons/spotScamHelp";
 import { useLesson } from "@/lessons/useLesson";
+import { useNextPart } from "@/lessons/useNextPart";
 
 const inRealLife = [
   "पिन मत डालिए",
@@ -26,7 +29,8 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const step = stepOf(state);
   const guidanceId = guidanceFor(state);
-  const { help, act, goBack, listenAgain } = useLesson({
+  const hasNext = useNextPart("spot-scam", step === "done") === "after";
+  const { help, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `spot-scam.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: step === "done",
@@ -40,19 +44,15 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
           : undefined,
     helpOn,
     answerFor: (question, lineOnScreen) =>
-      pickAnswer(spotScamAnswers, question, step, lineOnScreen),
+      // With "go on" showing at the end, the first screen's answer fits better.
+      hasNext && step === "done" && question === "press-now"
+        ? "send-money.help.press-now.intro"
+        : pickAnswer(spotScamAnswers, question, step, lineOnScreen),
     dispatch,
   });
 
-  /** Both choices always look the same, so the design never gives the answer away. */
   const choice = (id: Choice, label: string) => (
-    <button
-      type="button"
-      className={`${plainButton} min-h-16 px-4 text-2xl`}
-      onClick={() => act({ type: "choose", choice: id })}
-    >
-      {label}
-    </button>
+    <ChoiceButton label={label} onClick={() => act({ type: "choose", choice: id })} />
   );
 
   return (
@@ -78,12 +78,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "message" && (
         <>
-          <div className="rounded-2xl border-2 border-foreground/30 bg-white px-4 py-3">
-            <p className="text-xl font-extrabold">अनजान नंबर</p>
-            <p className="mt-1 text-2xl leading-snug">
-              बधाई हो! आपने ₹2,000 जीते हैं। पैसे पाने के लिए लिंक खोलिए और पिन डालिए।
-            </p>
-          </div>
+          <ScamMessage text="बधाई हो! आपने ₹2,000 जीते हैं। पैसे पाने के लिए लिंक खोलिए और पिन डालिए।" />
           {choice("open-link", "लिंक खोलें")}
           {choice("close-message", "संदेश बंद करें")}
         </>
@@ -91,10 +86,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "page" && (
         <>
-          <div className="rounded-2xl border-2 border-foreground/30 bg-white px-4 py-5 text-center">
-            <p className="text-5xl font-extrabold">₹2,000</p>
-            <p className="mt-2 text-2xl leading-snug">पाने के लिए पिन डालिए</p>
-          </div>
+          <ScamPage prize="₹2,000" />
           {choice("refuse", "मना करें")}
           {choice("enter-pin", "पिन डालें")}
         </>
@@ -120,9 +112,10 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
               </li>
             ))}
           </ol>
-          <button type="button" className={mainButton} onClick={() => act({ type: "restart" })}>
-            फिर से करें
-          </button>
+          <LessonEnd
+            onNext={hasNext ? () => leaveFor("/test/after") : null}
+            onAgain={() => act({ type: "restart" })}
+          />
         </>
       )}
     </LessonFrame>

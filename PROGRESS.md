@@ -95,10 +95,28 @@ Read this first. Update it after each step.
 - A PIN is also used to check the balance, so never write that it is only for sending money. A test checks this.
 - Sarvam calls: 17 voice lines (1,768 characters, about ₹3.54) and 2 real questions, typed not spoken, sent only to Prism. Scores: is-it-true 0.90, lost-money 0.84.
 - `npm test` now has 34 tests. Both lessons were also run in headless Chrome at 360x640: every path, wrong choice, back, help answer and all three mic steps.
-- Not pushed yet. The live site still has only lesson 1.
+- Pushed and live. The user tested it on the laptop and everything worked.
+
+### Step 7: Before test, after test and results
+- Path: before test, lesson 1, lesson 2, after test, results. The large welcome button always opens the next part. Both lessons still open on their own.
+- `src/lessons/soloTest.ts`: both tests' details and rules. `src/app/test/SoloTest.tsx` shows them, at `/test/before` and `/test/after`. A test opens only at its place in the path.
+- No help, reminder, hint or correction. The task is spoken once. Scam messages are read out as "संदेश में लिखा है", never as our advice.
+- The right name is third in the before test, first in the after test, and second in lesson 1.
+- Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
+- Time runs from the practice app's first screen, and pauses while the page is hidden.
+- `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time. It never says she did worse.
+- `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and four results per test. Nothing is sent to us.
+- Results screen: `सहायक के लिए` is closed at first, with the before and after table and the reset button. Reset first reminds the helper to take a screenshot. Reset is also on the welcome page once something is saved.
+- `/dev/results` shows every results message with made-up results from `src/lessons/resultCases.ts`. Files named `.dev.tsx` are pages only in `npm run dev` (`next.config.ts`), so the live build does not contain it.
+- `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
+- 19 voice lines: 19 calls, 1,199 characters, about ₹2.40. No other Sarvam calls.
+- `npm test` now has 66 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
+- Not pushed yet.
 
 ## Known limits
 
+- If she closes a test midway, nothing is saved and that test starts again.
+- To repeat a test, the old results must be reset first.
 - The page cannot tell if the mic is off for this site or for all of Chrome. The steps cover only this site.
 - It cannot always tell that it is open inside WhatsApp. The iPhone and WhatsApp steps were not tried on a real phone.
 - Help makes real, paid Sarvam calls, in development too. Staying silent sends nothing.
@@ -106,14 +124,13 @@ Read this first. Update it after each step.
 - People on the same Wi-Fi or mobile network may share one visitor limit. Raise it in Vercel for judging if needed.
 - `npm start` on a laptop counts as the live site, so help is blocked there. Use `npm run dev`.
 - Browsers allow the mic only on https or localhost, so a phone test of help needs an https address.
-- Lesson 2 is not tested on a real phone yet. Nothing is tested on an iPhone or with a screen reader.
+- Lesson 2, the tests and the results are not tested on a real phone yet. Nothing is tested on an iPhone or with a screen reader.
 
 ## Next
 
-- The user tries lesson 2 on the laptop. Then ask before pushing it to the live site.
-- After that, likely lesson 3, "pay by QR". Wait for the user to say go.
+- The user tries the full path on the laptop. Then ask before pushing it to the live site.
+- After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
 
-- First alone task, lesson 3 (pay by QR), final alone task with surprise scam, results screen.
-- Voice for later lessons.
+- Lesson 3 (pay by QR), with its voice.

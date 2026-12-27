@@ -1,8 +1,8 @@
-import { StartLink } from "@/components/StartLink";
+import { WelcomeActions } from "./WelcomeActions";
 
 export default function WelcomePage() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-6 py-8">
+    <WelcomeActions>
       <div className="flex flex-1 flex-col justify-center text-center">
         <h1 className="text-5xl leading-tight font-extrabold text-brand">
           UPI पाठशाला
@@ -11,9 +11,6 @@ export default function WelcomePage() {
           नकली पैसों से UPI चलाना सीखें, आराम से और बिना डर के।
         </p>
       </div>
-
-      <StartLink lesson="send-money" />
-      <StartLink lesson="spot-scam" />
-    </main>
+    </WelcomeActions>
   );
 }
