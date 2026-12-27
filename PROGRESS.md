@@ -126,7 +126,7 @@ Read this first. Update it after each step.
 - `voice.ts` now says when the voice is done (`isVoiceBusy`). A missing file or blocked sound counts as done at once, a line that never starts after 5 seconds.
 - The look is in `globals.css`: only a shadow, so nothing moves. With reduced motion on, it is a steady highlight.
 - No new audio and no Sarvam calls. `npm test` now has 79 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
-- Not pushed yet.
+- Pushed on 28 December 2026. The user tried it on the laptop. Not yet tried on a real phone.
 
 ## Known limits
 
@@ -144,7 +144,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user tries the glow on the laptop. Then ask before pushing it to the live site.
+- The user tries the full path with the glow on a real phone, on the live site.
 - After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
