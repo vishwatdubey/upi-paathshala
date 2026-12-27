@@ -1,8 +1,8 @@
 // Tests the lessons' fixed rules and saved lines. No web calls.
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { guidance } from "@/lessons/guidance";
+import { guidance, spokenText } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import { helpQuestions } from "@/lessons/helpQuestions";
 import { helpScreens } from "@/lessons/helpScreens";
@@ -130,4 +130,29 @@ test("mic steps fit the browser", () => {
   ];
   for (const [userAgent, expected] of cases) assert.equal(micStepsFor(userAgent), expected, userAgent);
   for (const id of Object.keys(writtenMicSteps)) assert.ok(guidance[id]);
+});
+
+test("every number she has to use is also written in digits", () => {
+  const digits = {
+    पचास: "50", चालीस: "40", साठ: "60", "पाँच सौ": "500", "छह सौ": "600", "दो हज़ार": "2,000",
+    "एक नौ तीन शून्य": "1930", "एक, दो, तीन, चार": "1234", "पाँच दबाइए": null, "फिर शून्य": "0",
+  };
+  for (const [id, line] of Object.entries(guidance)) {
+    const text = line.normalize("NFD");
+    for (const [words, number] of Object.entries(digits)) {
+      const from = text.split(words.normalize("NFD"));
+      if (number) for (const rest of from.slice(1)) assert.ok(rest.startsWith(` (${number})`), `${id}: ${words}`);
+      else assert.equal(from.length, 1, id);
+    }
+    // Any other amount of money needs its digits too.
+    assert.doesNotMatch(text, /(सौ|हज\u093cार|लाख) रुपये/, id);
+  }
+});
+
+test("the digits are only written: the saved audio still matches every line", () => {
+  const record = JSON.parse(readFileSync(new URL("../scripts/voice-record.json", import.meta.url), "utf8"));
+  for (const [id, line] of Object.entries(guidance)) {
+    assert.equal(record[id].text, spokenText(line), id);
+    assert.doesNotMatch(spokenText(line), /\d/, id);
+  }
 });

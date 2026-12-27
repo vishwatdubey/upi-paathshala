@@ -104,6 +104,7 @@ Read this first. Update it after each step.
 - The right name is third in the before test, first in the after test, and second in lesson 1.
 - Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
 - End of the before test: if everything was right (no mistakes, scam avoided), it says so and offers `आगे बढ़ें` to practise or `घर जाएँ`. Anyone else gets the same thanks as before, with no word about a mistake.
+- In every written line, a number she has to use is also in digits: चालीस (40) रुपये. The digits are not spoken (`spokenText` in `guidance.ts`), so no audio was remade.
 - Time runs from the practice app's first screen until she pays or stops, and pauses while the page is hidden.
 - `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time. It never says she did worse.
 - `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and four results per test. Nothing is sent to us.
@@ -111,7 +112,7 @@ Read this first. Update it after each step.
 - `/dev/results` shows every results message with made-up results from `src/lessons/resultCases.ts`. Files named `.dev.tsx` are pages only in `npm run dev` (`next.config.ts`), so the live build does not contain it.
 - `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
 - 20 voice lines: 20 calls, about 1,300 characters, about ₹2.60. No other Sarvam calls.
-- `npm test` now has 68 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
+- `npm test` now has 70 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
 - Not pushed yet.
 
 ## Known limits

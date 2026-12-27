@@ -9,7 +9,7 @@
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { guidance } from "../src/lessons/guidance.ts";
+import { guidance, spokenText } from "../src/lessons/guidance.ts";
 
 const settings = {
   model: "bulbul:v4-flash",
@@ -30,7 +30,7 @@ const record = existsSync(recordFile)
   : {};
 
 const missing = Object.entries(guidance)
-  .map(([id, text]) => ({ id, request: { text, ...settings } }))
+  .map(([id, text]) => ({ id, request: { text: spokenText(text), ...settings } }))
   .filter(
     ({ id, request }) =>
       !existsSync(audioFile(id)) ||
