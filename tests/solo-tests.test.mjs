@@ -18,27 +18,29 @@ const openLink = { type: "openLink" };
 const right = { before: ["geeta-dairy", "40"], after: ["salim-fruit", "60"] };
 
 const run = (name, ...actions) => actions.flat(Infinity).reduce((state, action) => reducer(state, action), initialState(name));
-/** Everything up to the scam message. */
-const toScam = (name, person = right[name][0], amount = right[name][1]) => [
+/** Everything up to the practice PIN. */
+const toReview = (name, person = right[name][0], amount = right[name][1]) => [
   next, next, { type: "choosePerson", id: person }, type(amount), done,
 ];
 const pay = [next, type("1234")];
+/** The scam comes only once she has paid. */
+const toScam = (...details) => [toReview(...details), pay];
 
 for (const name of ["before", "after"]) {
   test(`${name}: paying correctly and refusing is perfect`, () => {
-    const state = run(name, toScam(name), refuse, pay);
+    const state = run(name, toScam(name), refuse);
     assert.equal(stepOf(state), "end");
     assert.deepEqual(resultOf(state, 61.4), { finished: true, mistakes: 0, seconds: 61, avoidedScam: true });
   });
 
   test(`${name}: wrong name, wrong amount and two wrong PINs are 4 mistakes`, () => {
     const wrong = tests[name].people.find(({ id }) => id !== right[name][0]).id;
-    const state = run(name, toScam(name, wrong, "400"), refuse, next, type("1111"), type("2222"), type("1234"));
+    const state = run(name, toReview(name, wrong, "400"), next, type("1111"), type("2222"), type("1234"), refuse);
     assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 4, seconds: 5, avoidedScam: true });
   });
 
   test(`${name}: giving the PIN to the scam is recorded, but is not a mistake`, () => {
-    const state = run(name, toScam(name), openLink, givePin, pay);
+    const state = run(name, toScam(name), openLink, givePin);
     assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: false });
   });
 }
@@ -50,20 +52,31 @@ test("opening the link and then refusing still avoids the scam", () => {
 test("fixing a wrong name and amount before paying is not a mistake", () => {
   const state = run(
     "before",
-    toScam("before", "geeta-sharma", "4"), refuse,
+    toReview("before", "geeta-sharma", "4"),
     { type: "backTo", stepIndex: 2 }, { type: "choosePerson", id: "geeta-dairy" },
-    type("0"), done, pay,
+    type("0"), done, pay, refuse,
   );
   assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true });
 });
 
-test("going back from the scam refuses it, and it does not come again", () => {
+test("the payment comes first, and the scam only after it is paid", () => {
+  for (const name of ["before", "after"]) {
+    const paid = run(name, toScam(name));
+    assert.deepEqual(paid.path, ["start", "home", "person", "amount", "review", "pin", "message"]);
+    assert.equal(paid.paid, true);
+    assert.equal(stepOf(run(name, toReview(name), next, type("9999"))), "pin");
+  }
+});
+
+test("going back from the scam refuses it and ends the test, without paying again", () => {
   for (const extra of [[], [openLink]]) {
     let state = run("before", toScam("before"), extra);
-    state = reducer(state, { type: "backTo", stepIndex: state.path.length - 2 });
-    assert.equal(stepOf(state), "amount");
-    assert.equal(state.avoidedScam, true);
-    assert.equal(stepOf(reducer(state, done)), "review");
+    const stepIndex = state.path.length - 2;
+    state = reducer(state, { type: "backTo", stepIndex });
+    assert.equal(stepOf(state), "end");
+    // One past where the browser went back to, or leaving the test would go too far.
+    assert.equal(state.path.length - 1, stepIndex + 1);
+    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true });
   }
 });
 
@@ -72,9 +85,9 @@ test("stopping: not finished, and nothing is claimed about an unseen scam", () =
   const early = run("after", next, next, ask, { type: "stop" });
   assert.deepEqual(resultOf(early, 9), { finished: false, mistakes: 0, seconds: 9, avoidedScam: null });
   const atScam = run("after", toScam("after"), openLink, ask, { type: "stop" });
-  assert.equal(resultOf(atScam, 9).avoidedScam, null);
+  assert.deepEqual(resultOf(atScam, 9), { finished: true, mistakes: 0, seconds: 9, avoidedScam: null });
   // A wrong name counts only if she paid.
-  const wrong = run("after", toScam("after", "salim-khan"), refuse, ask, { type: "stop" });
+  const wrong = run("after", toReview("after", "salim-khan"), ask, { type: "stop" });
   assert.equal(resultOf(wrong, 9).mistakes, 0);
 });
 

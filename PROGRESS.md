@@ -100,21 +100,22 @@ Read this first. Update it after each step.
 ### Step 7: Before test, after test and results
 - Path: before test, lesson 1, lesson 2, after test, results. The large welcome button always opens the next part. Both lessons still open on their own.
 - `src/lessons/soloTest.ts`: both tests' details and rules. `src/app/test/SoloTest.tsx` shows them, at `/test/before` and `/test/after`. A test opens only at its place in the path.
-- No help, reminder, hint or correction. The task is spoken once. It stays written on top, except on the scam message and fake page, where the user found it confusing. Scam messages are read out as "संदेश में लिखा है", never as our advice.
+- No help, reminder, hint or correction. The task is spoken once. It stays written on top until she has paid. The scam message comes only after the payment, by itself: in the middle of it, the user found it confusing. Scam messages are read out as "संदेश में लिखा है", never as our advice.
 - The right name is third in the before test, first in the after test, and second in lesson 1.
 - Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
-- Time runs from the practice app's first screen, and pauses while the page is hidden.
+- Time runs from the practice app's first screen until she pays or stops, and pauses while the page is hidden.
 - `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time. It never says she did worse.
 - `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and four results per test. Nothing is sent to us.
 - Results screen: `सहायक के लिए` is closed at first, with the before and after table and the reset button. Reset first reminds the helper to take a screenshot. Reset is also on the welcome page once something is saved.
 - `/dev/results` shows every results message with made-up results from `src/lessons/resultCases.ts`. Files named `.dev.tsx` are pages only in `npm run dev` (`next.config.ts`), so the live build does not contain it.
 - `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
 - 19 voice lines: 19 calls, 1,199 characters, about ₹2.40. No other Sarvam calls.
-- `npm test` now has 66 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
+- `npm test` now has 67 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
 - Not pushed yet.
 
 ## Known limits
 
+- If she stops a test before paying, the scam never appears, so "scam avoided" is "not known".
 - If she closes a test midway, nothing is saved and that test starts again.
 - To repeat a test, the old results must be reset first.
 - The page cannot tell if the mic is off for this site or for all of Chrome. The steps cover only this site.

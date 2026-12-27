@@ -31,7 +31,8 @@ export function SoloTest({ test }: { test: TestName }) {
   const isScam = step === "message" || step === "page";
   const isTask = !["start", "stop", "end"].includes(step);
 
-  const activeSeconds = useActiveSeconds(!["start", "end"].includes(step));
+  // Only the payment is timed, not how long she thinks about the scam.
+  const activeSeconds = useActiveSeconds(!state.paid && !["start", "end"].includes(step));
 
   const { act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `test.${step}`,
@@ -97,6 +98,18 @@ export function SoloTest({ test }: { test: TestName }) {
         />
       )}
 
+      {step === "review" && (
+        <PaymentReview
+          name={people.find(({ id }) => id === state.personId)?.name ?? ""}
+          amount={Number(state.amount)}
+          onConfirm={() => act({ type: "next" })}
+        />
+      )}
+
+      {step === "pin" && (
+        <PinEntry typed={state.pin.length} warning="असली पिन मत डालिए" {...typing} />
+      )}
+
       {step === "message" && (
         <>
           <ScamMessage text={message} />
@@ -120,18 +133,6 @@ export function SoloTest({ test }: { test: TestName }) {
             onClick={() => act({ type: "answerScam", enterPin: true })}
           />
         </>
-      )}
-
-      {step === "review" && (
-        <PaymentReview
-          name={people.find(({ id }) => id === state.personId)?.name ?? ""}
-          amount={Number(state.amount)}
-          onConfirm={() => act({ type: "next" })}
-        />
-      )}
-
-      {step === "pin" && (
-        <PinEntry typed={state.pin.length} warning="असली पिन मत डालिए" {...typing} />
       )}
 
       {step === "stop" && (

@@ -3,8 +3,8 @@ import type { GuidanceId } from "./guidance";
 import type { TestResult } from "./progress";
 
 /**
- * The before and after tests: one payment alone, with a scam message in the
- * middle. Nothing here corrects her or gives a hint. Both tests have the same
+ * The before and after tests: one payment alone, then a scam message once
+ * it is paid. Nothing here corrects her or gives a hint. Both tests have the same
  * screens and differ only in the details below, so they are equally difficult.
  */
 export const tests = {
@@ -40,23 +40,23 @@ export type Step =
   | "home"
   | "person"
   | "amount"
-  | "message"
-  | "page"
   | "review"
   | "pin"
+  | "message"
+  | "page"
   | "stop"
   | "end";
 
 export type State = {
   test: TestName;
-  /** The screens she came through. The scam's screens are dropped once it is over. */
+  /** The screens she came through. */
   path: readonly Step[];
   personId: string | null;
   amount: string;
   /** Held only while being typed; emptied as soon as it is checked. */
   pin: string;
   wrongPins: number;
-  /** Null until she has decided. The scam comes only once. */
+  /** Null until she has decided. */
   avoidedScam: boolean | null;
   /** The task is spoken once by itself. After that, only when she asks. */
   heardTask: boolean;
@@ -100,12 +100,6 @@ function goTo(state: State, step: Step): State {
   return { ...state, path: [...state.path, step], pin: "" };
 }
 
-/** Back to the payment, from the amount screen she was on. */
-function leaveScam(state: State, avoidedScam: boolean): State {
-  const path = state.path.slice(0, state.path.indexOf("amount") + 1);
-  return { ...state, path, avoidedScam };
-}
-
 function typeDigit(state: State, digit: string): State {
   const step = stepOf(state);
   if (step === "amount") {
@@ -116,7 +110,7 @@ function typeDigit(state: State, digit: string): State {
     const pin = state.pin + digit;
     if (pin.length < PRACTICE_PIN.length) return { ...state, pin };
     return isPracticePin(pin)
-      ? { ...goTo(state, "end"), paid: true }
+      ? { ...goTo(state, "message"), paid: true }
       : { ...state, pin: "", wrongPins: state.wrongPins + 1 };
   }
   return state;
@@ -143,14 +137,14 @@ export function reducer(state: State, action: Action): State {
       return state;
     case "submitAmount":
       if (step !== "amount" || Number(state.amount) === 0) return state;
-      return goTo(state, state.avoidedScam === null ? "message" : "review");
+      return goTo(state, "review");
     case "openLink":
       return step === "message" ? goTo(state, "page") : state;
     case "answerScam":
       if (step !== "message" && step !== "page") return state;
       // A PIN can only be given on the fake page.
       if (action.enterPin && step !== "page") return state;
-      return goTo(leaveScam(state, !action.enterPin), "review");
+      return { ...goTo(state, "end"), avoidedScam: !action.enterPin };
     case "askToStop":
       return ["start", "stop", "end"].includes(step) ? state : goTo(state, "stop");
     case "stop":
@@ -158,8 +152,12 @@ export function reducer(state: State, action: Action): State {
     case "backTo":
       // Only ever backwards, so it cannot be used to skip a screen.
       if (step === "end" || action.stepIndex >= state.path.length - 1) return state;
-      // Going back is a way of refusing too.
-      if (step === "message" || step === "page") return leaveScam(state, true);
+      // Going back is a way of refusing too. She has paid, so it ends the test
+      // instead of opening the payment again.
+      if (step === "message" || step === "page") {
+        const path = state.path.slice(0, action.stepIndex + 1);
+        return { ...goTo({ ...state, path }, "end"), avoidedScam: true };
+      }
       return { ...state, path: state.path.slice(0, action.stepIndex + 1), pin: "" };
     case "restart":
       return initialState(state.test);
