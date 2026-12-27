@@ -30,7 +30,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
   const step = stepOf(state);
   const guidanceId = guidanceFor(state);
   const hasNext = useNextPart("spot-scam", step === "done") === "after";
-  const { help, act, goBack, listenAgain, leaveFor } = useLesson({
+  const { help, stop, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `spot-scam.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: step === "done",
@@ -60,6 +60,7 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
       guidanceId={guidanceId}
       isMistake={state.mistake}
       help={help}
+      stop={stop}
       onBack={goBack}
       onListenAgain={listenAgain}
     >

@@ -26,7 +26,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
   const { step } = state;
   const guidanceId = guidanceFor(state);
   const hasNext = useNextPart("send-money", step === "done") === "spot-scam";
-  const { help, act, goBack, listenAgain, leaveFor } = useLesson({
+  const { help, stop, act, goBack, listenAgain, leaveFor } = useLesson({
     screen: `send-money.${step}`,
     stepIndex: stepIndexOf(state),
     isFinished: step === "done",
@@ -53,6 +53,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
       guidanceId={guidanceId}
       isMistake={state.mistake}
       help={help}
+      stop={stop}
       onBack={goBack}
       onListenAgain={listenAgain}
     >

@@ -105,6 +105,7 @@ Read this first. Update it after each step.
 - Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
 - End of the before test: if everything was right (no mistakes, scam avoided), it says so and offers `आगे बढ़ें` to practise or `घर जाएँ`. Anyone else gets the same thanks as before, with no word about a mistake.
 - In every written line, a number she has to use is also in digits: चालीस (40) रुपये. The digits are not spoken (`spokenText` in `guidance.ts`), so no audio was remade.
+- `यहीं रुकें` is in both lessons too, next to help. It asks first, then goes home. `जारी रखें` opens that lesson again from its start. On a lesson's last screen it goes home at once, and the lesson counts as done. The rules are in `useLesson.ts`. No new audio.
 - Time runs from the practice app's first screen until she pays or stops, and pauses while the page is hidden.
 - `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time. It never says she did worse.
 - `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and four results per test. Nothing is sent to us.

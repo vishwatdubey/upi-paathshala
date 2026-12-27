@@ -6,6 +6,7 @@ import { mainButton, plainButton } from "@/components/buttonStyles";
 import { LessonFrame } from "@/components/LessonFrame";
 import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
 import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
+import { StopQuestion } from "@/components/StopQuestion";
 import { finishPart, getProgress } from "@/lessons/progress";
 import {
   didAllRight,
@@ -137,10 +138,7 @@ export function SoloTest({ test }: { test: TestName }) {
       )}
 
       {step === "stop" && (
-        <>
-          <ChoiceButton label="नहीं, जारी रखें" onClick={goBack} />
-          <ChoiceButton label="हाँ, रुकें" onClick={() => act({ type: "stop" })} />
-        </>
+        <StopQuestion onStay={goBack} onStop={() => act({ type: "stop" })} />
       )}
 
       {isEnd && (

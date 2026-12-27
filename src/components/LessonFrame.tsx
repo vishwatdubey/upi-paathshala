@@ -2,15 +2,18 @@ import type { ReactNode } from "react";
 import { guidance, type GuidanceId } from "@/lessons/guidance";
 import { writtenMicSteps } from "@/lessons/micHelp";
 import type { Help } from "@/lessons/useHelp";
+import type { Stop } from "@/lessons/useLesson";
 import { plainButton } from "./buttonStyles";
 import { HelpButton } from "./HelpButton";
+import { StopQuestion } from "./StopQuestion";
 
 /** Shared by every lesson screen, so the top buttons and guidance never move. */
 export function LessonFrame({
   guidanceId,
   isMistake,
   help,
-  onStop,
+  stop,
+  onStop = stop?.onAsk,
   onBack,
   onListenAgain,
   children,
@@ -20,23 +23,30 @@ export function LessonFrame({
   isMistake: boolean;
   /** Null when help is off. */
   help: Help | null;
-  /** Tests only. Takes the place of the help button. */
+  /** Lessons only. Asks before stopping, in place of the lesson's screen. */
+  stop?: Stop;
+  /** The tests ask in their own way, as one of their screens. */
   onStop?: () => void;
   onBack: () => void;
   onListenAgain: () => void;
   children: ReactNode;
 }) {
-  const lineId = help?.line ?? guidanceId;
+  const isAsking = stop?.isAsking ?? false;
+  const lineId = isAsking ? "test.stop" : (help?.line ?? guidanceId);
   const look = help?.line
     ? "border-brand bg-brand/10"
-    : isMistake || help?.phase === "listening"
+    : (isMistake && !isAsking) || help?.phase === "listening"
       ? "border-practice bg-practice/30"
       : "border-brand/20 bg-white";
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 py-2">
-      {/* The third column stays empty when help is off. */}
-      <div className="grid grid-cols-[auto_1fr_1fr] gap-2">
+      {/* With all four buttons, the middle two wrap onto two lines to fit a small phone. */}
+      <div
+        className={`grid gap-2 ${
+          help && onStop ? "grid-cols-[auto_1.2fr_1fr_6rem]" : "grid-cols-[auto_1fr_1fr]"
+        }`}
+      >
         <button
           type="button"
           onClick={onBack}
@@ -47,20 +57,20 @@ export function LessonFrame({
         <button
           type="button"
           onClick={onListenAgain}
-          className={`${plainButton} text-xl whitespace-nowrap`}
+          className={`${plainButton} text-xl leading-[1.2]`}
         >
           फिर से सुनें
         </button>
-        {help && <HelpButton help={help} />}
-        {onStop && (
+        {onStop && !isAsking && (
           <button
             type="button"
             onClick={onStop}
-            className={`${plainButton} text-xl whitespace-nowrap`}
+            className={`${plainButton} text-xl leading-[1.2]`}
           >
             यहीं रुकें
           </button>
         )}
+        {help && <HelpButton help={help} />}
       </div>
 
       {(lineId || help) && <div
@@ -96,7 +106,9 @@ export function LessonFrame({
         )}
       </div>}
 
-      <div className="flex flex-1 flex-col gap-2">{children}</div>
+      <div className="flex flex-1 flex-col gap-2">
+        {stop && isAsking ? <StopQuestion onStay={onBack} onStop={stop.onConfirm} /> : children}
+      </div>
     </main>
   );
 }

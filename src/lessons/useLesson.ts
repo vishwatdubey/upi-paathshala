@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { GuidanceId } from "./guidance";
 import type { HelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
@@ -15,14 +15,21 @@ type SharedAction = { type: "backTo"; stepIndex: number } | { type: "restart" };
 
 type Destination = "/" | "/lessons/send-money" | "/lessons/spot-scam" | "/test/after" | "/results";
 
+export type Stop = {
+  /** True while "stop here?" is showing instead of the lesson. */
+  isAsking: boolean;
+  onAsk: () => void;
+  onConfirm: () => void;
+};
+
 /** Everything the lessons share: voice, help, both back buttons and clearing up. */
 export function useLesson<Action>({
   screen,
-  stepIndex,
+  stepIndex: lessonIndex,
   isFinished,
   wrongTries,
-  guidanceId,
-  lineAfter,
+  guidanceId: lessonLine,
+  lineAfter: lessonLineAfter,
   isSilent = false,
   helpOn,
   answerFor,
@@ -47,18 +54,26 @@ export function useLesson<Action>({
   const shownAt = useRef(0);
   /** Where to go after the end. The phone's back button goes home. */
   const destination = useRef<Destination>("/");
+  const [stopping, setStopping] = useState<"no" | "asking" | "leaving">("no");
+  const isStopping = stopping !== "no";
+  // The question is one more screen on top of the lesson, which waits underneath.
+  const stepIndex = lessonIndex + (isStopping ? 1 : 0);
+  const guidanceId = isStopping ? "test.stop" : lessonLine;
+  const lineAfter = isStopping ? undefined : lessonLineAfter;
+
   const help = useHelp({
-    enabled: helpOn,
+    enabled: helpOn && !isStopping,
     screen,
-    view: `${screen}.${wrongTries}`,
-    guidanceId,
+    // The question ends any help too, so the mic goes off.
+    view: `${screen}.${wrongTries}${isStopping ? ".stop" : ""}`,
+    guidanceId: lessonLine,
     answerFor,
   });
 
   useEffect(() => {
     shownAt.current = performance.now();
     window.scrollTo(0, 0);
-  }, [screen]);
+  }, [screen, isStopping]);
 
   useEffect(() => {
     if (isSilent) stopOtherLines(guidanceId);
@@ -69,12 +84,21 @@ export function useLesson<Action>({
 
   // Next.js keeps a page's state after leaving it. Clear ours, so nothing
   // typed is kept and every visit starts from the beginning.
-  useLayoutEffect(() => () => dispatch({ type: "restart" }), [dispatch]);
+  useLayoutEffect(
+    () => () => {
+      dispatch({ type: "restart" });
+      setStopping("no");
+    },
+    [dispatch],
+  );
 
   useStepHistory({
     stepIndex,
-    isFinished,
-    onBackTo: (index) => dispatch({ type: "backTo", stepIndex: index }),
+    isFinished: isFinished || stopping === "leaving",
+    onBackTo: (index) => {
+      setStopping("no");
+      if (index < lessonIndex) dispatch({ type: "backTo", stepIndex: index });
+    },
     onLeaveFinished: () => {
       router.replace(destination.current);
       destination.current = "/";
@@ -85,8 +109,30 @@ export function useLesson<Action>({
     return performance.now() - shownAt.current < DOUBLE_TAP_MS;
   }
 
+  /** From the last screen only. Clears its steps from the browser's history first. */
+  function leaveFor(href: Destination) {
+    destination.current = href;
+    window.history.go(-stepIndex);
+  }
+
+  const stop: Stop = {
+    isAsking: isStopping,
+    onAsk() {
+      if (isDoubleTap()) return;
+      // Nothing is lost by leaving a finished lesson, so there is nothing to ask.
+      if (isFinished) leaveFor("/");
+      else setStopping("asking");
+    },
+    onConfirm() {
+      if (isDoubleTap() || stopping !== "asking") return;
+      setStopping("leaving");
+      leaveFor("/");
+    },
+  };
+
   return {
     help,
+    stop,
     /** Without this, a double tap could skip a screen, even a safety check. */
     act(action: Action | SharedAction) {
       if (!isDoubleTap()) dispatch(action);
@@ -100,10 +146,6 @@ export function useLesson<Action>({
       help?.clear();
       replayLine(guidanceId, ...(lineAfter ? [lineAfter] : []));
     },
-    /** From the last screen only. Clears its steps from the browser's history first. */
-    leaveFor(href: Destination) {
-      destination.current = href;
-      window.history.go(-stepIndex);
-    },
+    leaveFor,
   };
 }

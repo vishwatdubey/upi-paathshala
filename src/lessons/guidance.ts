@@ -63,6 +63,7 @@ export const guidance = {
   "after.message":
     "संदेश में लिखा है: आपकी गैस सब्सिडी के छह सौ (600) रुपये आए हैं। पैसे पाने के लिए लिंक खोलिए।",
   "after.page": "पन्ने पर लिखा है: छह सौ (600) रुपये पाने के लिए अपना पिन डालिए।",
+  // Also asked in the lessons.
   "test.stop": "क्या यहीं रुकना है? रुकना बिल्कुल ठीक है।",
 
   // Results. Which ones are used is decided in results.ts.
