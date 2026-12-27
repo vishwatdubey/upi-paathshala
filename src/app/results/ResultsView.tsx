@@ -6,6 +6,7 @@ import { HelperTable, ResetPanel } from "@/components/HelperTable";
 import { guidance } from "@/lessons/guidance";
 import type { TestResult } from "@/lessons/progress";
 import { compare, spokenLines } from "@/lessons/results";
+import { useGlow } from "@/lessons/useGlow";
 import { playLine, replayLine, stopVoice } from "@/lessons/voice";
 
 export function ResultsView({
@@ -20,6 +21,7 @@ export function ResultsView({
   onDelete: () => void;
 }) {
   const [isResetting, setIsResetting] = useState(false);
+  const isGlowing = useGlow("results", isResetting);
   const { result, spoken } = useMemo(() => {
     const result = compare(before, after);
     return { result, spoken: spokenLines(result) };
@@ -79,6 +81,7 @@ export function ResultsView({
       <button
         type="button"
         className={mainButton}
+        data-glow={isGlowing}
         onClick={() => {
           stopVoice();
           onHome();

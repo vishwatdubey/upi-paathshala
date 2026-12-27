@@ -131,7 +131,7 @@ export function useLesson<Action>({
   return {
     help,
     stop,
-    /** Always false on screens with a choice, and in the tests. */
+    /** Always false on screens with a choice, and during a test's task. */
     isGlowing,
     /** Without this, a double tap could skip a screen, even a safety check. */
     act(action: Action | SharedAction) {

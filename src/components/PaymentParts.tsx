@@ -4,7 +4,7 @@ import { NumberPad } from "./NumberPad";
 
 /** The pretend payment app, shared by lesson 1 and both tests. */
 
-/** Lessons only. The tests must never pass it, because it is a hint. */
+/** Lessons only. The tests must never pass it here, because it is a hint. */
 type Glowing = { isGlowing?: boolean };
 
 export function PracticeHome({ isGlowing, onSend }: Glowing & { onSend: () => void }) {

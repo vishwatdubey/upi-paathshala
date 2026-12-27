@@ -2,7 +2,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { beforeEach, mock, test } from "node:test";
-import { helpScreens } from "@/lessons/helpScreens";
 import { glowScreens } from "@/lessons/useGlow";
 import { isVoiceBusy, onVoiceChange, replayLine, stopVoice } from "@/lessons/voice";
 
@@ -53,23 +52,24 @@ mock.timers.enable({ apis: ["setTimeout"] });
 beforeEach(() => stopVoice());
 
 test("only screens with one button to go on may glow", () => {
-  assert.deepEqual(
-    helpScreens.filter((screen) => glowScreens.has(screen)),
-    [
-      "send-money.intro",
-      "send-money.home",
-      "send-money.review",
-      "send-money.done",
-      "spot-scam.intro",
-      "spot-scam.done",
-    ],
-  );
+  assert.deepEqual([...glowScreens], [
+    "send-money.intro",
+    "send-money.home",
+    "send-money.review",
+    "send-money.done",
+    "spot-scam.intro",
+    "spot-scam.done",
+    "test.start",
+    "test.end",
+    "results",
+  ]);
 });
 
-test("no test screen may glow, and the tests never switch it on", () => {
-  assert.ok([...glowScreens].every((screen) => helpScreens.includes(screen)));
+test("nothing glows during a test's task", () => {
   const page = readFileSync(new URL("../src/app/test/SoloTest.tsx", import.meta.url), "utf8");
-  assert.doesNotMatch(page, /glow/i);
+  // The shared screens glow only if told to, and here only two buttons are.
+  assert.doesNotMatch(page, /isGlowing=/);
+  assert.equal(page.match(/data-glow=/g).length, 2);
 });
 
 test("scam choices and the stop question cannot glow", () => {

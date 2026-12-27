@@ -32,12 +32,14 @@ export function SoloTest({ test }: { test: TestName }) {
   const line = lineFor(state);
   const isEnd = step === "end";
   const isScam = step === "message" || step === "page";
+  /** She may not need the lessons, or may want to stop for today. */
+  const canGoHome = isEnd && (didAllRight(state) || didStop(state));
   const isTask = !["start", "stop", "end"].includes(step);
 
   // Only the payment is timed, not how long she thinks about the scam.
   const activeSeconds = useActiveSeconds(!state.paid && !["start", "end"].includes(step));
 
-  const { act, goBack, listenAgain, leaveFor, leaveNow } = useLesson({
+  const { isGlowing, act, goBack, listenAgain, leaveFor, leaveNow } = useLesson({
     screen: `test.${step}`,
     stepIndex: state.path.length - 1,
     isFinished: isEnd,
@@ -82,7 +84,7 @@ export function SoloTest({ test }: { test: TestName }) {
       onListenAgain={listenAgain}
     >
       {step === "start" && (
-        <button type="button" className={mainButton} onClick={() => act({ type: "next" })}>
+        <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
           आगे बढ़ें
         </button>
       )}
@@ -146,14 +148,15 @@ export function SoloTest({ test }: { test: TestName }) {
         <button
           type="button"
           className={mainButton}
+          // With two buttons it is her choice, so neither glows.
+          data-glow={isGlowing && !canGoHome}
           onClick={() => leaveFor("/lessons/send-money")}
         >
           आगे बढ़ें
         </button>
       )}
 
-      {/* She may not need the lessons, or may want to stop for today. */}
-      {isEnd && (didAllRight(state) || didStop(state)) && (
+      {canGoHome && (
         <button
           type="button"
           className={`${plainButton} text-2xl`}

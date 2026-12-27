@@ -3,18 +3,23 @@ import type { HelpScreen } from "./helpScreens";
 import { isVoiceBusy, onVoiceChange } from "./voice";
 
 /**
- * The only screens where the button may glow: one button moves the lesson on,
+ * The only screens where the button may glow: one button moves her on,
  * and there is nothing to choose or type first. A glow anywhere else could give
- * an answer away, so new screens stay off until they are added here. The tests
- * must never be here, because they have no hints.
+ * an answer away, so new screens stay off until they are added here. Of the
+ * tests, only the slides before and after the task: the task has no hints.
  */
-export const glowScreens: ReadonlySet<string> = new Set<HelpScreen>([
+export const glowScreens: ReadonlySet<string> = new Set<
+  HelpScreen | "test.start" | "test.end" | "results"
+>([
   "send-money.intro",
   "send-money.home",
   "send-money.review",
   "send-money.done",
   "spot-scam.intro",
   "spot-scam.done",
+  "test.start",
+  "test.end",
+  "results",
 ]);
 
 /** Skips the tiny gap between a new screen appearing and its voice starting. */
