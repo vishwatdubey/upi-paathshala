@@ -1,15 +1,8 @@
-import type { GuidanceId } from "./guidance";
-import type { HelpQuestion } from "./helpQuestions";
+import type { Answers } from "./helpAnswers";
 import type { Step } from "./sendMoney";
 
-/** One answer for the whole lesson, or different ones for some screens. */
-type Answer =
-  | GuidanceId
-  | (Partial<Record<Step, GuidanceId>> & { other: GuidanceId })
-  | Record<Step, GuidanceId>;
-
 /** Lesson 1: the checked answer to each question, on each screen. */
-const answers: Record<Exclude<HelpQuestion, "repeat">, Answer> = {
+export const sendMoneyAnswers: Answers<Step> = {
   "press-now": {
     intro: "send-money.help.press-now.intro",
     home: "send-money.home",
@@ -29,6 +22,7 @@ const answers: Record<Exclude<HelpQuestion, "repeat">, Answer> = {
     done: "send-money.help.this-screen.done",
   },
   "real-money": "help.real-money",
+  "is-it-true": "help.real-money",
   "name-right": {
     person: "send-money.help.name-right.check",
     review: "send-money.help.name-right.check",
@@ -47,18 +41,7 @@ const answers: Record<Exclude<HelpQuestion, "repeat">, Answer> = {
     review: "help.mistake.review",
     other: "help.mistake.other",
   },
+  "lost-money": "help.lost-money",
   stop: "help.stop",
   "not-understood": "help.not-understood",
 };
-
-/** `lineOnScreen` is what "repeat that" repeats. */
-export function answerFor(
-  question: HelpQuestion,
-  step: Step,
-  lineOnScreen: GuidanceId,
-): GuidanceId {
-  if (question === "repeat") return lineOnScreen;
-  const answer = answers[question];
-  if (typeof answer === "string") return answer;
-  return answer[step] ?? ("other" in answer ? answer.other : "help.not-understood");
-}

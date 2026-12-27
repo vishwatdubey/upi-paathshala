@@ -14,6 +14,12 @@ export type ScoredChoice = {
 export function pickQuestion({ choice, probabilities }: ScoredChoice): HelpQuestion {
   if (!isHelpQuestion(choice)) return "not-understood";
 
+  // Someone who lost real money must never hear "it is only practice". The
+  // other way round is harmless: that answer begins "if money has really gone".
+  if (choice === "mistake" && !(probabilities["lost-money"] < cutoffs.lostMoneyDoubt)) {
+    return "lost-money";
+  }
+
   const top = probabilities[choice];
   const others = Object.entries(probabilities)
     .filter(([id]) => id !== choice)

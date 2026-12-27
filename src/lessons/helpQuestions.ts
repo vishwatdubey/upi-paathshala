@@ -8,7 +8,9 @@ export const helpQuestions = [
   "how-much",
   "what-pin",
   "real-pin",
+  "is-it-true",
   "mistake",
+  "lost-money",
   "stop",
   "not-understood",
 ] as const;

@@ -3,6 +3,7 @@ import type { GuidanceId } from "./guidance";
 import { type HelpQuestion, type HelpReply, isHelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
 import { nudgeAfterMs, nudgeShownMs, replyTimeoutMs } from "./helpSettings";
+import { type MicSteps, micStepsFor } from "./micHelp";
 import { record } from "./recorder";
 import { isSpeaking, keepLine, playLine, replayLine, stopVoice } from "./voice";
 
@@ -19,11 +20,13 @@ type State = {
   phase: "idle" | "opening" | "listening" | "thinking" | "answering";
   /** Shown instead of the lesson's guidance. */
   line: GuidanceId | null;
+  /** How to turn the mic on, shown under the line. */
+  micSteps: MicSteps | null;
   /** The last real answer, for "repeat that". */
   answer: GuidanceId | null;
 };
 
-const idle = { phase: "idle", line: null, answer: null } as const;
+const idle = { phase: "idle", line: null, micSteps: null, answer: null } as const;
 
 export type Help = Omit<State, "view" | "answer"> & {
   /** Asks for help, or ends the question if already listening. */
@@ -125,11 +128,11 @@ export function useHelp({
     const { answer } = state;
 
     const show = (phase: State["phase"], line: GuidanceId | null = null) =>
-      setState({ view, phase, line, answer });
-    const say = (line: GuidanceId) => {
+      setState({ view, phase, line, micSteps: null, answer });
+    const say = (line: GuidanceId, micSteps: MicSteps | null = null) => {
       if (signal.aborted) return;
-      show("answering", line);
-      replayLine(line);
+      setState({ view, phase: "answering", line, micSteps, answer });
+      replayLine(line, micSteps ?? undefined);
     };
 
     if (!navigator.onLine) return say("help.unavailable");
@@ -138,6 +141,9 @@ export function useHelp({
     const recorded = await listen();
     if (signal.aborted || recorded === "stopped") return;
     if (recorded === "no-mic") return say("help.no-mic");
+    if (recorded === "mic-blocked") {
+      return say("help.no-mic", micStepsFor(navigator.userAgent));
+    }
     if (recorded === null) return say("help.silence");
 
     show("thinking");
@@ -150,7 +156,7 @@ export function useHelp({
     say(line);
     if (result !== "not-understood") setState((s) => ({ ...s, answer: line }));
 
-    async function listen(): Promise<Blob | null | "no-mic" | "stopped"> {
+    async function listen(): Promise<Blob | null | "no-mic" | "mic-blocked" | "stopped"> {
       let mic: MediaStream | undefined;
       let context: AudioContext | undefined;
       let isOpening = true;
@@ -186,8 +192,12 @@ export function useHelp({
         document.addEventListener("visibilitychange", clear, { signal });
         show("listening");
         return await done;
-      } catch {
-        return "no-mic";
+      } catch (error) {
+        // Small browsers inside other apps may have no mic support at all.
+        const isBlocked =
+          !navigator.mediaDevices ||
+          (error instanceof DOMException && error.name === "NotAllowedError");
+        return isBlocked ? "mic-blocked" : "no-mic";
       } finally {
         isOpening = false;
         clearTimeout(permissionTimer);
@@ -200,10 +210,11 @@ export function useHelp({
   }
 
   if (!enabled) return null;
-  const { phase, line } = state;
+  const { phase, line, micSteps } = state;
   return {
     phase,
     line,
+    micSteps,
     clear,
     onTap() {
       if (phase === "listening") finishRecording.current?.();

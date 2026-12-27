@@ -79,22 +79,41 @@ Read this first. Update it after each step.
 - Sarvam lists both WebM (Android, newer iPhones) and MP4 (older iPhones) as supported. Not tried with a real iPhone recording.
 - Sarvam calls in this step: none.
 
+### Step 5, part B: Live on Vercel
+- Live at https://upi-paathshala.vercel.app. A push to `main` updates it, so ask the user before every push.
+- The user tested on a Pixel 7a in Chrome: lesson 1 and help work. With test limits of 2 and 3, help stopped as expected. Now set to 20 and 100.
+
+### Step 6: Lesson 2, "spot a prize scam", and mic steps
+- Opens from the second button on the welcome page, at `/lessons/spot-scam`. Five screens: intro, message, fake page, one question, real-life advice with 1930.
+- `src/lessons/spotScam.ts`: the rules. It keeps the path taken, because closing the message skips the fake page.
+- There is no number pad in this lesson, so nobody can type a real PIN. Choosing "पिन डालें" is the mistake.
+- `src/lessons/useLesson.ts`: voice, help, back buttons, double-tap guard and clearing up, now shared by both lessons. Use it for new lessons.
+- `src/lessons/helpAnswers.ts`: how a lesson lists its help answers. Every lesson must answer every question id.
+- Two new question ids, in both lessons: `is-it-true` and `lost-money` (call 1930 and the bank).
+- `pickQuestion.ts`: "mistake" becomes "lost-money" if lost-money scores even 0.05, so someone who lost real money is not told it is only practice.
+- `src/lessons/micHelp.ts`: when the mic is blocked, steps for Android Chrome, iPhone Safari or a browser inside another app. Menu names are written in Hindi and English. Other browsers get only the old line.
+- A PIN is also used to check the balance, so never write that it is only for sending money. A test checks this.
+- Sarvam calls: 17 voice lines (1,768 characters, about ₹3.54) and 2 real questions, typed not spoken, sent only to Prism. Scores: is-it-true 0.90, lost-money 0.84.
+- `npm test` now has 34 tests. Both lessons were also run in headless Chrome at 360x640: every path, wrong choice, back, help answer and all three mic steps.
+- Not pushed yet. The live site still has only lesson 1.
+
 ## Known limits
 
+- The page cannot tell if the mic is off for this site or for all of Chrome. The steps cover only this site.
+- It cannot always tell that it is open inside WhatsApp. The iPhone and WhatsApp steps were not tried on a real phone.
 - Help makes real, paid Sarvam calls, in development too. Staying silent sends nothing.
 - Early in testing, the user saw some related questions, worded differently, come back as "not understood". No scores were noted. If it happens again, check the `[help]` line first.
 - People on the same Wi-Fi or mobile network may share one visitor limit. Raise it in Vercel for judging if needed.
 - `npm start` on a laptop counts as the live site, so help is blocked there. Use `npm run dev`.
 - Browsers allow the mic only on https or localhost, so a phone test of help needs an https address.
-- The user tested lesson 1 with voice on a laptop: all good. The phone test is still to do (sound after the first tap, back button, fit).
-- Not tested on a real phone or with a screen reader.
+- Lesson 2 is not tested on a real phone yet. Nothing is tested on an iPhone or with a screen reader.
 
 ## Next
 
-- Step 5, part B: the user puts the site online (GitHub, Vercel, Upstash). When they say it is live, give a short phone test checklist.
-- After that, likely lesson 2, "pay by QR". Wait for the user to say go.
+- The user tries lesson 2 on the laptop. Then ask before pushing it to the live site.
+- After that, likely lesson 3, "pay by QR". Wait for the user to say go.
 
 ## Not started
 
-- First alone task, lessons 2 and 3, final alone task with surprise scam, results screen.
+- First alone task, lesson 3 (pay by QR), final alone task with surprise scam, results screen.
 - Voice for later lessons.

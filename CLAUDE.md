@@ -10,7 +10,7 @@ Built for the Sarvam AI hackathon. We go one small step at a time: do only the s
 
 A mobile-first website where elders and first-time users in India practise UPI payments with pretend money, guided by a Hindi voice. It is a learning tool, not a payment app.
 
-Learner flow: try a task alone, do 3 guided lessons (send money, pay by QR, spot a fraudulent payment request), try a new task alone with a surprise scam, then see what improved.
+Learner flow: try a task alone, do 3 guided lessons (send money, spot a prize scam, pay by QR), try a new task alone with a surprise scam, then see what improved.
 
 ## Product rules
 

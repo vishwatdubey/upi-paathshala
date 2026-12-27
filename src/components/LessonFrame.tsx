@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { guidance, type GuidanceId } from "@/lessons/guidance";
+import { writtenMicSteps } from "@/lessons/micHelp";
 import type { Help } from "@/lessons/useHelp";
 import { plainButton } from "./buttonStyles";
 import { HelpButton } from "./HelpButton";
@@ -69,9 +70,16 @@ export function LessonFrame({
             सोच रही हूँ, ज़रा रुकिए…
           </p>
         ) : (
-          <p data-guidance-id={lineId} className="text-[1.375rem] leading-snug font-semibold">
-            {guidance[lineId]}
-          </p>
+          <div className="text-[1.375rem] leading-snug font-semibold">
+            <p data-guidance-id={lineId}>{guidance[lineId]}</p>
+            {help?.micSteps && (
+              <ol className="mt-1 list-decimal pl-7 text-xl leading-tight">
+                {writtenMicSteps[help.micSteps].map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            )}
+          </div>
         )}
       </div>
 

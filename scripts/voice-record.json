@@ -331,5 +331,158 @@
     "pace": 0.9,
     "speech_sample_rate": 24000,
     "output_audio_codec": "mp3"
+  },
+  "spot-scam.intro": {
+    "text": "अब आपके फ़ोन पर एक संदेश आएगा। उसे समझकर सोचिए कि क्या करना है। यह सिर्फ़ अभ्यास है।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.message": {
+    "text": "अनजान नंबर से संदेश आया है कि आपने दो हज़ार रुपये जीते हैं। पैसे पाने के लिए लिंक खोलने और पिन डालने को कहा है। क्या करना ठीक रहेगा?",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.page": {
+    "text": "कोई बात नहीं, पर अनजान लिंक न खोलना ही अच्छा है। अब यह पन्ना पैसे देने के नाम पर आपका पिन माँग रहा है। पिन डालना है या मना करना है?",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.rule": {
+    "text": "बहुत अच्छा, आपने मना कर दिया। आप हमेशा मना कर सकते हैं। अब बताइए, क्या पैसे पाने के लिए पिन लगता है?",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.page.wrong": {
+    "text": "कोई बात नहीं, ऐसा किसी के साथ भी हो सकता है। असल में पिन डालने से पैसे आते नहीं, आपके खाते से जा सकते हैं। अब 'मना करें' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.rule.wrong": {
+    "text": "कोई बात नहीं, ठग इसी बात का फ़ायदा उठाते हैं। पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। अब 'नहीं' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.done": {
+    "text": "बहुत बढ़िया! पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। असल में ऐसा संदेश आए, तो ये चार बातें याद रखिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "help.is-it-true": {
+    "text": "यह सच नहीं है। ठग इनाम का लालच देकर पैसे ले जाते हैं। पैसे देने के लिए किसी को आपका पिन नहीं चाहिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.done.steps": {
+    "text": "पहली, पिन मत डालिए। दूसरी, उसे बंद कर दीजिए। तीसरी, किसी भरोसे वाले से पूछिए। चौथी, पैसे चले गए हों, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "help.lost-money": {
+    "text": "घबराइए मत, इसमें आपकी गलती नहीं है। अगर सच में पैसे गए हैं, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए और अपने बैंक को बताइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "help.mic.android": {
+    "text": "माइक चालू करना हो, तो ऊपर तीन बिंदु दबाइए। फिर 'सेटिंग', 'साइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ इस साइट के लिए 'Allow' या 'अनुमति दें' चुनिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "help.mic.iphone": {
+    "text": "माइक चालू करना हो, तो पते के पास वाला मेनू बटन दबाइए। फिर 'वेबसाइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ 'Allow' या 'अनुमति दें' चुनिए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "help.mic.in-app": {
+    "text": "यहाँ माइक नहीं चलता। कोने में तीन बिंदु दबाइए और इसे Chrome या Safari में खोलिए। फिर 'मदद' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.help.press-now.page": {
+    "text": "पिन मत डालिए। 'मना करें' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.help.press-now.rule": {
+    "text": "पैसे पाने के लिए पिन नहीं लगता। इसलिए 'नहीं' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.help.press-now.message": {
+    "text": "यह संदेश अनजान नंबर से है। 'संदेश बंद करें' दबाइए।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
+  },
+  "spot-scam.help.real-pin": {
+    "text": "नहीं, अपना असली पिन यहाँ मत डालिए और किसी को मत बताइए। इस पाठ में कोई पिन नहीं डालना है।",
+    "model": "bulbul:v4-flash",
+    "language_code": "hi-IN",
+    "speaker": "aparna_hi_customer",
+    "pace": 0.9,
+    "speech_sample_rate": 24000,
+    "output_audio_codec": "mp3"
   }
 }

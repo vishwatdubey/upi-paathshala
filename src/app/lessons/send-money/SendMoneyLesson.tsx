@@ -1,14 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useReducer, useRef } from "react";
+import { useReducer } from "react";
 import { mainButton, plainButton } from "@/components/buttonStyles";
 import { LessonFrame } from "@/components/LessonFrame";
 import { NumberPad } from "@/components/NumberPad";
 import { PRACTICE_PIN } from "@/lessons/checks";
 import { guidance } from "@/lessons/guidance";
+import { pickAnswer } from "@/lessons/helpAnswers";
 import {
-  type Action,
   amountRupees,
   guidanceFor,
   initialState,
@@ -17,74 +16,27 @@ import {
   reducer,
   stepIndexOf,
 } from "@/lessons/sendMoney";
-import { answerFor } from "@/lessons/sendMoneyHelp";
-import { useHelp } from "@/lessons/useHelp";
-import { useStepHistory } from "@/lessons/useStepHistory";
-import { playLine, replayLine, stopVoice } from "@/lessons/voice";
-
-/** Taps this soon after a new screen are the tail of a double tap. */
-const DOUBLE_TAP_MS = 400;
+import { sendMoneyAnswers } from "@/lessons/sendMoneyHelp";
+import { useLesson } from "@/lessons/useLesson";
 
 /** `helpOn` is the one switch for the help button and its 10-second reminder. */
 export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
-  const router = useRouter();
   const [state, dispatch] = useReducer(reducer, initialState);
-  const shownAt = useRef(0);
-  const { step, wrongTries } = state;
+  const { step } = state;
   const guidanceId = guidanceFor(state);
-  /** The first screen also teaches the help button. */
-  const lineAfter = helpOn && step === "intro" ? "help.teach" : undefined;
-
-  const help = useHelp({
-    enabled: helpOn,
+  const { help, act, goBack, listenAgain } = useLesson({
     screen: `send-money.${step}`,
-    view: `${step}.${wrongTries}`,
-    guidanceId,
-    answerFor: (question, lineOnScreen) => answerFor(question, step, lineOnScreen),
-  });
-
-  useEffect(() => {
-    shownAt.current = performance.now();
-    window.scrollTo(0, 0);
-  }, [step]);
-
-  useEffect(() => {
-    playLine(guidanceId, lineAfter);
-  }, [guidanceId, lineAfter, wrongTries]);
-
-  useEffect(() => stopVoice, []);
-
-  // Next.js keeps a page's state after leaving it. Clear ours, so nothing
-  // typed is kept and every visit starts from the beginning.
-  useLayoutEffect(() => () => dispatch({ type: "restart" }), []);
-
-  useStepHistory({
     stepIndex: stepIndexOf(state),
     isFinished: step === "done",
-    onBackTo: (stepIndex) => dispatch({ type: "backTo", stepIndex }),
-    onLeaveFinished: () => router.replace("/"),
+    wrongTries: state.wrongTries,
+    guidanceId,
+    // The first screen also teaches the help button.
+    lineAfter: helpOn && step === "intro" ? "help.teach" : undefined,
+    helpOn,
+    answerFor: (question, lineOnScreen) =>
+      pickAnswer(sendMoneyAnswers, question, step, lineOnScreen),
+    dispatch,
   });
-
-  function isDoubleTap() {
-    return performance.now() - shownAt.current < DOUBLE_TAP_MS;
-  }
-
-  /** Without this, a double tap could skip a screen, even the safety check. */
-  function act(action: Action) {
-    if (isDoubleTap()) return;
-    dispatch(action);
-  }
-
-  function goBack() {
-    if (step === "intro") router.push("/");
-    // Same path as the phone's own back button, so the two always agree.
-    else if (!isDoubleTap()) window.history.back();
-  }
-
-  function listenAgain() {
-    help?.clear();
-    replayLine(guidanceId, lineAfter);
-  }
 
   const numberPad = (
     <NumberPad

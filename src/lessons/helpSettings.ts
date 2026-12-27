@@ -10,6 +10,8 @@ export const cutoffs = {
   minTop: 0.5,
   /** And beat the second best by at least this much. */
   minLead: 0.2,
+  /** "I made a mistake" is not trusted if "I lost real money" scores this much. */
+  lostMoneyDoubt: 0.05,
 };
 
 export const recording = {

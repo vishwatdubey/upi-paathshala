@@ -12,7 +12,8 @@ export default function WelcomePage() {
         </p>
       </div>
 
-      <StartLink />
+      <StartLink lesson="send-money" />
+      <StartLink lesson="spot-scam" />
     </main>
   );
 }

@@ -1,7 +1,11 @@
-import { steps } from "./sendMoney";
+import { steps as sendMoneySteps } from "./sendMoney";
+import { steps as spotScamSteps } from "./spotScam";
 
 /** Every screen that has help. Sent with a question, because answers depend on it. */
-const helpScreens = steps.map((step) => `send-money.${step}` as const);
+export const helpScreens = [
+  ...sendMoneySteps.map((step) => `send-money.${step}` as const),
+  ...spotScamSteps.map((step) => `spot-scam.${step}` as const),
+];
 
 export type HelpScreen = (typeof helpScreens)[number];
 
