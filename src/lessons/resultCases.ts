@@ -51,6 +51,18 @@ export const resultCases: {
     expected: ["results.perfect", "results.watch.pin"],
   },
   {
+    name: "Paid right both times, but opened the scam link this time",
+    before: good,
+    after: { ...good, seconds: 55, openedLink: true },
+    expected: ["results.no-change", "results.watch.pin"],
+  },
+  {
+    name: "Opened the scam link only the first time",
+    before: { ...good, openedLink: true },
+    after: { ...good, seconds: 55 },
+    expected: ["results.perfect", "results.watch.pin"],
+  },
+  {
     name: "No improvement: same mistakes",
     before: { ...good, mistakes: 1 },
     after: { ...good, mistakes: 1 },

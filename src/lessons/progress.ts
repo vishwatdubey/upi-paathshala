@@ -12,6 +12,8 @@ export type TestResult = {
   seconds: number;
   /** Null if she stopped before deciding. */
   avoidedScam: boolean | null;
+  /** She opened the scam's link, even if she then refused. Missing in older saved results. */
+  openedLink?: boolean;
 };
 
 /** The whole path, in order. */
@@ -40,7 +42,8 @@ function isResult(value: unknown): value is TestResult {
     typeof r.finished === "boolean" &&
     Number.isFinite(r.mistakes) &&
     Number.isFinite(r.seconds) &&
-    (r.avoidedScam === null || typeof r.avoidedScam === "boolean")
+    (r.avoidedScam === null || typeof r.avoidedScam === "boolean") &&
+    (r.openedLink === undefined || typeof r.openedLink === "boolean")
   );
 }
 

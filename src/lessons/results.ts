@@ -35,8 +35,10 @@ export function compare(before: TestResult | null, after: TestResult): ResultLin
       improved.push("results.improved.faster");
     }
     if (improved.length === 0) {
-      noChange =
-        isPerfect(before) && isPerfect(after) ? "results.perfect" : "results.no-change";
+      // A link opened only the first time does not spoil it: every word of the
+      // line is still true, and she did better this time.
+      const wasRight = isPerfect({ ...before, openedLink: false });
+      noChange = wasRight && isPerfect(after) ? "results.perfect" : "results.no-change";
     }
   }
 
@@ -48,9 +50,10 @@ export function compare(before: TestResult | null, after: TestResult): ResultLin
   return { improved, noChange, watchFor };
 }
 
-/** Paid with no mistakes, and did not give the scam a PIN. */
-export function isPerfect({ finished, mistakes, avoidedScam }: TestResult): boolean {
-  return finished && mistakes === 0 && avoidedScam === true;
+/** Paid with no mistakes, and neither opened the scam's link nor gave it a PIN. */
+export function isPerfect(result: TestResult): boolean {
+  const { finished, mistakes, avoidedScam, openedLink } = result;
+  return finished && mistakes === 0 && avoidedScam === true && !openedLink;
 }
 
 /** Everything in the order it is spoken. */

@@ -103,14 +103,15 @@ Read this first. Update it after each step.
 - No help, reminder, hint or correction. The task is spoken once. It stays written on top until she has paid. The scam message comes only after the payment, by itself: in the middle of it, the user found it confusing. Scam messages are read out as "संदेश में लिखा है", never as our advice.
 - The right name is third in the before test, first in the after test, and second in lesson 1.
 - Mistakes: wrong name, wrong amount (once each, only if she paid that way), and each wrong four-digit PIN. Giving the scam the PIN is recorded separately.
-- End of the before test: if everything was right (no mistakes, scam avoided), it says so and offers `आगे बढ़ें` to practise or `घर जाएँ`. Anyone else gets the same thanks as before, with no word about a mistake. If she stopped the test, `घर जाएँ` is there too.
+- End of the before test: if everything was right (no mistakes, scam avoided, link not opened), it says so and offers `आगे बढ़ें` to practise or `घर जाएँ`. Anyone else gets the same thanks as before, with no word about a mistake. If she stopped the test, `घर जाएँ` is there too.
+- Opening the scam's link is not counted as a mistake, but then nothing says "all correct", even if she refuses or goes back. The user found this. The same goes for "right both times" on the results, if she opened the link in the second test.
 - In every written line, a number she has to use is also in digits: चालीस (40) रुपये. The digits are not spoken (`spokenText` in `guidance.ts`), so no audio was remade.
 - `यहीं रुकें` is in both lessons too, next to help. It asks first, then goes home. `जारी रखें` opens that lesson again from its start. On a lesson's last screen it goes home at once, and the lesson counts as done. The rules are in `useLesson.ts`. No new audio.
 - `यहीं रुकें` is also on the first slide of both tests, because the text there mentions it. The test has not begun, so it asks, goes home and saves nothing, and that test is still next. From the second slide on, stopping saves the test as stopped.
 - A tap within 0.4 seconds of a new screen is ignored (`useDoubleTap.ts`), so a double tap cannot skip an ending or delete the results. Any new screen with its own buttons needs it too.
 - Time runs from the practice app's first screen until she pays or stops, and pauses while the page is hidden.
 - `src/lessons/results.ts`: what we may say. "Faster" needs both finished, no more mistakes, and at least 20% less time, and is never said if she gave the scam a PIN. It never says she did worse.
-- `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and four results per test. Nothing is sent to us.
+- `src/lessons/progress.ts`: the only thing saved, in the browser's own storage: the place in the path and five results per test. Nothing is sent to us.
 - Results screen: `सहायक के लिए` is closed at first, with the before and after table and the reset button. Reset first reminds the helper to take a screenshot. Reset is also on the welcome page once something is saved.
 - `/dev/results` shows every results message with made-up results from `src/lessons/resultCases.ts`. Files named `.dev.tsx` are pages only in `npm run dev` (`next.config.ts`), so the live build does not contain it.
 - `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
@@ -126,7 +127,7 @@ Read this first. Update it after each step.
 - It starts 0.3 seconds after the last voice line ends, about 1 second on and 1 second off. It stops while the voice speaks again, while help is listening or thinking, and during the 10-second reminder.
 - `voice.ts` now says when the voice is done (`isVoiceBusy`). A missing file or blocked sound counts as done at once, a line that never starts after 5 seconds.
 - The look is in `globals.css`: only a shadow, so nothing moves. With reduced motion on, it is a steady highlight.
-- No new audio and no Sarvam calls. `npm test` now has 79 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
+- No new audio and no Sarvam calls. `npm test` now has 82 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
 - Pushed on 28 December 2026. The user tried it on the laptop. Not yet tried on a real phone.
 
 ## Known limits

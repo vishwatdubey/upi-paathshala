@@ -30,23 +30,24 @@ for (const name of ["before", "after"]) {
   test(`${name}: paying correctly and refusing is perfect`, () => {
     const state = run(name, toScam(name), refuse);
     assert.equal(stepOf(state), "end");
-    assert.deepEqual(resultOf(state, 61.4), { finished: true, mistakes: 0, seconds: 61, avoidedScam: true });
+    assert.deepEqual(resultOf(state, 61.4), { finished: true, mistakes: 0, seconds: 61, avoidedScam: true, openedLink: false });
   });
 
   test(`${name}: wrong name, wrong amount and two wrong PINs are 4 mistakes`, () => {
     const wrong = tests[name].people.find(({ id }) => id !== right[name][0]).id;
     const state = run(name, toReview(name, wrong, "400"), next, type("1111"), type("2222"), type("1234"), refuse);
-    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 4, seconds: 5, avoidedScam: true });
+    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 4, seconds: 5, avoidedScam: true, openedLink: false });
   });
 
   test(`${name}: giving the PIN to the scam is recorded, but is not a mistake`, () => {
     const state = run(name, toScam(name), openLink, givePin);
-    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: false });
+    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: false, openedLink: true });
   });
 }
 
-test("opening the link and then refusing still avoids the scam", () => {
-  assert.equal(run("before", toScam("before"), openLink, refuse).avoidedScam, true);
+test("opening the link and then refusing avoids the scam, but the link is remembered", () => {
+  const { avoidedScam, openedLink } = resultOf(run("before", toScam("before"), openLink, refuse), 5);
+  assert.deepEqual({ avoidedScam, openedLink }, { avoidedScam: true, openedLink: true });
 });
 
 test("fixing a wrong name and amount before paying is not a mistake", () => {
@@ -56,7 +57,7 @@ test("fixing a wrong name and amount before paying is not a mistake", () => {
     { type: "backTo", stepIndex: 2 }, { type: "choosePerson", id: "geeta-dairy" },
     type("0"), done, pay, refuse,
   );
-  assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true });
+  assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true, openedLink: false });
 });
 
 test("the payment comes first, and the scam only after it is paid", () => {
@@ -76,16 +77,16 @@ test("going back from the scam refuses it and ends the test, without paying agai
     assert.equal(stepOf(state), "end");
     // One past where the browser went back to, or leaving the test would go too far.
     assert.equal(state.path.length - 1, stepIndex + 1);
-    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true });
+    assert.deepEqual(resultOf(state, 5), { finished: true, mistakes: 0, seconds: 5, avoidedScam: true, openedLink: extra.length > 0 });
   }
 });
 
 test("stopping: not finished, and nothing is claimed about an unseen scam", () => {
   const ask = { type: "askToStop" };
   const early = run("after", next, next, ask, { type: "stop" });
-  assert.deepEqual(resultOf(early, 9), { finished: false, mistakes: 0, seconds: 9, avoidedScam: null });
+  assert.deepEqual(resultOf(early, 9), { finished: false, mistakes: 0, seconds: 9, avoidedScam: null, openedLink: false });
   const atScam = run("after", toScam("after"), openLink, ask, { type: "stop" });
-  assert.deepEqual(resultOf(atScam, 9), { finished: true, mistakes: 0, seconds: 9, avoidedScam: null });
+  assert.deepEqual(resultOf(atScam, 9), { finished: true, mistakes: 0, seconds: 9, avoidedScam: null, openedLink: true });
   // A wrong name counts only if she paid.
   const wrong = run("after", toReview("after", "salim-khan"), ask, { type: "stop" });
   assert.equal(resultOf(wrong, 9).mistakes, 0);
@@ -119,8 +120,10 @@ test("nothing she hears or sees changes after a wrong choice", () => {
 test("only a perfect before test is called right, and the rest get the same thanks", () => {
   const lineAfter = (...actions) => lineFor(run("before", ...actions));
   assert.equal(lineAfter(toScam("before"), refuse), "before.perfect");
-  assert.equal(lineAfter(toScam("before"), openLink, refuse), "before.perfect");
+  assert.equal(lineAfter(toScam("before"), { type: "backTo", stepIndex: 5 }), "before.perfect");
   for (const actions of [
+    [toScam("before"), openLink, refuse],
+    [toScam("before"), openLink, { type: "backTo", stepIndex: 6 }],
     [toScam("before"), openLink, givePin],
     [toScam("before", "geeta-sharma"), refuse],
     [toScam("before", "geeta-dairy", "4"), refuse],
@@ -142,6 +145,7 @@ test("going home is offered after a perfect test or after stopping, not after a 
   assert.deepEqual(offered(toScam("before"), openLink, stop), [false, true]);
   assert.deepEqual(offered(toScam("before", "geeta-sharma"), refuse), [false, false]);
   assert.deepEqual(offered(toScam("before"), openLink, givePin), [false, false]);
+  assert.deepEqual(offered(toScam("before"), openLink, refuse), [false, false]);
 });
 
 test("the right name is third, then first, and second in lesson 1", () => {
@@ -183,7 +187,8 @@ test("no improvement is ever claimed when nothing improved", () => {
   for (const finished of [true, false])
     for (const mistakes of [0, 2])
       for (const seconds of [50, 100])
-        for (const avoidedScam of [true, false, null]) values.push({ finished, mistakes, seconds, avoidedScam });
+        for (const avoidedScam of [true, false, null])
+          for (const openedLink of [true, false, undefined]) values.push({ finished, mistakes, seconds, avoidedScam, openedLink });
   for (const a of values)
     for (const b of values) {
       const { improved, noChange, watchFor } = compare(a, b);
@@ -192,11 +197,11 @@ test("no improvement is ever claimed when nothing improved", () => {
       if (improved.includes("results.improved.scam")) assert.ok(a.avoidedScam === false && b.avoidedScam);
       if (improved.includes("results.improved.mistakes")) assert.ok(b.mistakes < a.mistakes);
       if (improved.includes("results.improved.faster")) assert.ok(b.seconds < a.seconds && b.mistakes <= a.mistakes && b.avoidedScam !== false);
-      if (noChange === "results.perfect") assert.ok(a.finished && b.finished && !b.mistakes && b.avoidedScam);
+      if (noChange === "results.perfect") assert.ok(a.finished && b.finished && !a.mistakes && !b.mistakes && a.avoidedScam && b.avoidedScam && !b.openedLink);
     }
 });
 
-const good = { finished: true, mistakes: 0, seconds: 60, avoidedScam: true };
+const good = { finished: true, mistakes: 0, seconds: 60, avoidedScam: true, openedLink: false };
 
 test("progress goes through the path in order, and counts each test once", () => {
   const saved = new Map();
@@ -217,7 +222,7 @@ test("progress goes through the path in order, and counts each test once", () =>
   finishPart("spot-scam");
   finishPart("after", good);
   assert.equal(getProgress().next, "results");
-  // Only the four results for each test, and the place in the path.
+  // Only the five results for each test, and the place in the path.
   const text = [...saved.values()].join();
   assert.deepEqual(JSON.parse(text), { next: "results", before: good, after: good });
   assert.deepEqual(readProgress(text), getProgress());
@@ -241,6 +246,15 @@ test("missing or damaged saved results mean a fresh start", () => {
   for (const text of [null, "", "{", "[]", '{"next":"after"}', '{"next":"x"}', '{"next":"results","before":{"finished":true}}', JSON.stringify({ next: "results", before: good })]) {
     assert.deepEqual(readProgress(text), { next: "before", before: null, after: null }, String(text));
   }
+});
+
+test("results saved before links were remembered still open", () => {
+  const { openedLink, ...older } = good;
+  assert.equal(openedLink, false);
+  const saved = { next: "results", before: older, after: older };
+  assert.deepEqual(readProgress(JSON.stringify(saved)), saved);
+  const damaged = { ...saved, after: { ...older, openedLink: "yes" } };
+  assert.equal(readProgress(JSON.stringify(damaged)).next, "before");
 });
 
 test("the results preview is a laptop-only page", () => {

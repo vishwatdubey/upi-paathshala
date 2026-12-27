@@ -59,6 +59,8 @@ export type State = {
   wrongPins: number;
   /** Null until she has decided. */
   avoidedScam: boolean | null;
+  /** Stays true even if she then goes back or refuses. */
+  openedLink: boolean;
   /** The task is spoken once by itself. After that, only when she asks. */
   heardTask: boolean;
   paid: boolean;
@@ -88,6 +90,7 @@ export function initialState(test: TestName): State {
     pin: "",
     wrongPins: 0,
     avoidedScam: null,
+    openedLink: false,
     heardTask: false,
     paid: false,
   };
@@ -140,7 +143,7 @@ export function reducer(state: State, action: Action): State {
       if (step !== "amount" || Number(state.amount) === 0) return state;
       return goTo(state, "review");
     case "openLink":
-      return step === "message" ? goTo(state, "page") : state;
+      return step === "message" ? { ...goTo(state, "page"), openedLink: true } : state;
     case "answerScam":
       if (step !== "message" && step !== "page") return state;
       // A PIN can only be given on the fake page.
@@ -206,5 +209,6 @@ export function resultOf(state: State, seconds: number): TestResult {
     mistakes: Number(wrongName) + Number(wrongAmount) + state.wrongPins,
     seconds: Math.round(seconds),
     avoidedScam: state.avoidedScam,
+    openedLink: state.openedLink,
   };
 }
