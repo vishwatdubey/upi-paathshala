@@ -108,5 +108,5 @@ npm run voice -- --max-calls 5    # makes them, 5 calls at most
 
 ## What is next
 
-- More Indian languages, each checked by a fluent speaker.
+- More Indian languages. Any language not yet checked by a fluent speaker will be labelled Beta.
 - A QR payment lesson.

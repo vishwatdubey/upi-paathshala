@@ -176,6 +176,7 @@ export function PaymentReview({
   onConfirm: () => void;
 }) {
   const { buttons, screen } = useText();
+  const isLong = payee.name.length > LONG_NAME;
   return (
     <>
       <PracticeApp top={<AppBar title={buttons.sendMoney} />}>
@@ -185,7 +186,7 @@ export function PaymentReview({
             <div>
               <dt className="text-xl leading-tight">{screen.name}</dt>
               <dd
-                className={`leading-tight font-extrabold tall:text-4xl ${payee.name.length > LONG_NAME ? "text-2xl" : "text-[1.75rem]"}`}
+                className={`leading-tight font-extrabold tall:text-4xl ${isLong ? "text-2xl" : "text-[1.75rem]"}`}
               >
                 {payee.name}
               </dd>
@@ -193,7 +194,9 @@ export function PaymentReview({
           </div>
           <div className="border-t-2 border-line">
             <dt className="text-xl leading-tight">{screen.amount}</dt>
-            <dd className="text-5xl leading-none font-extrabold tall:text-8xl">₹{amount}</dd>
+            <dd className={`leading-none font-extrabold tall:text-8xl ${isLong ? "text-[2.5rem]" : "text-5xl"}`}>
+              ₹{amount}
+            </dd>
           </div>
         </dl>
       </PracticeApp>

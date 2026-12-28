@@ -146,13 +146,13 @@ Read this first. Update it after each step.
 - `npm test` now has 84 tests. Checked in headless Chrome at 360x640 and 412x800: every screen, mistake, result, help answer and mic step. Nothing is cut off and nothing needs scrolling. Also the glow and reduced motion.
 - Pushed to `main`. Later tried on a real phone.
 
-### Step 10, part A: Ready for more languages (branch `languages`, not pushed)
+### Step 10, part A: Ready for more languages (branch `languages`, pushed, not merged)
 - Plan, in the user's order: English, Hinglish, Gujarati, Marathi. No other language yet. Part B: their text. Part C: their voices. Part D, after the submission: a command that drafts a new language. Stop after each part.
 - `src/languages/hi.ts` holds every word and setting that changes with language. `types.ts` lists what a language must have, and TypeScript fails if anything is missing. A test fails if Hindi or any other Indian script is written anywhere else in `src/`.
 - To add one: its file, its code in `codes.ts`, one line in `all.ts`. A test checks each file.
 - Lines are written as `'${button.next}'`, so a line always names a button by its own label. Names of people and phone menus work the same way.
 - A line or label can be `{ show, say }` when the voice needs other letters than the screen. `short` is the shorter written version (only the scam message). Digits in brackets are still never spoken.
-- `status` is `draft` or `ready`. Drafts exist only in `npm run dev`: the live build has no pages for them, and links and help refuse them.
+- `status` is `draft`, `beta` or `ready` (see part C). Drafts exist only in `npm run dev`: the live build has no pages for them, and links and help refuse them.
 - Pages are in `src/app/[lang]`, ready-made for each language. `src/proxy.ts` picks one, so addresses did not change. The choice is a cookie, set by `/?lang=en`, which the language list uses too. The browser gets only the words of its own language.
 - The language button is on the home page, but only when there are two languages or more to choose. So today it shows nowhere.
 - Both tests must be in the same language. Progress remembers it, and older progress counts as Hindi. Changing it between the two tests asks first, by the button or by a link. After both tests nothing is asked.
@@ -165,8 +165,8 @@ Read this first. Update it after each step.
 - Tried with two pretend languages, not kept: one with other letters, to find words left in the code (none), and one with a Tamil font.
 - No Sarvam calls, no new dependencies. `npm test` now has 101 tests.
 
-### Step 10, part B: Text in more languages (drafts, branch `languages`, not pushed)
-- `en.ts`, `hinglish.ts`, `gu.ts` and `mr.ts` are written, all `draft`, with no voice yet. The user has not approved them. Gujarati and Marathi must be checked by fluent friends first.
+### Step 10, part B: Text in more languages (drafts, branch `languages`, pushed, not merged)
+- `en.ts`, `hinglish.ts`, `gu.ts` and `mr.ts` are written, all `draft`, with no voice yet. The user has since approved the text for making voices, after the fixes in part C.
 - The practice label is now in the learner's own language. The user asked for this, and `CLAUDE.md` says so.
 - Hinglish: `show` is in English letters, `say` has Hindi words in Devanagari and English words in English letters. A test checks this. Its speech code is `hi-IN`. Sarvam also has a `codemix` mode: look at it in part C.
 - English has no short forms such as "don't". They are harder to follow, and the test for button names reads the `'`.
@@ -176,6 +176,13 @@ Read this first. Update it after each step.
 - For every language, `tests/languages.test.mjs` checks that the numbers match Hindi, in words and in digits, and that nothing says a PIN is only for sending money. A new language needs its line in `checks` there.
 - `npm run review -- gu mr` makes the review files in `/local/review/` from the language files, with the PIN, scam and 1930 lines first: `all-languages.xlsx` for the user, and `gujarati-check.xlsx` and `marathi-check.xlsx` to send to friends. No web calls. Running it again replaces them, so first save any file with corrections under another name.
 - Checked in headless Chrome at 360x640 and 412x800, all four languages: every screen, help answer and mic step fits. Hindi screens and mic steps are the same as before, except the language button on the home page in `npm run dev`. The live build still has only Hindi. No Sarvam calls, no new dependencies. `npm test` now has 141 tests.
+
+### Step 10, part C: Text fixes, Beta label and voices (in progress)
+- The user's fixes to Hinglish, Gujarati and Marathi lines are in. Gujarati now says `કરિયાણા` for the shop, also in the key terms.
+- New status `beta`, between `draft` and `ready`. It is on the live site and works fully, with a small "Beta" label beside its name in the language list. It means no fluent speaker has checked it, only that its text was reviewed line by line against the Hindi.
+- Gujarati and Marathi will be `beta`, English and Hinglish `ready`. All four stay `draft` until the user says so. Never write that a native speaker checked a beta language.
+- On small phones, the amount on the "check" screen is a little smaller when the shop's name is long, so the longer Hinglish help answer fits.
+- Tried in a throwaway live build with those final statuses: all five languages open, and only Gujarati and Marathi show "Beta". The changed languages' screens and help answers fit at 360x640 and 412x800. `npm test` now has 142 tests.
 
 ### README for judges
 - `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
@@ -199,7 +206,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user checks the English and Hinglish text (`/local/review/all-languages.xlsx`), and friends check Gujarati and Marathi. Put their corrections in the language files, by the id in the last column. Then part C: voices.
+- Part C: the user picks a voice for each language from samples in `/local/voice-samples/`. Then tell them the calls, characters and cost, wait for a yes, and make the audio.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started

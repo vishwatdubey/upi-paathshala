@@ -53,9 +53,9 @@ const checks = {
 const digitsIn = (value) => JSON.stringify(value).match(/\d[\d,]*\d|\d/g) ?? [];
 const letters = (text) => text.normalize("NFC").toLowerCase();
 
-const asDraft = (code, run) => {
+const withStatus = (code, wanted, run) => {
   const { status } = languages[code];
-  languages[code].status = "draft";
+  languages[code].status = wanted;
   try {
     return run();
   } finally {
@@ -131,8 +131,8 @@ for (const code of languageCodes) {
     }
   });
 
-  test(`${code}: a language that is ready has all of its audio`, () => {
-    if (language.status !== "ready") return;
+  test(`${code}: a language learners can choose has all of its audio`, () => {
+    if (language.status === "draft") return;
     for (const { id, request } of voiceRequests(language)) {
       assert.ok(existsSync(new URL(`public/audio/${code}/${id}.mp3`, root)), id);
       assert.equal(JSON.stringify(request), JSON.stringify(record[code][id]), id);
@@ -260,12 +260,29 @@ test("a page never downloads another language's font", () => {
 
 test("drafts are shown only in development", () => {
   assert.ok(inMode("production", () => isShown("hi")));
-  asDraft("hi", () => {
+  withStatus("hi", "draft", () => {
     assert.equal(inMode("production", () => isShown("hi")), false);
     assert.deepEqual(inMode("production", shownLanguages).filter(({ code }) => code === "hi"), []);
     assert.equal(inMode("development", () => isShown("hi")), true);
   });
   for (const code of [null, undefined, "", "xx", "toString", "HI"]) assert.equal(isLanguageCode(code), false);
+});
+
+test("a beta language is on the live site, with a label beside its name", () => {
+  const onLive = (status) =>
+    withStatus("gu", status, () =>
+      inMode("production", () => ({
+        choice: shownLanguages().find(({ code }) => code === "gu"),
+        page: shownPage(visit("/results", "lang=gu")),
+        cookie: visit("/?lang=gu").headers.get("set-cookie"),
+      })),
+    );
+  const beta = onLive("beta");
+  assert.equal(beta.choice.label, "Beta");
+  assert.equal(beta.page, "/gu/results");
+  assert.match(beta.cookie, /^lang=gu;/);
+  assert.equal(onLive("ready").choice.label, undefined);
+  assert.deepEqual(onLive("draft"), { choice: undefined, page: "/hi/results", cookie: null });
 });
 
 const visit = (path, cookie) =>
@@ -287,7 +304,7 @@ test("a link can set the language, and an unknown one changes nothing", () => {
   assert.equal(new URL(good.headers.get("location")).search, "?x=1");
   assert.match(good.headers.get("set-cookie"), /^lang=hi; .*Max-Age=31536000/);
   assert.equal(visit("/?lang=xx").headers.get("set-cookie"), null);
-  asDraft("hi", () => {
+  withStatus("hi", "draft", () => {
     assert.equal(inMode("production", () => visit("/?lang=hi")).headers.get("set-cookie"), null);
   });
 });

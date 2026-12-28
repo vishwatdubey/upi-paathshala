@@ -186,8 +186,12 @@ export type Language = {
   lines: (names: Names) => Record<GuidanceId, Line>;
 } & (
   | {
-      /** A fluent speaker has approved every word. Shown to learners. */
-      status: "ready";
+      /**
+       * Both are shown to learners. "beta" has a label beside its name: its text
+       * was reviewed line by line against the Hindi, but no fluent speaker has
+       * checked it. "ready" is only for a language a fluent speaker has checked.
+       */
+      status: "beta" | "ready";
       voice: VoiceSettings;
     }
   | {

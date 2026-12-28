@@ -57,10 +57,16 @@ export function LanguageList({
                 if (!isDoubleTap()) onChoose(choice);
               }}
             >
-              <span className="text-left">
+              <span className="flex flex-wrap items-center gap-x-3 text-left">
                 {choice.name}
-                {/* Never on the live site, which has no drafts. */}
-                {choice.isDraft && <span className="block text-base font-semibold">draft</span>}
+                {choice.label && (
+                  <span
+                    lang="en"
+                    className="rounded-full border-2 border-current px-2.5 text-base leading-snug font-semibold"
+                  >
+                    {choice.label}
+                  </span>
+                )}
               </span>
               {choice.code === code && <TickIcon />}
             </button>

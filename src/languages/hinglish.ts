@@ -381,8 +381,8 @@ export const hinglish: Language = {
       say: "यह सच नहीं है। ठग इनाम का लालच देकर पैसे ले जाते हैं। पैसे देने के लिए किसी को आपका PIN नहीं चाहिए।",
     },
     "help.lost-money": {
-      show: "Ghabraiye mat, aapki galti nahi hai. Sach mein paise gaye, to turant ek nau teen zero (1930) par call kijiye aur bank ko bataiye.",
-      say: "घबराइए मत, आपकी गलती नहीं है। सच में पैसे गए, तो तुरंत एक नौ तीन zero पर call कीजिए और bank को बताइए।",
+      show: "Ghabraiye mat, aapki galti nahi hai. Sach mein paise gaye hain, to turant ek nau teen zero (1930) par call kijiye aur bank ko bataiye.",
+      say: "घबराइए मत, आपकी गलती नहीं है। सच में पैसे गए हैं, तो तुरंत एक नौ तीन zero पर call कीजिए और bank को बताइए।",
     },
     "help.stop": {
       show: "Theek hai, aap kabhi bhi ruk sakte hain. Jab mann ho, ise band kar dijiye. Aapka koi paisa nahi katega.",
