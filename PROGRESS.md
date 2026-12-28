@@ -216,7 +216,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user tries the live site on a real phone, in the new languages and with the help mic, and listens to `public/audio/gu/help.no-mic.mp3`, where one word may be wrong.
+- The languages are live. The user tried the live site a bit on their phone and said it looks good. They did not say which languages, or whether they used the help mic. Still open: `public/audio/gu/help.no-mic.mp3`, where one word may be wrong, and fluent speakers for Gujarati and Marathi.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
