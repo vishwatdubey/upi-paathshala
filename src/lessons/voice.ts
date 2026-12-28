@@ -1,3 +1,4 @@
+import { defaultLanguage, type LanguageCode } from "@/languages/codes";
 import type { GuidanceId } from "./guidance";
 
 /**
@@ -19,10 +20,17 @@ let stuckTimer: ReturnType<typeof setTimeout> | undefined;
 const listeners = new Set<() => void>();
 
 /** Lines kept on the phone, for when the internet is gone. */
-const kept = new Map<GuidanceId, string>();
+const kept = new Map<string, string>();
+
+let language: LanguageCode = defaultLanguage;
+
+/** Always the same as the words on the page. */
+export function setVoiceLanguage(code: LanguageCode) {
+  language = code;
+}
 
 function audioUrl(id: GuidanceId): string {
-  return `/audio/${id}.mp3`;
+  return `/audio/${language}/${id}.mp3`;
 }
 
 function tellListeners() {
@@ -55,7 +63,7 @@ export function replayLine(id: GuidanceId, ...then: GuidanceId[]) {
     }
   }
   player.pause();
-  player.src = kept.get(id) ?? audioUrl(id);
+  player.src = kept.get(audioUrl(id)) ?? audioUrl(id);
   currentId = id;
   nextIds = then;
   const { src } = player;
@@ -102,10 +110,11 @@ export function stopOtherLines(id: GuidanceId) {
 
 /** Downloads a line now, so it can still be spoken without internet. */
 export async function keepLine(id: GuidanceId) {
-  if (kept.has(id)) return;
+  const url = audioUrl(id);
+  if (kept.has(url)) return;
   try {
-    const response = await fetch(audioUrl(id));
-    if (response.ok) kept.set(id, URL.createObjectURL(await response.blob()));
+    const response = await fetch(url);
+    if (response.ok) kept.set(url, URL.createObjectURL(await response.blob()));
   } catch {
     // The words are on screen anyway.
   }

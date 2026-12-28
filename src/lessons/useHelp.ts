@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { LanguageCode } from "@/languages/codes";
+import { useLanguage } from "@/languages/LanguageProvider";
 import type { GuidanceId } from "./guidance";
 import { type HelpQuestion, type HelpReply, isHelpQuestion } from "./helpQuestions";
 import type { HelpScreen } from "./helpScreens";
@@ -55,6 +57,7 @@ export function useHelp({
   guidanceId: GuidanceId;
   answerFor: (question: HelpQuestion, lineOnScreen: GuidanceId) => GuidanceId;
 }): Help | null {
+  const { code } = useLanguage();
   const [saved, setState] = useState<State>({ view, ...idle });
   const state = saved.view === view ? saved : { view, ...idle };
   /** Aborting it ends the current question and turns the mic off. */
@@ -149,7 +152,7 @@ export function useHelp({
     if (recorded === null) return say("help.silence");
 
     show("thinking");
-    const result = await askServer(recorded, screen, signal);
+    const result = await askServer(recorded, screen, code, signal);
     if (signal.aborted) return;
     if (result === "failed") return say("help.unavailable");
     if (result === "silence") return say("help.silence");
@@ -228,10 +231,11 @@ export function useHelp({
 async function askServer(
   recorded: Blob,
   screen: string,
+  language: LanguageCode,
   signal: AbortSignal,
 ): Promise<HelpReply["result"] | "failed"> {
   try {
-    const response = await fetch(`/api/help?screen=${screen}`, {
+    const response = await fetch(`/api/help?screen=${screen}&lang=${language}`, {
       method: "POST",
       body: recorded,
       headers: { "Content-Type": recorded.type },

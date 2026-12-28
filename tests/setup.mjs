@@ -10,6 +10,9 @@ registerHooks({
     // Next.js uses this to keep server code out of the browser. Empty here.
     if (name === "server-only") return { url: "data:text/javascript,", shortCircuit: true };
 
+    // Next.js finds this without its ending; Node does not.
+    if (name === "next/server") return next("next/server.js", context);
+
     const isOurs = name.startsWith("@/") || context.parentURL?.startsWith(src.href);
     if (isOurs && /^(@\/|\.)/.test(name)) {
       const file = name.startsWith("@/")

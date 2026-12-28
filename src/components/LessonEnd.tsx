@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useText } from "@/languages/LanguageProvider";
 import { mainButton, plainButton } from "./buttonStyles";
 import { Garland } from "./drawings";
 
@@ -44,9 +45,10 @@ export function LessonEnd({
   onNext: (() => void) | null;
   onAgain: () => void;
 }) {
-  const again = { label: "फिर से करें", onClick: onAgain };
+  const { buttons } = useText();
+  const again = { label: buttons.again, onClick: onAgain };
   return onNext ? (
-    <EndButtons main={{ label: "आगे बढ़ें", isGlowing, onClick: onNext }} other={again} />
+    <EndButtons main={{ label: buttons.next, isGlowing, onClick: onNext }} other={again} />
   ) : (
     <EndButtons main={{ ...again, isGlowing: false }} />
   );

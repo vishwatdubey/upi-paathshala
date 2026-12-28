@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { useText } from "@/languages/LanguageProvider";
+import { fill } from "@/languages/text";
+import type { PersonId } from "@/languages/types";
 import { PRACTICE_PIN } from "@/lessons/checks";
 import { appButton, mainButton } from "./buttonStyles";
 import { MoneyPicture, ShopPicture } from "./drawings";
@@ -33,12 +36,13 @@ function PracticeApp({ top, children }: { top: ReactNode; children: ReactNode })
 }
 
 function AppBar({ title, hasBalance = true }: { title: string; hasBalance?: boolean }) {
+  const { screen } = useText();
   return (
     <div className="flex min-h-14 items-center justify-between bg-brand px-4 py-1 text-white">
       <h2 className="text-2xl leading-tight font-extrabold">{title}</h2>
       {hasBalance && (
         <p className="text-right text-base leading-tight font-semibold">
-          नकली बैलेंस
+          {screen.pretendBalance}
           <span className="block text-2xl leading-tight font-extrabold">{PRACTICE_BALANCE}</span>
         </p>
       )}
@@ -66,25 +70,26 @@ function Initial({ className, children }: { className: string; children: string 
 }
 
 export function PracticeHome({ isGlowing, onSend }: Glowing & { onSend: () => void }) {
+  const { buttons, screen } = useText();
   return (
     <>
-      <PracticeApp top={<AppBar title="अभ्यास ऐप" hasBalance={false} />}>
+      <PracticeApp top={<AppBar title={screen.practiceApp} hasBalance={false} />}>
         <div className="flex flex-1 flex-col items-center justify-center gap-2 p-3 text-center">
           {/* Shrinks away when a long help answer needs the room. */}
           <div className="relative max-h-36 w-full flex-1 tall:max-h-52">
             <MoneyPicture className="absolute inset-0 size-full" />
           </div>
           <p className="text-[1.375rem] leading-tight font-semibold">
-            नकली बैलेंस
+            {screen.pretendBalance}
             <span className="block text-5xl leading-tight font-extrabold text-brand-dark tall:text-7xl">
               {PRACTICE_BALANCE}
             </span>
           </p>
-          <p className="text-[1.375rem] leading-tight">यहाँ सब कुछ नकली है</p>
+          <p className="text-[1.375rem] leading-tight">{screen.allPretend}</p>
         </div>
       </PracticeApp>
       <button type="button" className={mainButton} data-glow={isGlowing} onClick={onSend}>
-        पैसे भेजें
+        {buttons.sendMoney}
       </button>
     </>
   );
@@ -95,21 +100,22 @@ export function PersonChoices({
   people,
   onChoose,
 }: {
-  people: readonly { id: string; name: string; initial: string }[];
-  onChoose: (id: string) => void;
+  people: readonly { id: PersonId }[];
+  onChoose: (id: PersonId) => void;
 }) {
+  const { buttons, people: names } = useText();
   return (
-    <PracticeApp top={<AppBar title="पैसे भेजें" />}>
+    <PracticeApp top={<AppBar title={buttons.sendMoney} />}>
       <div className="flex flex-1 flex-col gap-2 p-3">
-        {people.map((person) => (
+        {people.map(({ id }) => (
           <button
-            key={person.id}
+            key={id}
             type="button"
             className={`${appButton} flex min-h-16 flex-1 items-center gap-3 px-3 text-left text-[1.625rem] leading-tight`}
-            onClick={() => onChoose(person.id)}
+            onClick={() => onChoose(id)}
           >
-            <Initial className="size-14">{person.initial}</Initial>
-            <span className="flex-1">{person.name}</span>
+            <Initial className="size-14">{names[id].initial}</Initial>
+            <span className="flex-1">{names[id].name}</span>
             <NextIcon />
           </button>
         ))}
@@ -126,6 +132,7 @@ export function AmountEntry({
   onDone,
   ...typing
 }: Typing & { payee: Payee; amount: string; onDone: () => void }) {
+  const { buttons, screen } = useText();
   return (
     <>
       <PracticeApp
@@ -134,7 +141,7 @@ export function AmountEntry({
             <PayeePicture payee={payee} size="size-11" />
             <p className="flex-1 text-xl leading-[1.15] font-semibold">{payee.name}</p>
             <output
-              aria-label="रकम"
+              aria-label={screen.amount}
               className="block pr-1 text-right text-[2.75rem] leading-none font-extrabold"
             >
               ₹{amount}
@@ -147,7 +154,7 @@ export function AmountEntry({
         </div>
       </PracticeApp>
       <button type="button" className={mainButton} onClick={onDone}>
-        आगे बढ़ें
+        {buttons.next}
       </button>
     </>
   );
@@ -163,25 +170,26 @@ export function PaymentReview({
   amount: number;
   onConfirm: () => void;
 }) {
+  const { buttons, screen } = useText();
   return (
     <>
-      <PracticeApp top={<AppBar title="पैसे भेजें" />}>
+      <PracticeApp top={<AppBar title={buttons.sendMoney} />}>
         <dl className="m-2 flex flex-1 flex-col justify-evenly rounded-2xl bg-white px-4 shadow-card">
           <div className="flex items-center gap-3">
             <PayeePicture payee={payee} size="size-14 tall:size-20" />
             <div>
-              <dt className="text-xl leading-tight">नाम</dt>
+              <dt className="text-xl leading-tight">{screen.name}</dt>
               <dd className="text-[1.75rem] leading-tight font-extrabold tall:text-4xl">{payee.name}</dd>
             </div>
           </div>
           <div className="border-t-2 border-line">
-            <dt className="text-xl leading-tight">रकम</dt>
+            <dt className="text-xl leading-tight">{screen.amount}</dt>
             <dd className="text-5xl leading-none font-extrabold tall:text-8xl">₹{amount}</dd>
           </div>
         </dl>
       </PracticeApp>
       <button type="button" className={mainButton} data-glow={isGlowing} onClick={onConfirm}>
-        सही है
+        {buttons.looksRight}
       </button>
     </>
   );
@@ -197,11 +205,12 @@ export function PinEntry({
   /** Written with the practice PIN, for screens where the guidance does not say it. */
   warning?: string;
 }) {
+  const { screen } = useText();
   return (
     <PracticeApp
       top={
         <p className="bg-practice px-4 py-1 text-center text-2xl leading-snug font-extrabold">
-          अभ्यास पिन: {PRACTICE_PIN}
+          {fill(screen.practicePin, { pin: PRACTICE_PIN })}
           {warning && <span className="block text-xl leading-tight">{warning}</span>}
         </p>
       }
@@ -209,7 +218,7 @@ export function PinEntry({
       <div className="flex flex-1 flex-col gap-2 p-1.5 pt-2">
         <div
           role="img"
-          aria-label={`${PRACTICE_PIN.length} में से ${typed} अंक डाले`}
+          aria-label={fill(screen.pinTyped, { total: PRACTICE_PIN.length, typed })}
           className="flex justify-center gap-5"
         >
           {Array.from(PRACTICE_PIN, (_, i) => (

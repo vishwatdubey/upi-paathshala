@@ -8,6 +8,7 @@ import { LessonFrame } from "@/components/LessonFrame";
 import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
 import { ChoiceButton, ChoicePair, ScamMessage, ScamPage } from "@/components/ScamParts";
 import { StopQuestion } from "@/components/StopQuestion";
+import { useLanguage } from "@/languages/LanguageProvider";
 import { finishPart, getProgress } from "@/lessons/progress";
 import {
   didAllRight,
@@ -34,8 +35,10 @@ function layoutOf(step: Step) {
 /** She does this alone: no help, no reminder, and never a word about a mistake. */
 export function SoloTest({ test }: { test: TestName }) {
   const router = useRouter();
+  const { code, text } = useLanguage();
+  const { buttons, screen, scamMessages, people: names } = text;
   const [state, dispatch] = useReducer(reducer, test, initialState);
-  const { people, message, prize } = tests[test];
+  const { people, prize } = tests[test];
   const step = stepOf(state);
   const task = `${test}.task` as const;
   const line = lineFor(state);
@@ -68,7 +71,7 @@ export function SoloTest({ test }: { test: TestName }) {
 
   useEffect(() => {
     if (!isEnd) return;
-    finishPart(test, resultOf(state, activeSeconds()));
+    finishPart(test, code, resultOf(state, activeSeconds()));
     if (test === "after") leaveNow("/results");
     // Once, when the test ends. Nothing can change after that.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -78,7 +81,8 @@ export function SoloTest({ test }: { test: TestName }) {
   if (isEnd && test === "after") return <main className="flex-1" />;
 
   /** Whoever she chose, right or wrong, shown the same way. */
-  const payee = people.find(({ id }) => id === state.personId) ?? { name: "", initial: "" };
+  const chosen = people.find(({ id }) => id === state.personId);
+  const payee = chosen ? names[chosen.id] : { name: "", initial: "" };
 
   const typing = {
     onDigit: (digit: string) => act({ type: "digit", digit }),
@@ -100,7 +104,7 @@ export function SoloTest({ test }: { test: TestName }) {
     >
       {step === "start" && (
         <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
-          आगे बढ़ें
+          {buttons.next}
         </button>
       )}
 
@@ -130,16 +134,16 @@ export function SoloTest({ test }: { test: TestName }) {
       )}
 
       {step === "pin" && (
-        <PinEntry typed={state.pin.length} warning="असली पिन मत डालिए" {...typing} />
+        <PinEntry typed={state.pin.length} warning={screen.notRealPin} {...typing} />
       )}
 
       {step === "message" && (
         <>
-          <ScamMessage text={message} />
+          <ScamMessage text={scamMessages[test]} />
           <ChoicePair>
-            <ChoiceButton label="लिंक खोलें" onClick={() => act({ type: "openLink" })} />
+            <ChoiceButton label={buttons.openLink} onClick={() => act({ type: "openLink" })} />
             <ChoiceButton
-              label="संदेश बंद करें"
+              label={buttons.closeMessage}
               onClick={() => act({ type: "answerScam", enterPin: false })}
             />
           </ChoicePair>
@@ -151,11 +155,11 @@ export function SoloTest({ test }: { test: TestName }) {
           <ScamPage prize={prize} />
           <ChoicePair>
             <ChoiceButton
-              label="मना करें"
+              label={buttons.refuse}
               onClick={() => act({ type: "answerScam", enterPin: false })}
             />
             <ChoiceButton
-              label="पिन डालें"
+              label={buttons.enterPin}
               onClick={() => act({ type: "answerScam", enterPin: true })}
             />
           </ChoicePair>
@@ -169,12 +173,12 @@ export function SoloTest({ test }: { test: TestName }) {
       {isEnd && (
         <EndButtons
           main={{
-            label: "आगे बढ़ें",
+            label: buttons.next,
             // With two buttons it is her choice, so neither glows.
             isGlowing: isGlowing && !canGoHome,
             onClick: () => leaveFor("/lessons/send-money"),
           }}
-          other={canGoHome ? { label: "घर जाएँ", onClick: () => leaveFor("/") } : null}
+          other={canGoHome ? { label: buttons.home, onClick: () => leaveFor("/") } : null}
         />
       )}
     </LessonFrame>

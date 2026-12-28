@@ -6,7 +6,7 @@ import { Garland } from "@/components/drawings";
 import { HelperTable, ResetPanel } from "@/components/HelperTable";
 import { ListenIcon, TickIcon } from "@/components/icons";
 import { TeacherLarge, TeacherSmall } from "@/components/Teacher";
-import { guidance } from "@/lessons/guidance";
+import { useText } from "@/languages/LanguageProvider";
 import type { TestResult } from "@/lessons/progress";
 import { compare, spokenLines } from "@/lessons/results";
 import { useGlow } from "@/lessons/useGlow";
@@ -23,6 +23,7 @@ export function ResultsView({
   onHome: () => void;
   onDelete: () => void;
 }) {
+  const { buttons, lines, screen } = useText();
   const [isResetting, setIsResetting] = useState(false);
   const isGlowing = useGlow("results", isResetting);
   const { result, spoken } = useMemo(() => {
@@ -64,7 +65,7 @@ export function ResultsView({
         onClick={() => replayLine(spoken[0], ...spoken.slice(1))}
       >
         <ListenIcon />
-        फिर से सुनें
+        {buttons.listenAgain}
       </button>
 
       <div className="flex gap-3 group-has-[details[open]]:hidden">
@@ -72,7 +73,7 @@ export function ResultsView({
         <h1
           className={`bubble ${isAlone ? "bubble-down" : ""} relative flex min-h-20 flex-1 items-center rounded-2xl border-2 border-line bg-white px-3 py-1 text-2xl leading-tight font-extrabold text-brand shadow-card`}
         >
-          {guidance[spoken[0]]}
+          {lines[spoken[0]].full}
         </h1>
       </div>
 
@@ -95,7 +96,7 @@ export function ResultsView({
               {good.map((id) => (
                 <li key={id} data-guidance-id={id} className="flex items-center gap-2">
                   {result.improved.length > 0 && <TickIcon />}
-                  {guidance[id]}
+                  {lines[id].full}
                 </li>
               ))}
             </ul>
@@ -106,14 +107,14 @@ export function ResultsView({
           className={`flex flex-col justify-evenly gap-1.5 rounded-3xl ${isAlone ? "" : "flex-1"} bg-brand-soft px-3 py-2 text-xl leading-tight font-semibold tall:text-2xl`}
         >
           {result.watchFor.map((id) => (
-            <li key={id} data-guidance-id={id}>{guidance[id]}</li>
+            <li key={id} data-guidance-id={id}>{lines[id].full}</li>
           ))}
         </ul>
       </div>
 
       <details className="rounded-2xl border-2 border-line bg-white px-3 text-lg open:flex-1">
         <summary className="flex min-h-13 cursor-pointer items-center justify-between font-semibold">
-          सहायक के लिए
+          {screen.forHelper}
           <span aria-hidden="true">▾</span>
         </summary>
         <div className="flex flex-col gap-3 pb-3">
@@ -126,7 +127,7 @@ export function ResultsView({
               setIsResetting(true);
             }}
           >
-            नए व्यक्ति के लिए शुरू करें
+            {buttons.newPerson}
           </button>
         </div>
       </details>
@@ -140,7 +141,7 @@ export function ResultsView({
           onHome();
         }}
       >
-        घर जाएँ
+        {buttons.home}
       </button>
     </main>
   );

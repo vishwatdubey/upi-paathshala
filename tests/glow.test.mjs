@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { beforeEach, mock, test } from "node:test";
 import { glowScreens } from "@/lessons/useGlow";
-import { isVoiceBusy, onVoiceChange, replayLine, stopVoice } from "@/lessons/voice";
+import { isVoiceBusy, onVoiceChange, replayLine, setVoiceLanguage, stopVoice } from "@/lessons/voice";
 
 class PretendPlayer extends EventTarget {
   paused = true;
@@ -67,7 +67,7 @@ test("only screens with one button to go on may glow", () => {
 });
 
 test("in a test, nothing glows from choosing the name on", () => {
-  const page = readFileSync(new URL("../src/app/test/SoloTest.tsx", import.meta.url), "utf8");
+  const page = readFileSync(new URL("../src/app/[lang]/test/SoloTest.tsx", import.meta.url), "utf8");
   // The shared screens glow only if told to, and only the practice app's first is.
   assert.deepEqual(page.match(/<\w+ isGlowing=/g), ["<PracticeHome isGlowing="]);
   // Besides that: the first slide, and the ending when there is only one button.
@@ -138,4 +138,13 @@ test("a line cut off by a newer one does not end the newer one", async () => {
   player.paused = false; // Only the old attempt was refused.
   await new Promise(setImmediate);
   assert.equal(isVoiceBusy(), true);
+});
+
+test("each language plays its own audio", () => {
+  replayLine("send-money.home");
+  assert.equal(player.src, "/audio/hi/send-money.home.mp3");
+  setVoiceLanguage("another");
+  replayLine("send-money.home");
+  assert.equal(player.src, "/audio/another/send-money.home.mp3");
+  setVoiceLanguage("hi");
 });

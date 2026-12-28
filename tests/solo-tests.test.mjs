@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import { guidance } from "@/lessons/guidance";
+import { languages } from "@/languages/all";
+import { guidanceIds } from "@/lessons/guidance";
 import { finishPart, getProgress, readProgress, resetProgress } from "@/lessons/progress";
 import { resultCases } from "@/lessons/resultCases";
 import { compare, spokenLines } from "@/lessons/results";
@@ -157,17 +158,18 @@ test("the right name is third, then first, and second in lesson 1", () => {
 
 test("both tests are built the same way, and reuse nothing from the lessons", () => {
   const { before, after } = tests;
-  const lesson = lessonPeople.map(({ name }) => name);
+  const { people: names, scamMessages } = languages.hi;
+  const lesson = lessonPeople.map(({ id }) => names[id].name);
   for (const { people, payeeId, amountRupees } of [before, after]) {
     assert.equal(people.length, 3);
-    const first = (id) => people.find((p) => p.id === id).name.split(" ")[0];
+    const first = (id) => names[id].name.split(" ")[0];
     const alike = people.filter(({ id }) => first(id) === first(payeeId));
     assert.equal(alike.length, 2);
     assert.match(String(amountRupees), /^[1-9]0$/);
     assert.notEqual(amountRupees, 50);
-    assert.ok(people.every(({ name }) => !lesson.includes(name)));
+    assert.ok(people.every(({ id }) => !lesson.includes(names[id].name)));
   }
-  assert.ok(Math.abs(before.message.length - after.message.length) <= 6);
+  assert.ok(Math.abs(scamMessages.before.length - scamMessages.after.length) <= 6);
 });
 
 for (const { name, before, after, expected } of resultCases) {
@@ -178,7 +180,7 @@ for (const { name, before, after, expected } of resultCases) {
 
 test("the result cases show every results message", () => {
   const shown = new Set(resultCases.flatMap(({ expected }) => expected));
-  const all = Object.keys(guidance).filter((id) => id.startsWith("results.") && id !== "results.start");
+  const all = guidanceIds.filter((id) => id.startsWith("results.") && id !== "results.start");
   assert.deepEqual([...shown].sort(), all.sort());
 });
 
@@ -213,18 +215,18 @@ test("progress goes through the path in order, and counts each test once", () =>
     },
   };
   resetProgress();
-  finishPart("spot-scam"); // A lesson opened on its own.
+  finishPart("spot-scam", "hi"); // A lesson opened on its own.
   assert.equal(getProgress().next, "before");
-  finishPart("before", good);
-  finishPart("before", { ...good, mistakes: 9 });
+  finishPart("before", "hi", good);
+  finishPart("before", "hi", { ...good, mistakes: 9 });
   assert.equal(getProgress().before.mistakes, 0);
-  finishPart("send-money");
-  finishPart("spot-scam");
-  finishPart("after", good);
+  finishPart("send-money", "hi");
+  finishPart("spot-scam", "hi");
+  finishPart("after", "hi", good);
   assert.equal(getProgress().next, "results");
-  // Only the five results for each test, and the place in the path.
+  // Only the five results for each test, the language and the place in the path.
   const text = [...saved.values()].join();
-  assert.deepEqual(JSON.parse(text), { next: "results", before: good, after: good });
+  assert.deepEqual(JSON.parse(text), { next: "results", language: "hi", before: good, after: good });
   assert.deepEqual(readProgress(text), getProgress());
   resetProgress();
   assert.equal(saved.size, 0);
@@ -236,7 +238,7 @@ test("everything still works when the browser blocks storage", () => {
   };
   globalThis.window = { localStorage: { getItem: blocked, setItem: blocked, removeItem: blocked } };
   resetProgress();
-  finishPart("before", good);
+  finishPart("before", "hi", good);
   assert.equal(getProgress().next, "send-money");
   resetProgress();
   assert.equal(getProgress().next, "before");
@@ -244,7 +246,7 @@ test("everything still works when the browser blocks storage", () => {
 
 test("missing or damaged saved results mean a fresh start", () => {
   for (const text of [null, "", "{", "[]", '{"next":"after"}', '{"next":"x"}', '{"next":"results","before":{"finished":true}}', JSON.stringify({ next: "results", before: good })]) {
-    assert.deepEqual(readProgress(text), { next: "before", before: null, after: null }, String(text));
+    assert.deepEqual(readProgress(text), { next: "before", language: null, before: null, after: null }, String(text));
   }
 });
 
@@ -252,13 +254,13 @@ test("results saved before links were remembered still open", () => {
   const { openedLink, ...older } = good;
   assert.equal(openedLink, false);
   const saved = { next: "results", before: older, after: older };
-  assert.deepEqual(readProgress(JSON.stringify(saved)), saved);
+  assert.deepEqual(readProgress(JSON.stringify(saved)), { ...saved, language: "hi" });
   const damaged = { ...saved, after: { ...older, openedLink: "yes" } };
   assert.equal(readProgress(JSON.stringify(damaged)).next, "before");
 });
 
 test("the results preview is a laptop-only page", () => {
-  const files = readdirSync(new URL("../src/app/dev", import.meta.url), { recursive: true });
+  const files = readdirSync(new URL("../src/app/[lang]/dev", import.meta.url), { recursive: true });
   assert.ok(files.filter((f) => f.endsWith(".tsx")).every((f) => f.endsWith(".dev.tsx")));
-  assert.ok(existsSync(new URL("../src/app/dev/results/page.dev.tsx", import.meta.url)));
+  assert.ok(existsSync(new URL("../src/app/[lang]/dev/results/page.dev.tsx", import.meta.url)));
 });

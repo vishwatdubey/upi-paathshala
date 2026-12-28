@@ -27,7 +27,7 @@
   --color-line: var(--line);
   --color-phone: var(--phone);
   --shadow-card: 0 2px 6px rgb(10 58 62 / 0.14);
-  --font-sans: var(--font-hindi);
+  --font-sans: var(--font-text);
 }
 
 /*

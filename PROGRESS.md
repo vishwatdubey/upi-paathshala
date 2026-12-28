@@ -144,7 +144,26 @@ Read this first. Update it after each step.
 - Colours, shadows and the `tall:` variant (phones at least 740px high get larger text and pictures) are in `globals.css`.
 - When the mic is blocked, the steps get the whole width. Above a number pad only the steps are written; the voice still says the full line.
 - `npm test` now has 84 tests. Checked in headless Chrome at 360x640 and 412x800: every screen, mistake, result, help answer and mic step. Nothing is cut off and nothing needs scrolling. Also the glow and reduced motion.
-- Committed, not pushed. Not yet tried on a real phone.
+- Pushed to `main`. Not yet tried on a real phone.
+
+### Step 10, part A: Ready for more languages (branch `languages`, not pushed)
+- Plan, in the user's order: English, Hinglish, then Gujarati, Marathi, Bengali, Kannada, Tamil, Telugu, Malayalam, Punjabi. This round builds only English and Hinglish. Part B: their text. Part C: their voices. Part D, after the submission: a command that drafts a new language. Stop after each part.
+- `src/languages/hi.ts` holds every word and setting that changes with language. `types.ts` lists what a language must have, and TypeScript fails if anything is missing. A test fails if Hindi or any other Indian script is written anywhere else in `src/`.
+- To add one: its file, its code in `codes.ts`, one line in `all.ts`. A test checks each file.
+- Lines are written as `'${button.next}'`, so a line always names a button by its own label. Names of people and phone menus work the same way.
+- A line or label can be `{ show, say }` when the voice needs other letters than the screen. `short` is the shorter written version (only the scam message). Digits in brackets are still never spoken.
+- `status` is `draft` or `ready`. Drafts exist only in `npm run dev`: the live build has no pages for them, and links and help refuse them.
+- Pages are in `src/app/[lang]`, ready-made for each language. `src/proxy.ts` picks one, so addresses did not change. The choice is a cookie, set by `/?lang=en`, which the language list uses too. The browser gets only the words of its own language.
+- The language button is on the home page, but only when there are two languages or more to choose. So today it shows nowhere.
+- Both tests must be in the same language. Progress remembers it, and older progress counts as Hindi. Changing it between the two tests asks first, by the button or by a link. After both tests nothing is asked.
+- New Hindi words, written only, no audio, to be checked by the user: `chooseLanguage`, `startOver...` and `keepLanguage` in `hi.ts`.
+- Help sends the language. The server uses its speech code, key terms and example questions. Our answers are still fixed lines.
+- Audio is in `public/audio/hi/`. `voice-record.json` is grouped by language. To make audio: `npm run voice -- --lang en --max-calls N`. A test checks that every Hindi request is exactly the recorded one, so nothing was remade.
+- Fonts are in `fonts.ts`. Mukta is the only one now. Before adding a second, all need `preload: false`, or every phone downloads every font. A test checks this.
+- A wrong address now shows the app name and `घर जाएँ`, not an English message.
+- Compared with the version before, in headless Chrome at 360x640 and 412x800: every screen, help answer and mic step has the same picture, words, page title and audio. The only difference: one dot in two pictures, by 1 part in 255, which Chrome also does between two runs of the old version.
+- Tried with two pretend languages, not kept: one with other letters, to find words left in the code (none), and one with a Tamil font.
+- No Sarvam calls, no new dependencies. `npm test` now has 101 tests.
 
 ## Known limits
 
@@ -162,10 +181,10 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user looks at the new look, then says if it can be pushed.
+- The user checks step 10, part A, and the new Hindi words for changing language. Then part B: English and Hinglish text, as drafts, with a review table in `/local/`. No Sarvam calls.
 - The user tries the full path with the glow and the new look on a real phone, on the live site.
-- After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
+- Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
 
-- Lesson 3 (pay by QR), with its voice.
+- Lesson 3 (pay by QR), with its voice. Its words go into every language file.

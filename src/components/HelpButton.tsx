@@ -1,15 +1,17 @@
+import { useText } from "@/languages/LanguageProvider";
 import type { Help } from "@/lessons/useHelp";
 import { plainButton } from "./buttonStyles";
 
-const labels: Record<Help["phase"], string> = {
-  idle: "मदद",
-  answering: "मदद",
-  opening: "रुकिए",
-  listening: "बोल लिया",
-  thinking: "रुकिए",
-};
+const labels = {
+  idle: "help",
+  answering: "help",
+  opening: "wait",
+  listening: "doneSpeaking",
+  thinking: "wait",
+} as const satisfies Record<Help["phase"], string>;
 
 export function HelpButton({ help }: { help: Help }) {
+  const { buttons } = useText();
   const { phase, line, onTap } = help;
   const isWaiting = phase === "opening" || phase === "thinking";
   const look = isWaiting
@@ -28,7 +30,7 @@ export function HelpButton({ help }: { help: Help }) {
       } ${phase === "listening" ? "text-xl!" : ""}`}
     >
       {!isWaiting && phase !== "listening" && <MicIcon />}
-      {labels[phase]}
+      {buttons[labels[phase]]}
     </button>
   );
 }

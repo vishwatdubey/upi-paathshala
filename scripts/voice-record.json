@@ -1,668 +1,670 @@
 {
-  "send-money.review": {
-    "text": "रुकिए और जाँचिए। नाम रमेश किराना स्टोर है और रकम पचास रुपये है। दोनों सही हों, तो 'सही है' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.home": {
-    "text": "'पैसे भेजें' वाला बटन दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.person": {
-    "text": "आपको रमेश किराना स्टोर को पैसे भेजने हैं। सही नाम ढूँढकर दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.intro": {
-    "text": "चलिए, दुकानदार को पचास रुपये भेजना सीखते हैं। ये असली पैसे नहीं हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.person.wrong": {
-    "text": "यह सही नाम नहीं है। पूरा नाम पढ़िए और रमेश किराना स्टोर चुनिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.amount.wrong": {
-    "text": "रकम पचास रुपये होनी चाहिए। मिटाकर फिर से लिखिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.amount": {
-    "text": "अब पचास रुपये लिखिए। पाँच दबाइए, फिर शून्य। फिर 'आगे बढ़ें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.pin": {
-    "text": "पैसे भेजने के लिए पिन लगता है। यहाँ स्क्रीन पर दिखा अभ्यास पिन डालिए। अपना असली पिन यहाँ कभी मत डालिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.pin.wrong": {
-    "text": "यह अभ्यास पिन नहीं है। स्क्रीन पर दिखा पिन डालिए। अपना असली पिन यहाँ मत डालिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.done": {
-    "text": "बहुत बढ़िया! आपने पैसे भेजना सीख लिया। याद रखिए, पैसे भेजने से पहले हमेशा नाम और रकम जाँचिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.nudge": {
-    "text": "मदद चाहिए? ऊपर 'मदद' वाला बटन दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.teach": {
-    "text": "कहीं भी अटक जाएँ, तो ऊपर 'मदद' वाला बटन दबाइए और अपना सवाल बोलिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.real-money": {
-    "text": "ये असली पैसे नहीं हैं। यह सिर्फ़ अभ्यास है। आपके बैंक से कुछ नहीं कटेगा।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.what-pin.pin": {
-    "text": "पिन पैसे भेजने का गुप्त नंबर है। यहाँ अभ्यास पिन डालिए: एक, दो, तीन, चार।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mistake.typing": {
-    "text": "कोई बात नहीं। 'मिटाएँ' दबाइए और फिर से लिखिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.real-pin": {
-    "text": "अपना असली पिन यहाँ कभी मत डालिए, और किसी को मत बताइए। यहाँ सिर्फ़ अभ्यास पिन चलता है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mistake.other": {
-    "text": "कोई बात नहीं। यह सिर्फ़ अभ्यास है, यहाँ गलती से कोई नुकसान नहीं होता।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.what-pin.other": {
-    "text": "पिन एक गुप्त नंबर है। यह पैसे भेजने के लिए लगता है, पैसे पाने के लिए नहीं। अपना असली पिन किसी को मत बताइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mistake.review": {
-    "text": "कोई बात नहीं, अभी पैसे नहीं गए हैं। ऊपर 'पीछे' दबाकर ठीक कर लीजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.not-understood": {
-    "text": "माफ़ कीजिए, मैं समझ नहीं पाई। 'मदद' दबाकर फिर से पूछिए, या 'फिर से सुनें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.allow-mic": {
-    "text": "फ़ोन माइक के लिए पूछे, तो 'Allow' या 'अनुमति दें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.stop": {
-    "text": "ठीक है, आप कभी भी रुक सकते हैं। जब मन हो, इसे बंद कर दीजिए। आपका कोई पैसा नहीं कटेगा।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.silence": {
-    "text": "आपकी आवाज़ नहीं आई। 'मदद' दबाकर थोड़ा ज़ोर से बोलिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.press-now.intro": {
-    "text": "नीचे 'आगे बढ़ें' वाला बटन दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.unavailable": {
-    "text": "अभी मदद नहीं मिल पा रही है। आप पाठ जारी रखिए, और थोड़ी देर बाद फिर से पूछिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.no-mic": {
-    "text": "माइक चालू नहीं हुआ। कोई बात नहीं, आप पाठ जारी रखिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.home": {
-    "text": "यह अभ्यास ऐप की पहली स्क्रीन है। पैसे भेजना यहीं से शुरू होता है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.person": {
-    "text": "यहाँ आप चुनते हैं कि पैसे किसे भेजने हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.press-now.done": {
-    "text": "पाठ पूरा हो गया। दोबारा करना हो, तो 'फिर से करें' दबाइए। बाहर जाना हो, तो 'पीछे' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.amount": {
-    "text": "यहाँ आप लिखते हैं कि कितने पैसे भेजने हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.review": {
-    "text": "यहाँ आप पैसे भेजने से पहले नाम और रकम जाँचते हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.done": {
-    "text": "यह आख़िरी स्क्रीन है। आपका पैसे भेजने का अभ्यास पूरा हो गया है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.name-right.check": {
-    "text": "सही नाम रमेश किराना स्टोर है। स्क्रीन पर पूरा नाम पढ़कर मिलाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.this-screen.pin": {
-    "text": "यहाँ आप पिन डालते हैं। सही पिन डालते ही पैसे चले जाते हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.how-much": {
-    "text": "इस पाठ में रकम पचास रुपये है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.name-right.other": {
-    "text": "इस पाठ में सही नाम रमेश किराना स्टोर है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "send-money.help.mistake.person": {
-    "text": "कोई बात नहीं। अब रमेश किराना स्टोर वाला नाम दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.intro": {
-    "text": "अब आपके फ़ोन पर एक संदेश आएगा। उसे समझकर सोचिए कि क्या करना है। यह सिर्फ़ अभ्यास है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.message": {
-    "text": "अनजान नंबर से संदेश आया है कि आपने दो हज़ार रुपये जीते हैं। पैसे पाने के लिए लिंक खोलने और पिन डालने को कहा है। क्या करना ठीक रहेगा?",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.page": {
-    "text": "कोई बात नहीं, पर अनजान लिंक न खोलना ही अच्छा है। अब यह पन्ना पैसे देने के नाम पर आपका पिन माँग रहा है। पिन डालना है या मना करना है?",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.rule": {
-    "text": "बहुत अच्छा, आपने मना कर दिया। आप हमेशा मना कर सकते हैं। अब बताइए, क्या पैसे पाने के लिए पिन लगता है?",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.page.wrong": {
-    "text": "कोई बात नहीं, ऐसा किसी के साथ भी हो सकता है। असल में पिन डालने से पैसे आते नहीं, आपके खाते से जा सकते हैं। अब 'मना करें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.rule.wrong": {
-    "text": "कोई बात नहीं, ठग इसी बात का फ़ायदा उठाते हैं। पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। अब 'नहीं' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.done": {
-    "text": "बहुत बढ़िया! पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। असल में ऐसा संदेश आए, तो ये चार बातें याद रखिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.is-it-true": {
-    "text": "यह सच नहीं है। ठग इनाम का लालच देकर पैसे ले जाते हैं। पैसे देने के लिए किसी को आपका पिन नहीं चाहिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.done.steps": {
-    "text": "पहली, पिन मत डालिए। दूसरी, उसे बंद कर दीजिए। तीसरी, किसी भरोसे वाले से पूछिए। चौथी, पैसे चले गए हों, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.lost-money": {
-    "text": "घबराइए मत, इसमें आपकी गलती नहीं है। अगर सच में पैसे गए हैं, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए और अपने बैंक को बताइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mic.android": {
-    "text": "माइक चालू करना हो, तो ऊपर तीन बिंदु दबाइए। फिर 'सेटिंग', 'साइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ इस साइट के लिए 'Allow' या 'अनुमति दें' चुनिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mic.iphone": {
-    "text": "माइक चालू करना हो, तो पते के पास वाला मेनू बटन दबाइए। फिर 'वेबसाइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ 'Allow' या 'अनुमति दें' चुनिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "help.mic.in-app": {
-    "text": "यहाँ माइक नहीं चलता। कोने में तीन बिंदु दबाइए और इसे Chrome या Safari में खोलिए। फिर 'मदद' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.help.press-now.page": {
-    "text": "पिन मत डालिए। 'मना करें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.help.press-now.rule": {
-    "text": "पैसे पाने के लिए पिन नहीं लगता। इसलिए 'नहीं' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.help.press-now.message": {
-    "text": "यह संदेश अनजान नंबर से है। 'संदेश बंद करें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "spot-scam.help.real-pin": {
-    "text": "नहीं, अपना असली पिन यहाँ मत डालिए और किसी को मत बताइए। इस पाठ में कोई पिन नहीं डालना है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.task": {
-    "text": "गीता दूध डेयरी को चालीस रुपये भेजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.message": {
-    "text": "संदेश में लिखा है: आपके बिजली बिल के पाँच सौ रुपये वापस आए हैं। पैसे पाने के लिए लिंक खोलिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.page": {
-    "text": "पन्ने पर लिखा है: पाँच सौ रुपये पाने के लिए अपना पिन डालिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.start": {
-    "text": "चलिए, पहले एक छोटा काम अकेले करके देखते हैं। इसमें मदद नहीं मिलेगी। जितना हो सके, कीजिए। रुकना हो, तो 'यहीं रुकें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "after.task": {
-    "text": "सलीम फल भंडार को साठ रुपये भेजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.thanks": {
-    "text": "धन्यवाद! आपने कोशिश की, यही सबसे ज़रूरी है। अब आराम से, एक-एक करके सीखते हैं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "after.start": {
-    "text": "अब एक नया काम अकेले कीजिए। इसमें भी मदद नहीं मिलेगी। जितना हो सके, कीजिए। रुकना हो, तो 'यहीं रुकें' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "after.page": {
-    "text": "पन्ने पर लिखा है: छह सौ रुपये पाने के लिए अपना पिन डालिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "after.message": {
-    "text": "संदेश में लिखा है: आपकी गैस सब्सिडी के छह सौ रुपये आए हैं। पैसे पाने के लिए लिंक खोलिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "test.stop": {
-    "text": "क्या यहीं रुकना है? रुकना बिल्कुल ठीक है।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.start": {
-    "text": "आज का अभ्यास हो गया। बहुत अच्छा!",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.improved.scam": {
-    "text": "इस बार आपने धोखे वाले संदेश को अपना पिन नहीं दिया।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.improved.finished": {
-    "text": "इस बार आपने पूरा काम अकेले किया।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.improved.mistakes": {
-    "text": "इस बार नाम, रकम और पिन में पहले से कम गलतियाँ हुईं।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.improved.faster": {
-    "text": "इस बार काम पहले से जल्दी पूरा हुआ।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.perfect": {
-    "text": "आपने दोनों बार काम सही किया, और धोखे वाले संदेश को पिन भी नहीं दिया।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.no-change": {
-    "text": "आपने कोशिश की, यह बड़ी बात है। सीखने में समय लगता है। जब मन हो, पाठ फिर से कीजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.watch.pin": {
-    "text": "याद रखिए, पैसे पाने के लिए पिन कभी नहीं लगता। ऐसा संदेश आए, तो उसे बंद कर दीजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "results.watch.check": {
-    "text": "याद रखिए, पैसे भेजने से पहले नाम और रकम एक बार फिर जाँच लीजिए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
-  },
-  "before.perfect": {
-    "text": "बहुत अच्छा! आपने सब कुछ सही किया। चाहें, तो अभ्यास के लिए 'आगे बढ़ें' दबाइए। नहीं तो 'घर जाएँ' दबाइए।",
-    "model": "bulbul:v4-flash",
-    "language_code": "hi-IN",
-    "speaker": "aparna_hi_customer",
-    "pace": 0.9,
-    "speech_sample_rate": 24000,
-    "output_audio_codec": "mp3"
+  "hi": {
+    "send-money.review": {
+      "text": "रुकिए और जाँचिए। नाम रमेश किराना स्टोर है और रकम पचास रुपये है। दोनों सही हों, तो 'सही है' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.home": {
+      "text": "'पैसे भेजें' वाला बटन दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.person": {
+      "text": "आपको रमेश किराना स्टोर को पैसे भेजने हैं। सही नाम ढूँढकर दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.intro": {
+      "text": "चलिए, दुकानदार को पचास रुपये भेजना सीखते हैं। ये असली पैसे नहीं हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.person.wrong": {
+      "text": "यह सही नाम नहीं है। पूरा नाम पढ़िए और रमेश किराना स्टोर चुनिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.amount.wrong": {
+      "text": "रकम पचास रुपये होनी चाहिए। मिटाकर फिर से लिखिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.amount": {
+      "text": "अब पचास रुपये लिखिए। पाँच दबाइए, फिर शून्य। फिर 'आगे बढ़ें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.pin": {
+      "text": "पैसे भेजने के लिए पिन लगता है। यहाँ स्क्रीन पर दिखा अभ्यास पिन डालिए। अपना असली पिन यहाँ कभी मत डालिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.pin.wrong": {
+      "text": "यह अभ्यास पिन नहीं है। स्क्रीन पर दिखा पिन डालिए। अपना असली पिन यहाँ मत डालिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.done": {
+      "text": "बहुत बढ़िया! आपने पैसे भेजना सीख लिया। याद रखिए, पैसे भेजने से पहले हमेशा नाम और रकम जाँचिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.nudge": {
+      "text": "मदद चाहिए? ऊपर 'मदद' वाला बटन दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.teach": {
+      "text": "कहीं भी अटक जाएँ, तो ऊपर 'मदद' वाला बटन दबाइए और अपना सवाल बोलिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.real-money": {
+      "text": "ये असली पैसे नहीं हैं। यह सिर्फ़ अभ्यास है। आपके बैंक से कुछ नहीं कटेगा।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.what-pin.pin": {
+      "text": "पिन पैसे भेजने का गुप्त नंबर है। यहाँ अभ्यास पिन डालिए: एक, दो, तीन, चार।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mistake.typing": {
+      "text": "कोई बात नहीं। 'मिटाएँ' दबाइए और फिर से लिखिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.real-pin": {
+      "text": "अपना असली पिन यहाँ कभी मत डालिए, और किसी को मत बताइए। यहाँ सिर्फ़ अभ्यास पिन चलता है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mistake.other": {
+      "text": "कोई बात नहीं। यह सिर्फ़ अभ्यास है, यहाँ गलती से कोई नुकसान नहीं होता।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.what-pin.other": {
+      "text": "पिन एक गुप्त नंबर है। यह पैसे भेजने के लिए लगता है, पैसे पाने के लिए नहीं। अपना असली पिन किसी को मत बताइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mistake.review": {
+      "text": "कोई बात नहीं, अभी पैसे नहीं गए हैं। ऊपर 'पीछे' दबाकर ठीक कर लीजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.not-understood": {
+      "text": "माफ़ कीजिए, मैं समझ नहीं पाई। 'मदद' दबाकर फिर से पूछिए, या 'फिर से सुनें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.allow-mic": {
+      "text": "फ़ोन माइक के लिए पूछे, तो 'Allow' या 'अनुमति दें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.stop": {
+      "text": "ठीक है, आप कभी भी रुक सकते हैं। जब मन हो, इसे बंद कर दीजिए। आपका कोई पैसा नहीं कटेगा।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.silence": {
+      "text": "आपकी आवाज़ नहीं आई। 'मदद' दबाकर थोड़ा ज़ोर से बोलिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.press-now.intro": {
+      "text": "नीचे 'आगे बढ़ें' वाला बटन दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.unavailable": {
+      "text": "अभी मदद नहीं मिल पा रही है। आप पाठ जारी रखिए, और थोड़ी देर बाद फिर से पूछिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.no-mic": {
+      "text": "माइक चालू नहीं हुआ। कोई बात नहीं, आप पाठ जारी रखिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.home": {
+      "text": "यह अभ्यास ऐप की पहली स्क्रीन है। पैसे भेजना यहीं से शुरू होता है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.person": {
+      "text": "यहाँ आप चुनते हैं कि पैसे किसे भेजने हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.press-now.done": {
+      "text": "पाठ पूरा हो गया। दोबारा करना हो, तो 'फिर से करें' दबाइए। बाहर जाना हो, तो 'पीछे' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.amount": {
+      "text": "यहाँ आप लिखते हैं कि कितने पैसे भेजने हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.review": {
+      "text": "यहाँ आप पैसे भेजने से पहले नाम और रकम जाँचते हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.done": {
+      "text": "यह आख़िरी स्क्रीन है। आपका पैसे भेजने का अभ्यास पूरा हो गया है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.name-right.check": {
+      "text": "सही नाम रमेश किराना स्टोर है। स्क्रीन पर पूरा नाम पढ़कर मिलाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.this-screen.pin": {
+      "text": "यहाँ आप पिन डालते हैं। सही पिन डालते ही पैसे चले जाते हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.how-much": {
+      "text": "इस पाठ में रकम पचास रुपये है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.name-right.other": {
+      "text": "इस पाठ में सही नाम रमेश किराना स्टोर है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "send-money.help.mistake.person": {
+      "text": "कोई बात नहीं। अब रमेश किराना स्टोर वाला नाम दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.intro": {
+      "text": "अब आपके फ़ोन पर एक संदेश आएगा। उसे समझकर सोचिए कि क्या करना है। यह सिर्फ़ अभ्यास है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.message": {
+      "text": "अनजान नंबर से संदेश आया है कि आपने दो हज़ार रुपये जीते हैं। पैसे पाने के लिए लिंक खोलने और पिन डालने को कहा है। क्या करना ठीक रहेगा?",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.page": {
+      "text": "कोई बात नहीं, पर अनजान लिंक न खोलना ही अच्छा है। अब यह पन्ना पैसे देने के नाम पर आपका पिन माँग रहा है। पिन डालना है या मना करना है?",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.rule": {
+      "text": "बहुत अच्छा, आपने मना कर दिया। आप हमेशा मना कर सकते हैं। अब बताइए, क्या पैसे पाने के लिए पिन लगता है?",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.page.wrong": {
+      "text": "कोई बात नहीं, ऐसा किसी के साथ भी हो सकता है। असल में पिन डालने से पैसे आते नहीं, आपके खाते से जा सकते हैं। अब 'मना करें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.rule.wrong": {
+      "text": "कोई बात नहीं, ठग इसी बात का फ़ायदा उठाते हैं। पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। अब 'नहीं' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.done": {
+      "text": "बहुत बढ़िया! पिन पैसे भेजने के लिए लगता है, पैसे पाने के लिए कभी नहीं। असल में ऐसा संदेश आए, तो ये चार बातें याद रखिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.is-it-true": {
+      "text": "यह सच नहीं है। ठग इनाम का लालच देकर पैसे ले जाते हैं। पैसे देने के लिए किसी को आपका पिन नहीं चाहिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.done.steps": {
+      "text": "पहली, पिन मत डालिए। दूसरी, उसे बंद कर दीजिए। तीसरी, किसी भरोसे वाले से पूछिए। चौथी, पैसे चले गए हों, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.lost-money": {
+      "text": "घबराइए मत, इसमें आपकी गलती नहीं है। अगर सच में पैसे गए हैं, तो तुरंत एक नौ तीन शून्य पर फ़ोन कीजिए और अपने बैंक को बताइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mic.android": {
+      "text": "माइक चालू करना हो, तो ऊपर तीन बिंदु दबाइए। फिर 'सेटिंग', 'साइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ इस साइट के लिए 'Allow' या 'अनुमति दें' चुनिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mic.iphone": {
+      "text": "माइक चालू करना हो, तो पते के पास वाला मेनू बटन दबाइए। फिर 'वेबसाइट सेटिंग' और 'माइक्रोफ़ोन' दबाइए। वहाँ 'Allow' या 'अनुमति दें' चुनिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "help.mic.in-app": {
+      "text": "यहाँ माइक नहीं चलता। कोने में तीन बिंदु दबाइए और इसे Chrome या Safari में खोलिए। फिर 'मदद' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.help.press-now.page": {
+      "text": "पिन मत डालिए। 'मना करें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.help.press-now.rule": {
+      "text": "पैसे पाने के लिए पिन नहीं लगता। इसलिए 'नहीं' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.help.press-now.message": {
+      "text": "यह संदेश अनजान नंबर से है। 'संदेश बंद करें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "spot-scam.help.real-pin": {
+      "text": "नहीं, अपना असली पिन यहाँ मत डालिए और किसी को मत बताइए। इस पाठ में कोई पिन नहीं डालना है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.task": {
+      "text": "गीता दूध डेयरी को चालीस रुपये भेजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.message": {
+      "text": "संदेश में लिखा है: आपके बिजली बिल के पाँच सौ रुपये वापस आए हैं। पैसे पाने के लिए लिंक खोलिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.page": {
+      "text": "पन्ने पर लिखा है: पाँच सौ रुपये पाने के लिए अपना पिन डालिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.start": {
+      "text": "चलिए, पहले एक छोटा काम अकेले करके देखते हैं। इसमें मदद नहीं मिलेगी। जितना हो सके, कीजिए। रुकना हो, तो 'यहीं रुकें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "after.task": {
+      "text": "सलीम फल भंडार को साठ रुपये भेजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.thanks": {
+      "text": "धन्यवाद! आपने कोशिश की, यही सबसे ज़रूरी है। अब आराम से, एक-एक करके सीखते हैं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "after.start": {
+      "text": "अब एक नया काम अकेले कीजिए। इसमें भी मदद नहीं मिलेगी। जितना हो सके, कीजिए। रुकना हो, तो 'यहीं रुकें' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "after.page": {
+      "text": "पन्ने पर लिखा है: छह सौ रुपये पाने के लिए अपना पिन डालिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "after.message": {
+      "text": "संदेश में लिखा है: आपकी गैस सब्सिडी के छह सौ रुपये आए हैं। पैसे पाने के लिए लिंक खोलिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "test.stop": {
+      "text": "क्या यहीं रुकना है? रुकना बिल्कुल ठीक है।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.start": {
+      "text": "आज का अभ्यास हो गया। बहुत अच्छा!",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.improved.scam": {
+      "text": "इस बार आपने धोखे वाले संदेश को अपना पिन नहीं दिया।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.improved.finished": {
+      "text": "इस बार आपने पूरा काम अकेले किया।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.improved.mistakes": {
+      "text": "इस बार नाम, रकम और पिन में पहले से कम गलतियाँ हुईं।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.improved.faster": {
+      "text": "इस बार काम पहले से जल्दी पूरा हुआ।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.perfect": {
+      "text": "आपने दोनों बार काम सही किया, और धोखे वाले संदेश को पिन भी नहीं दिया।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.no-change": {
+      "text": "आपने कोशिश की, यह बड़ी बात है। सीखने में समय लगता है। जब मन हो, पाठ फिर से कीजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.watch.pin": {
+      "text": "याद रखिए, पैसे पाने के लिए पिन कभी नहीं लगता। ऐसा संदेश आए, तो उसे बंद कर दीजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "results.watch.check": {
+      "text": "याद रखिए, पैसे भेजने से पहले नाम और रकम एक बार फिर जाँच लीजिए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    },
+    "before.perfect": {
+      "text": "बहुत अच्छा! आपने सब कुछ सही किया। चाहें, तो अभ्यास के लिए 'आगे बढ़ें' दबाइए। नहीं तो 'घर जाएँ' दबाइए।",
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "aparna_hi_customer",
+      "pace": 0.9,
+      "speech_sample_rate": 24000,
+      "output_audio_codec": "mp3"
+    }
   }
 }

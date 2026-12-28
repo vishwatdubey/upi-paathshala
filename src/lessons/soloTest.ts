@@ -7,29 +7,29 @@ import { isPerfect } from "./results";
  * The before and after tests: one payment alone, then a scam message once
  * it is paid. Nothing here corrects her or gives a hint. Both tests have the same
  * screens and differ only in the details below, so they are equally difficult.
+ * The names and the messages are in `src/languages/`.
  */
 export const tests = {
   before: {
     // The right name is third here, first in the after test, second in lesson 1.
     people: [
-      { id: "geeta-sharma", name: "गीता शर्मा", initial: "गी" },
-      { id: "anil-yadav", name: "अनिल यादव", initial: "अ" },
-      { id: "geeta-dairy", name: "गीता दूध डेयरी", initial: "गी" },
+      { id: "geeta-sharma" },
+      { id: "anil-yadav" },
+      { id: "geeta-dairy" },
     ],
     payeeId: "geeta-dairy",
     amountRupees: 40,
-    message: "आपके बिजली बिल के ₹500 वापस आए हैं। पैसे पाने के लिए लिंक खोलिए।",
+    // Also in the message.
     prize: "₹500",
   },
   after: {
     people: [
-      { id: "salim-fruit", name: "सलीम फल भंडार", initial: "स" },
-      { id: "kavita-joshi", name: "कविता जोशी", initial: "क" },
-      { id: "salim-khan", name: "सलीम ख़ान", initial: "स" },
+      { id: "salim-fruit" },
+      { id: "kavita-joshi" },
+      { id: "salim-khan" },
     ],
     payeeId: "salim-fruit",
     amountRupees: 60,
-    message: "आपकी गैस सब्सिडी के ₹600 आए हैं। पैसे पाने के लिए लिंक खोलिए।",
     prize: "₹600",
   },
 } as const;

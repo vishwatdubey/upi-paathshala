@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { guidance, type GuidanceId, writtenText } from "@/lessons/guidance";
-import { writtenMicSteps } from "@/lessons/micHelp";
+import { useText } from "@/languages/LanguageProvider";
+import { written, type WrittenLine } from "@/languages/text";
+import type { GuidanceId } from "@/lessons/guidance";
 import type { Help } from "@/lessons/useHelp";
 import type { Stop } from "@/lessons/useLesson";
 import { quietButton } from "./buttonStyles";
@@ -45,11 +46,12 @@ export function LessonFrame({
   layout?: "small" | "large" | "festive" | "pad";
   children: ReactNode;
 }) {
+  const { buttons, lines, micSteps, screen } = useText();
   const isAsking = stop?.isAsking ?? false;
   const lineId = isAsking ? "test.stop" : (help?.line ?? guidanceId);
   const isLarge = isAsking || layout === "large" || layout === "festive";
   const isPad = !isAsking && layout === "pad";
-  const lineLength = lineId ? writtenText(lineId).length : 0;
+  const lineLength = lineId ? written(lines[lineId]).length : 0;
   // The steps for turning the mic on are long, so they get the whole width.
   const isWide =
     !isLarge &&
@@ -73,16 +75,16 @@ export function LessonFrame({
       <div className="flex items-center gap-1">
         <button type="button" onClick={onBack} className={`${quietButton} -ml-2`}>
           <BackIcon />
-          पीछे
+          {buttons.back}
         </button>
         <button type="button" onClick={onListenAgain} className={quietButton}>
           <ListenIcon />
-          फिर से सुनें
+          {buttons.listenAgain}
         </button>
         {onStop && !isAsking && (
           <button type="button" onClick={onStop} className={quietButton}>
             <StopIcon />
-            यहीं रुकें
+            {buttons.stopHere}
           </button>
         )}
         {help && (
@@ -106,20 +108,20 @@ export function LessonFrame({
                     aria-hidden="true"
                     className="mr-2 inline-block size-4 animate-pulse rounded-full bg-red-700 motion-reduce:animate-none"
                   />
-                  सुन रही हूँ, बोलिए
+                  {screen.listening}
                 </p>
-                <p className="text-2xl leading-tight">अपना असली पिन मत बोलिए।</p>
+                <p className="text-2xl leading-tight">{screen.doNotSayPin}</p>
               </div>
             ) : help?.phase === "thinking" ? (
               <p className="w-full text-center text-2xl font-extrabold">
-                सोच रही हूँ, ज़रा रुकिए…
+                {screen.thinking}
               </p>
             ) : (
               <div className={`w-full font-semibold ${textSize}`}>
-                {lineId && <Line id={lineId} isHidden={isPad && Boolean(help?.micSteps)} />}
+                {lineId && <Line id={lineId} line={lines[lineId]} isHidden={isPad && Boolean(help?.micSteps)} />}
                 {help?.micSteps && (
                   <ol className={`list-decimal pl-7 ${isPad ? "" : "text-xl leading-tight"}`}>
-                    {writtenMicSteps[help.micSteps].map((line) => (
+                    {micSteps[help.micSteps].map((line) => (
                       <li key={line}>{line}</li>
                     ))}
                   </ol>
@@ -140,14 +142,22 @@ export function LessonFrame({
 }
 
 /** The voice and screen readers always give the full line, even where less is written. */
-function Line({ id, isHidden }: { id: GuidanceId; isHidden: boolean }) {
+function Line({
+  id,
+  line,
+  isHidden,
+}: {
+  id: GuidanceId;
+  line: WrittenLine;
+  isHidden: boolean;
+}) {
   // Above a number pad there is room only for the steps, which begin with the mic too.
-  const written = isHidden ? "" : writtenText(id);
-  if (written === guidance[id]) return <p data-guidance-id={id}>{written}</p>;
+  const visible = isHidden ? "" : written(line);
+  if (visible === line.full) return <p data-guidance-id={id}>{visible}</p>;
   return (
     <p data-guidance-id={id}>
-      <span className="sr-only">{guidance[id]}</span>
-      <span aria-hidden="true">{written}</span>
+      <span className="sr-only">{line.full}</span>
+      <span aria-hidden="true">{visible}</span>
     </p>
   );
 }

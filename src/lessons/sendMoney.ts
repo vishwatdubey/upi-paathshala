@@ -6,12 +6,12 @@ import {
 } from "./checks";
 import type { GuidanceId } from "./guidance";
 
-/** Lesson 1: the story, the order of the steps, and how each action moves on. */
+/** Lesson 1: the order of the steps, and how each action moves on. The words are in `src/languages/`. */
 
 export const people = [
-  { id: "ramesh-kumar", name: "रमेश कुमार", initial: "र" },
-  { id: "ramesh-kirana", name: "रमेश किराना स्टोर", initial: "र" },
-  { id: "seema-devi", name: "सीमा देवी", initial: "सी" },
+  { id: "ramesh-kumar" },
+  { id: "ramesh-kirana" },
+  { id: "seema-devi" },
 ] as const;
 
 export const payee = people[1];

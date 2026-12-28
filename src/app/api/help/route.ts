@@ -1,4 +1,6 @@
 import type { NextRequest } from "next/server";
+import { languages } from "@/languages/all";
+import { isShown } from "@/languages/shown";
 import type { HelpReply } from "@/lessons/helpQuestions";
 import { isHelpScreen } from "@/lessons/helpScreens";
 import { maxAudioBytes, replyTimeoutMs } from "@/lessons/helpSettings";
@@ -7,12 +9,14 @@ import { pickQuestion, topTwo } from "@/server/help/pickQuestion";
 import { SarvamError, scoreQuestions, transcribe } from "@/server/help/sarvam";
 
 /**
- * Takes a recording and the current screen, and answers with one question id.
+ * Takes a recording, the current screen and her language, and answers with one question id.
  * The recording and its words are never saved, logged or sent back.
  */
 export async function POST(request: NextRequest) {
   const screen = request.nextUrl.searchParams.get("screen");
-  if (!isHelpScreen(screen)) return problem(400);
+  const lang = request.nextUrl.searchParams.get("lang");
+  if (!isHelpScreen(screen) || !isShown(lang)) return problem(400);
+  const { speech } = languages[lang];
 
   // Other websites cannot send this type here without our permission.
   const type = request.headers.get("content-type") ?? "";
@@ -36,12 +40,12 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const said = await transcribe(audio, type, signal);
+    const said = await transcribe(audio, type, speech, signal);
     if (said.trim() === "") {
       showTester("silence, no words heard");
       return reply("silence");
     }
-    const scores = await scoreQuestions(said, screen, signal);
+    const scores = await scoreQuestions(said, screen, speech, signal);
     const chosen = pickQuestion(scores);
     showTester(`${chosen} | ${topTwo(scores)}`);
     return reply(chosen);

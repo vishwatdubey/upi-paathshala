@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useText } from "@/languages/LanguageProvider";
 import { plainButton } from "./buttonStyles";
 
 /** The pretend scam, shared by lesson 2 and both tests. No PIN can be typed here. */
@@ -27,6 +28,7 @@ export function ScamMessage({
   /** Only while a long help answer needs the room. */
   isSmall?: boolean;
 }) {
+  const { screen } = useText();
   return (
     <OtherScreen
       top={
@@ -35,7 +37,7 @@ export function ScamMessage({
             <circle cx="20" cy="15" r="7" fill="#5b6770" />
             <path d="M6 38q0-14 14-14t14 14z" fill="#5b6770" />
           </svg>
-          <p className="text-xl font-extrabold">अनजान नंबर</p>
+          <p className="text-xl font-extrabold">{screen.unknownNumber}</p>
         </>
       }
     >
@@ -58,6 +60,7 @@ export function ScamMessage({
 
 /** Looks like any page the phone has opened. */
 export function ScamPage({ prize }: { prize: string }) {
+  const { screen } = useText();
   return (
     <OtherScreen
       top={
@@ -79,7 +82,7 @@ export function ScamPage({ prize }: { prize: string }) {
     >
       <div className="m-2 flex flex-1 flex-col items-center justify-center rounded-2xl bg-white px-3 py-2 text-center shadow-card">
         <p className="text-6xl leading-tight font-extrabold tall:text-8xl">{prize}</p>
-        <p className="text-[1.75rem] leading-snug font-semibold tall:text-4xl">पाने के लिए पिन डालिए</p>
+        <p className="text-[1.75rem] leading-snug font-semibold tall:text-4xl">{screen.pinForPrize}</p>
       </div>
     </OtherScreen>
   );

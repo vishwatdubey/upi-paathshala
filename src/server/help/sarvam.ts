@@ -1,6 +1,7 @@
 import "server-only";
+import type { Language } from "@/languages/types";
 import type { HelpScreen } from "@/lessons/helpScreens";
-import { instructions, questionMeanings, screenMeanings } from "./prismGuide";
+import { instructionsFor, meaningsFor, screenMeanings } from "./prismGuide";
 import type { ScoredChoice } from "./pickQuestion";
 
 /** Safe to show a tester: made only of our own words and a status code. */
@@ -29,6 +30,7 @@ async function callSarvam(path: string, init: RequestInit): Promise<unknown> {
 export async function transcribe(
   audio: Uint8Array<ArrayBuffer>,
   type: string,
+  { languageCode, keyTerms }: Language["speech"],
   signal: AbortSignal,
 ): Promise<string> {
   const plainType = type.split(";")[0]; // "audio/webm;codecs=opus" to "audio/webm"
@@ -40,8 +42,8 @@ export async function transcribe(
   );
   form.set("model", "saaras:v4");
   form.set("mode", "transcribe");
-  form.set("language_code", "hi-IN");
-  form.set("keyterms", JSON.stringify(["UPI", "पिन", "रमेश किराना स्टोर"]));
+  form.set("language_code", languageCode);
+  form.set("keyterms", JSON.stringify(keyTerms));
 
   const reply = (await callSarvam("/speech-to-text", { body: form, signal })) as {
     transcript?: unknown;
@@ -54,6 +56,7 @@ export async function transcribe(
 export async function scoreQuestions(
   said: string,
   screen: HelpScreen,
+  { spokenIn, examples }: Language["speech"],
   signal: AbortSignal,
 ): Promise<ScoredChoice> {
   const reply = (await callSarvam("/v2/systemone", {
@@ -62,7 +65,11 @@ export async function scoreQuestions(
       model: "sarvam-prism",
       state: { screen: screenMeanings[screen], learner_said: said },
       questions: {
-        help: { type: "choice", instructions, criteria: questionMeanings },
+        help: {
+          type: "choice",
+          instructions: instructionsFor(spokenIn),
+          criteria: meaningsFor(examples),
+        },
       },
     }),
     signal,

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ResultsView } from "@/app/results/ResultsView";
 import { plainButton } from "@/components/buttonStyles";
 import { resultCases } from "@/lessons/resultCases";
+import { ResultsView } from "../../results/ResultsView";
 
 /**
  * Laptop only: shows every results message with made-up results. Files named

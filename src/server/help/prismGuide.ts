@@ -1,10 +1,12 @@
+import type { Language } from "@/languages/types";
 import type { HelpQuestion } from "@/lessons/helpQuestions";
 import type { HelpScreen } from "@/lessons/helpScreens";
 
 /** What we tell Prism. Learners never see any of this. */
 
-export const instructions =
-  "An elderly learner in India is practising with a pretend UPI app, either paying a shop or spotting a scam message, and asked for help, usually in Hindi. Which kind of help do they want on this screen?";
+export function instructionsFor(spokenIn: string): string {
+  return `An elderly learner in India is practising with a pretend UPI app, either paying a shop or spotting a scam message, and asked for help, usually in ${spokenIn}. Which kind of help do they want on this screen?`;
+}
 
 export const screenMeanings: Record<HelpScreen, string> = {
   "send-money.intro": "Start of the lesson. The only action is a button to begin.",
@@ -23,32 +25,41 @@ export const screenMeanings: Record<HelpScreen, string> = {
   "spot-scam.done": "The scam lesson is finished. Four safety tips are shown.",
 };
 
-/** When each question applies, with ways a learner may say it. */
+/** When each question applies. The ways a learner may say it are in the language files. */
 export const questionMeanings: Record<HelpQuestion, string> = {
   "press-now":
-    "They want to know what to do or press next. For example: अब क्या करूँ? कौन सा बटन दबाऊँ? आगे कैसे जाऊँ?",
+    "They want to know what to do or press next.",
   repeat:
-    "They want the last instruction said again, because they did not hear or follow it. For example: फिर से बोलिए। क्या कहा? सुनाई नहीं दिया।",
+    "They want the last instruction said again, because they did not hear or follow it.",
   "this-screen":
-    "They want to know what this screen is or what it is for. For example: यह क्या है? यहाँ क्या होता है? यह कौन सा पन्ना है?",
+    "They want to know what this screen is or what it is for.",
   "real-money":
-    "They ask if this is real or pretend, or if their own money will be cut. For example: क्या ये असली पैसे हैं? मेरे पैसे कट जाएँगे क्या?",
+    "They ask if this is real or pretend, or if their own money will be cut.",
   "name-right":
-    "They ask which name is correct, or who the money goes to. For example: नाम सही है क्या? किसको भेजना है? कौन सा नाम चुनूँ?",
+    "They ask which name is correct, or who the money goes to.",
   "how-much":
-    "They ask what amount to send. For example: कितने पैसे भेजने हैं? कितना लिखूँ?",
+    "They ask what amount to send.",
   "what-pin":
-    "They ask what a PIN is, or which PIN to type here. For example: पिन क्या होता है? कौन सा पिन डालूँ? पिन कितना है?",
+    "They ask what a PIN is, or which PIN to type here.",
   "real-pin":
-    "They ask about using their own real bank or ATM PIN here. For example: अपना असली पिन डालूँ? एटीएम वाला पिन डाल दूँ?",
+    "They ask about using their own real bank or ATM PIN here.",
   "is-it-true":
-    "They ask if the prize, message, link or sender is true or can be trusted. For example: क्या यह सच है? सच में इनाम मिला है क्या? यह किसने भेजा है? कहीं धोखा तो नहीं?",
+    "They ask if the prize, message, link or sender is true or can be trusted.",
   mistake:
-    "They pressed or typed something wrong on this practice screen and want to fix it. Never use this if they say their real money has gone. For example: गलती हो गई। गलत बटन दब गया। गलत लिख दिया, कैसे मिटाऊँ?",
+    "They pressed or typed something wrong on this practice screen and want to fix it. Never use this if they say their real money has gone.",
   "lost-money":
-    "They say real money has gone from their own account, or that they gave their real PIN to someone, even if they call it their mistake. For example: मेरे सच में पैसे चले गए। खाते से पैसे कट गए, अब क्या करूँ? मेरे साथ धोखा हो गया। गलती से किसी को असली पिन बता दिया।",
+    "They say real money has gone from their own account, or that they gave their real PIN to someone, even if they call it their mistake.",
   stop:
-    "They want to stop, leave or take a break. For example: बंद करना है। मुझे नहीं करना। बाद में करूँगा।",
+    "They want to stop, leave or take a break.",
   "not-understood":
     "Anything else: unclear or unfinished words, another topic, or a question about a real bank or payment where no money was lost.",
 };
+
+/** The same, with ways to say each one in her language. */
+export function meaningsFor(examples: Language["speech"]["examples"]): Record<HelpQuestion, string> {
+  const meanings = { ...questionMeanings };
+  for (const [question, said] of Object.entries(examples)) {
+    meanings[question as keyof typeof examples] += ` For example: ${said}`;
+  }
+  return meanings;
+}

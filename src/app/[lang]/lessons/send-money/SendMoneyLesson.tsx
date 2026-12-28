@@ -5,7 +5,7 @@ import { mainButton } from "@/components/buttonStyles";
 import { FinishCard, LessonEnd } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
 import { AmountEntry, PaymentDone, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
-import { guidance } from "@/lessons/guidance";
+import { useText } from "@/languages/LanguageProvider";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import {
   amountRupees,
@@ -20,11 +20,11 @@ import { sendMoneyAnswers } from "@/lessons/sendMoneyHelp";
 import { useLesson } from "@/lessons/useLesson";
 import { useNextPart } from "@/lessons/useNextPart";
 
-/** She has already chosen the right name when the picture first shows. */
-const shop = { ...payee, isShop: true };
-
 /** `helpOn` is the one switch for the help button and its 10-second reminder. */
 export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
+  const { buttons, lines, people: names } = useText();
+  /** She has already chosen the right name when the picture first shows. */
+  const shop = { ...names[payee.id], isShop: true };
   const [state, dispatch] = useReducer(reducer, initialState);
   const { step } = state;
   const guidanceId = guidanceFor(state);
@@ -65,11 +65,11 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
         <>
           {helpOn && (
             <p className="rounded-2xl bg-brand-soft px-3 py-2 text-[1.375rem] leading-snug font-semibold">
-              {guidance["help.teach"]}
+              {lines["help.teach"].full}
             </p>
           )}
           <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
-            आगे बढ़ें
+            {buttons.next}
           </button>
         </>
       )}

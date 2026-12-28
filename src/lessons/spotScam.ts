@@ -3,6 +3,9 @@ import type { GuidanceId } from "./guidance";
 
 /** Lesson 2: a stranger's message about a prize. No PIN is ever typed here. */
 
+/** Also in the message, which is in the language files. */
+export const prize = "₹2,000";
+
 export const steps = ["intro", "message", "page", "rule", "done"] as const;
 
 export type Step = (typeof steps)[number];

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { beforeEach, mock, test } from "node:test";
 import { NextRequest } from "next/server.js";
 import { POST } from "@/app/api/help/route";
+import { languages } from "@/languages/all";
 
 const UPSTASH = "https://pretend.upstash.test";
 const NOON_IN_INDIA = Date.parse("2027-01-10T12:00:00+05:30");
@@ -11,6 +12,7 @@ let counts; // What the pretend Upstash remembers: name -> { value, until }
 let upstash; // "up", "down", "refuses", "command fails" or "never answers"
 let upstashCalls;
 let sarvamCalls;
+let sent; // The bodies sent to the pretend Sarvam.
 let warnings;
 
 globalThis.fetch = async (input, init) => {
@@ -18,6 +20,7 @@ globalThis.fetch = async (input, init) => {
   if (url.origin === UPSTASH) return pretendUpstash(url, init);
   if (url.origin === "https://api.sarvam.ai") {
     sarvamCalls++;
+    sent.push(init.body);
     return url.pathname === "/speech-to-text"
       ? Response.json({ transcript: "pretend words" })
       : Response.json({
@@ -54,9 +57,12 @@ async function pretendUpstash(url, { headers, body, signal }) {
 }
 
 /** Asks one help question and gives back the status code. */
-async function ask(address = "1.1.1.1", { type = "audio/webm", sound = "pretend sound" } = {}) {
+async function ask(
+  address = "1.1.1.1",
+  { type = "audio/webm", sound = "pretend sound", lang = "&lang=hi" } = {},
+) {
   const response = await POST(
-    new NextRequest("http://localhost/api/help?screen=send-money.pin", {
+    new NextRequest(`http://localhost/api/help?screen=send-money.pin${lang}`, {
       method: "POST",
       body: sound,
       headers: { "Content-Type": type, "x-forwarded-for": address },
@@ -80,6 +86,7 @@ beforeEach(() => {
   upstash = "up";
   upstashCalls = sarvamCalls = 0;
   warnings = [];
+  sent = [];
   process.env.NODE_ENV = "production";
   process.env.SARVAM_API_KEY = "pretend-key";
   process.env.KV_REST_API_URL = UPSTASH;
@@ -217,4 +224,28 @@ test("Android and iPhone recordings are both accepted", async () => {
   for (const type of ["audio/webm;codecs=opus", "audio/mp4", "audio/mp4;codecs=mp4a.40.2"]) {
     assert.equal(await ask("phone", { type }), 200);
   }
+});
+
+test("only a language we know is accepted, and nothing is counted or sent otherwise", async () => {
+  for (const lang of ["", "&lang=", "&lang=xx", "&lang=toString"]) {
+    assert.equal(await ask("a", { lang }), 400, lang);
+  }
+  const { status } = languages.hi;
+  languages.hi.status = "draft";
+  assert.equal(await ask("a"), 400, "a draft on the live site");
+  languages.hi.status = status;
+  assert.equal(upstashCalls + sarvamCalls, 0);
+});
+
+test("Sarvam is told the language, its key terms and its example questions", async () => {
+  assert.equal(await ask(), 200);
+  const [form, body] = sent;
+  assert.equal(form.get("language_code"), "hi-IN");
+  assert.deepEqual(JSON.parse(form.get("keyterms")), ["UPI", "पिन", "रमेश किराना स्टोर"]);
+  const { instructions, criteria } = JSON.parse(body).questions.help;
+  assert.match(instructions, /usually in Hindi\./);
+  for (const [question, said] of Object.entries(languages.hi.speech.examples)) {
+    assert.ok(criteria[question].endsWith(` For example: ${said}`), question);
+  }
+  assert.doesNotMatch(criteria["not-understood"], /For example/);
 });

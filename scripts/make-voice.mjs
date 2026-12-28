@@ -2,47 +2,56 @@
  * Makes one MP3 for every guidance line with Sarvam text to speech.
  * Run by hand on this computer only; the website just plays the saved files.
  *
- * npm run voice                      shows what is missing, makes no calls
- * npm run voice -- --max-calls 10    makes the missing files, never more than 10 calls
+ * npm run voice                                shows what is missing, makes no calls
+ * npm run voice -- --lang hi --max-calls 10    makes the missing files of one language,
+ *                                              never more than 10 calls
  *
- * A line is made again only if its text or the voice settings changed.
+ * A line is made again only if its text or the voice settings changed. Both are
+ * in the language's own file in src/languages/.
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { guidance, spokenText } from "../src/lessons/guidance.ts";
+import { languages } from "../src/languages/all.ts";
+import { voiceRequests } from "../src/languages/text.ts";
 
-const settings = {
-  model: "bulbul:v4-flash",
-  language_code: "hi-IN",
-  speaker: "aparna_hi_customer",
-  pace: 0.9, // Slightly slower than normal.
-  speech_sample_rate: 24000,
-  output_audio_codec: "mp3",
-};
 const AT_ONCE = 3;
 
 const root = new URL("../", import.meta.url);
-const audioFile = (id) => new URL(`public/audio/${id}.mp3`, root);
-/** Remembers the exact request behind each saved file. */
+const audioFile = (lang, id) => new URL(`public/audio/${lang}/${id}.mp3`, root);
+/** Remembers the exact request behind each saved file, by language. */
 const recordFile = new URL("scripts/voice-record.json", root);
 const record = existsSync(recordFile)
   ? JSON.parse(await readFile(recordFile, "utf8"))
   : {};
 
-const missing = Object.entries(guidance)
-  .map(([id, text]) => ({ id, request: { text: spokenText(text), ...settings } }))
-  .filter(
-    ({ id, request }) =>
-      !existsSync(audioFile(id)) ||
-      JSON.stringify(record[id]) !== JSON.stringify(request),
-  );
-const characters = missing.reduce((sum, { request }) => sum + [...request.text].length, 0);
-console.log(`To make: ${missing.length} lines, ${characters} characters`);
-for (const { id } of missing) console.log(`  ${id}`);
-
-const flag = process.argv.indexOf("--max-calls");
-const maxCalls = flag === -1 ? 0 : Number(process.argv[flag + 1]);
+function option(name) {
+  const at = process.argv.indexOf(name);
+  return at === -1 ? undefined : process.argv[at + 1];
+}
+const lang = option("--lang");
+if (lang !== undefined && !languages[lang]) throw new Error(`No language called ${lang}`);
+const maxCalls = Number(option("--max-calls") ?? 0);
+// So that a run can never spend credits on a language nobody meant.
+if (maxCalls > 0 && !lang) throw new Error("Say which language, for example --lang hi");
 let calls = 0;
+
+const missing = [];
+for (const code of lang ? [lang] : Object.keys(languages)) {
+  const requests = voiceRequests(languages[code]);
+  if (!requests) {
+    console.log(`${code}: no voice chosen yet`);
+    continue;
+  }
+  const lines = requests.filter(
+    ({ id, request }) =>
+      !existsSync(audioFile(code, id)) ||
+      JSON.stringify(record[code]?.[id]) !== JSON.stringify(request),
+  );
+  const characters = lines.reduce((sum, { request }) => sum + [...request.text].length, 0);
+  console.log(`${code}: ${lines.length} lines to make, ${characters} characters`);
+  for (const { id } of lines) console.log(`  ${id}`);
+  missing.push(...lines);
+}
 
 function callSarvam(request) {
   if (calls >= maxCalls) throw new Error("call limit reached");
@@ -67,14 +76,15 @@ async function make({ id, request }) {
   }
   const { audios } = await response.json();
   if (!audios?.[0]) throw new Error("Sarvam sent no audio");
-  await writeFile(audioFile(id), Buffer.from(audios[0], "base64"));
-  record[id] = request;
+  await writeFile(audioFile(lang, id), Buffer.from(audios[0], "base64"));
+  record[lang][id] = request;
   console.log(`Saved ${id}`);
 }
 
 if (missing.length > 0 && maxCalls > 0) {
   if (!process.env.SARVAM_API_KEY) throw new Error("SARVAM_API_KEY is not set in .env.local");
-  await mkdir(new URL("public/audio/", root), { recursive: true });
+  await mkdir(new URL(`public/audio/${lang}/`, root), { recursive: true });
+  record[lang] ??= {};
 
   const queue = [...missing];
   await Promise.all(

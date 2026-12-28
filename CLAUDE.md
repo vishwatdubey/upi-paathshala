@@ -20,7 +20,8 @@ Learner flow: try a task alone, do 3 guided lessons (send money, spot a prize sc
 - Fixed code decides whether a step is right or wrong, never the AI.
 - The AI only works out what the learner is asking. Spoken safety advice comes from answers we wrote and checked.
 - The mic is on only after the learner taps the help button. Help is off during the "alone" tasks.
-- Hindi only. No login, live voice streaming or voice cloning.
+- Hindi is the default. A language is shown to learners only after a fluent speaker has approved it.
+- No login, live voice streaming or voice cloning.
 - Large text, large buttons, one main action per screen.
 
 ## Sarvam rules

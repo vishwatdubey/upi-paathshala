@@ -44,6 +44,13 @@ export const NextIcon = () => (
   </Icon>
 );
 
+export const GlobeIcon = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M3 12h18M12 3q-8 9 0 18M12 3q8 9 0 18" />
+  </Icon>
+);
+
 /** Only beside something she really did. */
 export const TickIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0">

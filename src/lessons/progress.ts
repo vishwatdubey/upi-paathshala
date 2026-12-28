@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { defaultLanguage, isLanguageCode, type LanguageCode } from "@/languages/codes";
 
 /**
  * How far she is, and her two results. Kept only in this browser, with no name
@@ -23,12 +24,14 @@ export type Part = (typeof parts)[number];
 
 export type Progress = {
   next: Part;
+  /** Of the first test, so the second is in the same one. Null before the first. */
+  language: LanguageCode | null;
   before: TestResult | null;
   after: TestResult | null;
 };
 
 const KEY = "upi-paathshala";
-const fresh: Progress = { next: "before", before: null, after: null };
+const fresh: Progress = { next: "before", language: null, before: null, after: null };
 
 /** Also keeps things working, until the page is closed, if storage is blocked. */
 let current: Progress | undefined;
@@ -54,9 +57,12 @@ export function readProgress(text: string | null): Progress {
     if (!saved || !parts.includes(saved.next)) return fresh;
     const before = isResult(saved.before) ? saved.before : null;
     const after = isResult(saved.after) ? saved.after : null;
-    if (saved.next !== "before" && !before) return fresh;
     if (saved.next === "results" && !after) return fresh;
-    return { next: saved.next, before, after };
+    if (!before) return fresh;
+    // Results saved before there was a choice were all in Hindi.
+    const language = saved.language ?? defaultLanguage;
+    if (!isLanguageCode(language)) return fresh;
+    return { next: saved.next, language, before, after };
   } catch {
     return fresh;
   }
@@ -84,12 +90,22 @@ function save(progress: Progress) {
   listeners.forEach((listener) => listener());
 }
 
-/** Moves on only if this was the next part, so practising again changes nothing. */
-export function finishPart(part: Part, result?: TestResult) {
+/** True between the two tests, when changing language would make them unfair to compare. */
+export function isPartway({ next }: Progress): boolean {
+  return next !== "before" && next !== "results";
+}
+
+/**
+ * Moves on only if this was the next part, so practising again changes nothing.
+ * A part done in another language does not count.
+ */
+export function finishPart(part: Part, language: LanguageCode, result?: TestResult) {
   const progress = getProgress();
   if (progress.next !== part || part === "results") return;
+  if (progress.language && progress.language !== language) return;
   save({
     ...progress,
+    language,
     ...(result && { [part]: result }),
     next: parts[parts.indexOf(part) + 1],
   });
