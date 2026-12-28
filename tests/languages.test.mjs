@@ -20,6 +20,31 @@ const record = JSON.parse(read("scripts/voice-record.json"));
 /** Every label and name replaced by a marker such as «next». */
 const markers = new Proxy({}, { get: (_, kind) => new Proxy({}, { get: (_, name) => `«${kind}.${name}»` }) });
 
+/**
+ * For every language: how it says the numbers she has to use, and wrong ways of
+ * saying what a PIN is for. A PIN also shows the balance, so it is never "only"
+ * for sending money. A new language needs its own line here.
+ */
+const checks = {
+  hi: {
+    numbers: { 5: "पाँच", 0: "शून्य", 40: "चालीस", 50: "पचास", 60: "साठ", 500: "पाँच सौ", 600: "छह सौ", 1234: "एक, दो, तीन, चार", 1930: "एक नौ तीन शून्य", "2,000": "दो हज़ार" },
+    pinOnly: /पिन (सिर्फ़|केवल|बस)|(सिर्फ़|केवल) पैसे भेज/,
+  },
+  en: {
+    numbers: { 5: "five", 0: "zero", 40: "forty", 50: "fifty", 60: "sixty", 500: "five hundred", 600: "six hundred", 1234: "one, two, three, four", 1930: "one nine three zero", "2,000": "two thousand" },
+    pinOnly: /PIN (is |works )?(only|just)|(only|just) (needed |used )?(to|for) send/i,
+  },
+  hinglish: {
+    numbers: { 5: "paanch", 0: "zero", 40: "chaalis", 50: "pachaas", 60: "saath", 500: "paanch sau", 600: "chhah sau", 1234: "ek, do, teen, chaar", 1930: "ek nau teen zero", "2,000": "do hazaar" },
+    said: { 5: "पाँच", 0: "zero", 40: "चालीस", 50: "पचास", 60: "साठ", 500: "पाँच सौ", 600: "छह सौ", 1234: "एक, दो, तीन, चार", 1930: "एक नौ तीन zero", "2,000": "दो हज़ार" },
+    pinOnly: /PIN (sirf|keval|only|सिर्फ़|केवल)|(sirf|keval|only) paise bhej|(सिर्फ़|केवल) पैसे भेज/i,
+  },
+};
+
+/** Every number in digits, in the order it is written. */
+const digitsIn = (value) => JSON.stringify(value).match(/\d[\d,]*\d|\d/g) ?? [];
+const letters = (text) => text.normalize("NFC").toLowerCase();
+
 const asDraft = (code, run) => {
   const { status } = languages[code];
   languages[code].status = "draft";
@@ -60,6 +85,41 @@ for (const code of languageCodes) {
       assert.ok(text.lines[id].full.trim(), id);
       assert.ok(spoken[id].trim(), id);
       assert.doesNotMatch(spoken[id], /\d/, `${id}: digits are only written`);
+    }
+  });
+
+  test(`${code}: every number is the same as in Hindi, in words and in digits`, () => {
+    const { numbers, said = numbers } = checks[code];
+    const hindi = writtenText(languages.hi);
+    for (const id of guidanceIds) {
+      const { full } = text.lines[id];
+      const expected = digitsIn(hindi.lines[id].full).sort();
+      assert.deepEqual(digitsIn(full).sort(), expected, id);
+      for (const number of expected) {
+        const words = letters(`${numbers[number]} (${number})`);
+        assert.ok(letters(full).includes(words), `${id}: ${words}`);
+        assert.ok(letters(spoken[id]).includes(letters(said[number])), `${id}: says ${number}`);
+      }
+    }
+    for (const part of ["screen", "scamMessages", "buttons", "micSteps"]) {
+      for (const [name, words] of Object.entries(hindi[part])) {
+        assert.deepEqual(digitsIn(text[part][name]), digitsIn(words), name);
+      }
+    }
+  });
+
+  test(`${code}: nothing says a PIN is only for sending money`, () => {
+    const { pinOnly } = checks[code];
+    for (const words of [...Object.values(text.lines).map(({ full }) => full), ...Object.values(spoken)]) {
+      assert.doesNotMatch(words, pinOnly);
+    }
+    assert.doesNotMatch(JSON.stringify([text.screen, text.buttons, text.scamMessages, language.titles]), pinOnly);
+  });
+
+  test(`${code}: every gap is one the screens fill in`, () => {
+    for (const [name, words] of Object.entries(language.screen)) {
+      const gaps = (value) => (JSON.stringify(value).match(/\{\w+\}/g) ?? []).sort();
+      assert.deepEqual(gaps(words), gaps(languages.hi.screen[name]), name);
     }
   });
 
@@ -110,9 +170,28 @@ for (const code of languageCodes) {
   });
 }
 
-test("Hindi: no line says a PIN is only for sending money", () => {
-  for (const [id, line] of Object.entries(spokenText(languages.hi))) {
-    assert.ok(!/पिन सिर्फ़ पैसे|सिर्फ़ पैसे भेजने/.test(line), id);
+test("the PIN check finds the wrong sentence in every language", () => {
+  const wrong = {
+    hi: ["पिन सिर्फ़ पैसे भेजने के लिए लगता है"],
+    en: ["A PIN is only for sending money", "You need a PIN only to send money"],
+    hinglish: ["PIN sirf paise bhejne ke liye lagta hai", "PIN सिर्फ़ पैसे भेजने के लिए लगता है"],
+  };
+  for (const code of languageCodes) {
+    for (const words of wrong[code]) assert.match(words, checks[code].pinOnly);
+  }
+});
+
+test("Hinglish: written in English letters, spoken with Hindi words in Devanagari", () => {
+  const { lines, buttons, ...rest } = writtenText(languages.hinglish);
+  const { language, ...others } = buttons;
+  assert.match(language, /भाषा/);
+  assert.doesNotMatch(JSON.stringify([lines, others, rest]), /[\u0900-\u097f]/);
+  const names = { button: markers.button, phone: markers.phone, person: markers.person };
+  for (const [id, line] of Object.entries(languages.hinglish.lines(names))) {
+    assert.ok(line.show && line.say, id);
+    assert.match(line.say, /[\u0900-\u097f]/, id);
+    // The same labels and names, in the same order.
+    assert.deepEqual(line.say.match(/«[^»]+»/g), line.show.match(/«[^»]+»/g), id);
   }
 });
 

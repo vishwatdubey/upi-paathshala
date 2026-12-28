@@ -14,7 +14,7 @@ Learner flow: try a task alone, do 3 guided lessons (send money, spot a prize sc
 
 ## Product rules
 
-- Every screen clearly says "Practice only, not real money" in Hindi.
+- Every screen clearly says "Practice only, not real money" in the chosen language.
 - Never ask for or store a real PIN, bank detail or UPI ID. Show a pretend PIN on screen and accept only that one.
 - Do not copy any real payment app's name, logo or branding.
 - Fixed code decides whether a step is right or wrong, never the AI.

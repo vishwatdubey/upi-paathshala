@@ -142,7 +142,7 @@ export const hi: Language = {
     resetWarning: "पहले इस तालिका का स्क्रीनशॉट ले लीजिए। मिटाने के बाद यह वापस नहीं आएगी।",
 
     chooseLanguage: "भाषा चुनिए",
-    startOverQuestion: "{language} में शुरू से करना है?",
+    startOverQuestion: "क्या {language} में शुरू से करना है?",
     startOverWhy: "भाषा बदलने पर अब तक का अभ्यास मिट जाएगा, और सब कुछ शुरू से करना होगा।",
     startOver: "हाँ, {language} में शुरू से करें",
     keepLanguage: "नहीं, {language} में जारी रखें",

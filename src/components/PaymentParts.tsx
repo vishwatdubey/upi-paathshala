@@ -25,6 +25,9 @@ export type Payee = {
 /** The same on every screen, in the lesson and in both tests. */
 const PRACTICE_BALANCE = "₹1,000";
 
+/** Shop names in English letters are wider. A name longer than this is written a little smaller. */
+const LONG_NAME = 17;
+
 /** Makes the practice look like an app on a phone. Our own design, with pretend money. */
 function PracticeApp({ top, children }: { top: ReactNode; children: ReactNode }) {
   return (
@@ -133,13 +136,15 @@ export function AmountEntry({
   ...typing
 }: Typing & { payee: Payee; amount: string; onDone: () => void }) {
   const { buttons, screen } = useText();
+  // Beside a long amount, a long name would take three lines.
+  const isTight = payee.name.length > LONG_NAME && amount.length > 4;
   return (
     <>
       <PracticeApp
         top={
           <div className="flex items-center gap-2 bg-brand px-2 py-1 text-white">
             <PayeePicture payee={payee} size="size-11" />
-            <p className="flex-1 text-xl leading-[1.15] font-semibold">{payee.name}</p>
+            <p className={`flex-1 leading-[1.15] font-semibold ${isTight ? "text-base" : "text-xl"}`}>{payee.name}</p>
             <output
               aria-label={screen.amount}
               className="block pr-1 text-right text-[2.75rem] leading-none font-extrabold"
@@ -179,7 +184,11 @@ export function PaymentReview({
             <PayeePicture payee={payee} size="size-14 tall:size-20" />
             <div>
               <dt className="text-xl leading-tight">{screen.name}</dt>
-              <dd className="text-[1.75rem] leading-tight font-extrabold tall:text-4xl">{payee.name}</dd>
+              <dd
+                className={`leading-tight font-extrabold tall:text-4xl ${payee.name.length > LONG_NAME ? "text-2xl" : "text-[1.75rem]"}`}
+              >
+                {payee.name}
+              </dd>
             </div>
           </div>
           <div className="border-t-2 border-line">

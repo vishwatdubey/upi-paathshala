@@ -2,7 +2,7 @@
  * Every language we have a file for, in the order the learner sees them.
  * Small on purpose: this is all the browser knows about the other languages.
  */
-export const languageCodes = ["hi"] as const;
+export const languageCodes = ["hi", "en", "hinglish"] as const;
 
 export type LanguageCode = (typeof languageCodes)[number];
 
