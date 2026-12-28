@@ -177,7 +177,7 @@ Read this first. Update it after each step.
 - `npm run review -- gu mr` makes the review files in `/local/review/` from the language files, with the PIN, scam and 1930 lines first: `all-languages.xlsx` for the user, and `gujarati-check.xlsx` and `marathi-check.xlsx` to send to friends. No web calls. Running it again replaces them, so first save any file with corrections under another name.
 - Checked in headless Chrome at 360x640 and 412x800, all four languages: every screen, help answer and mic step fits. Hindi screens and mic steps are the same as before, except the language button on the home page in `npm run dev`. The live build still has only Hindi. No Sarvam calls, no new dependencies. `npm test` now has 141 tests.
 
-### Step 10, part C: Text fixes, Beta label and voices (in progress)
+### Step 10, part C: Text fixes, Beta label and voices (waiting for the user's test)
 - The user's fixes to Hinglish, Gujarati and Marathi lines are in. Gujarati now says `કરિયાણા` for the shop, also in the key terms.
 - New status `beta`, between `draft` and `ready`. It is on the live site and works fully, with a small "Beta" label beside its name in the language list. It means no fluent speaker has checked it, only that its text was reviewed line by line against the Hindi.
 - Gujarati and Marathi will be `beta`, English and Hinglish `ready`. All four stay `draft` until the user says so. Never write that a native speaker checked a beta language.
@@ -188,6 +188,8 @@ Read this first. Update it after each step.
 - Voices picked by the user: English `aparna_en_edtech`, Hinglish `aparna_hi_customer`, Gujarati `pooja_gu_conversational`, Marathi `ishita_mr_conversational`, all `bulbul:v4-flash` at pace 0.9.
 - All audio is made: 292 calls, 21,997 characters, about ₹44, none failed. The four chosen samples are the "check name and amount" lines. Hindi audio is unchanged.
 - All 370 files open and play in headless Chrome. Walking through the app in the four languages played 57 of the 74 lines, always from the right language. The other 17 (results, reminders, mic problems, lines that follow another) were only played as files.
+- Each Gujarati and Marathi recording was sent through Saaras once (`saaras:v4`, `verbatim`, no key terms): 148 calls, up to about ₹8.26. No number, "PIN" or "not" is missing or different. In Gujarati, `help.no-mic` was heard as "પાર્ટ" for "પાઠ", and `results.improved.faster` with an extra "એ". A few word endings also differ. What was heard is in `/local/voice-check/heard.json`. This checks the words, not how natural they sound. Nothing was remade.
+- Not done: help with real spoken questions in the four new languages.
 
 ### README for judges
 - `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
@@ -211,7 +213,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- Part C: with the user's yes, send each Gujarati and Marathi recording through Saaras once (148 calls, up to about ₹8.26) and list every line where a word, a number, "PIN" or "not" is missing or different. Remake nothing without asking. Then the user tests each language and decides when it goes live.
+- Part C: the user tests each language, listens to the lines Saaras heard differently, and decides if any is remade. Going live needs: the final statuses (English and Hinglish `ready`, Gujarati and Marathi `beta`), the README (languages, voice commands with `--lang`, folder guide), then merge and push, each only when the user says so.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
