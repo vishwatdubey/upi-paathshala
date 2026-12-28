@@ -1,11 +1,19 @@
 @import "tailwindcss";
 
+/* Taller phones: the spare room goes to larger text and pictures. */
+@custom-variant tall (@media (min-height: 740px));
+
 :root {
   --background: #fffaf0;
   --foreground: #1f2933;
   --brand: #0f5257;
   --brand-dark: #0a3a3e;
   --practice: #ffd166;
+  /* Lighter versions, for backgrounds and thin lines. */
+  --brand-soft: #e4efee;
+  --practice-soft: #fff0c9;
+  --line: #c9d6d4;
+  --phone: #e9edf0;
 }
 
 @theme inline {
@@ -14,6 +22,11 @@
   --color-brand: var(--brand);
   --color-brand-dark: var(--brand-dark);
   --color-practice: var(--practice);
+  --color-brand-soft: var(--brand-soft);
+  --color-practice-soft: var(--practice-soft);
+  --color-line: var(--line);
+  --color-phone: var(--phone);
+  --shadow-card: 0 2px 6px rgb(10 58 62 / 0.14);
   --font-sans: var(--font-hindi);
 }
 
@@ -45,5 +58,50 @@
   [data-glow="true"] {
     animation: none;
     box-shadow: var(--glow);
+  }
+}
+
+/* The corner of the speech bubble that points at the teacher. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: -0.5625rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  rotate: 45deg;
+  border: solid;
+  border-color: inherit;
+  border-width: 0 0 2px 2px;
+  background: inherit;
+}
+
+/* The same, for the large teacher below it. */
+.bubble-down::before {
+  top: auto;
+  bottom: -0.5625rem;
+  left: calc(50% - 0.4375rem);
+  border-width: 0 2px 2px 0;
+}
+
+/* Sound waves by the teacher, only while her voice is playing. */
+.waves {
+  visibility: hidden;
+}
+
+.waves[data-speaking="true"] {
+  visibility: visible;
+  animation: speak 1.2s ease-in-out infinite;
+}
+
+@keyframes speak {
+  50% {
+    transform: scaleY(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waves[data-speaking="true"] {
+    animation: none;
   }
 }

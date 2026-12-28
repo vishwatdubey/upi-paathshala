@@ -2,10 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useReducer } from "react";
-import { mainButton, plainButton } from "@/components/buttonStyles";
+import { mainButton } from "@/components/buttonStyles";
+import { EndButtons } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
 import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
-import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
+import { ChoiceButton, ChoicePair, ScamMessage, ScamPage } from "@/components/ScamParts";
 import { StopQuestion } from "@/components/StopQuestion";
 import { finishPart, getProgress } from "@/lessons/progress";
 import {
@@ -16,11 +17,19 @@ import {
   reducer,
   resultOf,
   stepOf,
+  type Step,
   type TestName,
   tests,
 } from "@/lessons/soloTest";
 import { useActiveSeconds } from "@/lessons/useActiveSeconds";
 import { useLesson } from "@/lessons/useLesson";
+
+/** Every ending looks the same, so the picture never says how she did. */
+function layoutOf(step: Step) {
+  if (step === "start" || step === "stop") return "large";
+  if (step === "end") return "festive";
+  return step === "amount" || step === "pin" ? "pad" : "small";
+}
 
 /** She does this alone: no help, no reminder, and never a word about a mistake. */
 export function SoloTest({ test }: { test: TestName }) {
@@ -68,6 +77,9 @@ export function SoloTest({ test }: { test: TestName }) {
   // The results open at once, so there is nothing to show here.
   if (isEnd && test === "after") return <main className="flex-1" />;
 
+  /** Whoever she chose, right or wrong, shown the same way. */
+  const payee = people.find(({ id }) => id === state.personId) ?? { name: "", initial: "" };
+
   const typing = {
     onDigit: (digit: string) => act({ type: "digit", digit }),
     onErase: () => act({ type: "erase" }),
@@ -84,6 +96,7 @@ export function SoloTest({ test }: { test: TestName }) {
       onStop={isTask ? () => act({ type: "askToStop" }) : undefined}
       onBack={goBack}
       onListenAgain={listenAgain}
+      layout={layoutOf(step)}
     >
       {step === "start" && (
         <button type="button" className={mainButton} data-glow={isGlowing} onClick={() => act({ type: "next" })}>
@@ -101,6 +114,7 @@ export function SoloTest({ test }: { test: TestName }) {
 
       {step === "amount" && (
         <AmountEntry
+          payee={payee}
           amount={state.amount}
           onDone={() => act({ type: "submitAmount" })}
           {...typing}
@@ -109,7 +123,7 @@ export function SoloTest({ test }: { test: TestName }) {
 
       {step === "review" && (
         <PaymentReview
-          name={people.find(({ id }) => id === state.personId)?.name ?? ""}
+          payee={payee}
           amount={Number(state.amount)}
           onConfirm={() => act({ type: "next" })}
         />
@@ -122,25 +136,29 @@ export function SoloTest({ test }: { test: TestName }) {
       {step === "message" && (
         <>
           <ScamMessage text={message} />
-          <ChoiceButton label="लिंक खोलें" onClick={() => act({ type: "openLink" })} />
-          <ChoiceButton
-            label="संदेश बंद करें"
-            onClick={() => act({ type: "answerScam", enterPin: false })}
-          />
+          <ChoicePair>
+            <ChoiceButton label="लिंक खोलें" onClick={() => act({ type: "openLink" })} />
+            <ChoiceButton
+              label="संदेश बंद करें"
+              onClick={() => act({ type: "answerScam", enterPin: false })}
+            />
+          </ChoicePair>
         </>
       )}
 
       {step === "page" && (
         <>
           <ScamPage prize={prize} />
-          <ChoiceButton
-            label="मना करें"
-            onClick={() => act({ type: "answerScam", enterPin: false })}
-          />
-          <ChoiceButton
-            label="पिन डालें"
-            onClick={() => act({ type: "answerScam", enterPin: true })}
-          />
+          <ChoicePair>
+            <ChoiceButton
+              label="मना करें"
+              onClick={() => act({ type: "answerScam", enterPin: false })}
+            />
+            <ChoiceButton
+              label="पिन डालें"
+              onClick={() => act({ type: "answerScam", enterPin: true })}
+            />
+          </ChoicePair>
         </>
       )}
 
@@ -149,25 +167,15 @@ export function SoloTest({ test }: { test: TestName }) {
       )}
 
       {isEnd && (
-        <button
-          type="button"
-          className={mainButton}
-          // With two buttons it is her choice, so neither glows.
-          data-glow={isGlowing && !canGoHome}
-          onClick={() => leaveFor("/lessons/send-money")}
-        >
-          आगे बढ़ें
-        </button>
-      )}
-
-      {canGoHome && (
-        <button
-          type="button"
-          className={`${plainButton} text-2xl`}
-          onClick={() => leaveFor("/")}
-        >
-          घर जाएँ
-        </button>
+        <EndButtons
+          main={{
+            label: "आगे बढ़ें",
+            // With two buttons it is her choice, so neither glows.
+            isGlowing: isGlowing && !canGoHome,
+            onClick: () => leaveFor("/lessons/send-money"),
+          }}
+          other={canGoHome ? { label: "घर जाएँ", onClick: () => leaveFor("/") } : null}
+        />
       )}
     </LessonFrame>
   );

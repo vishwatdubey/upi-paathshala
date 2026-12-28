@@ -70,7 +70,9 @@ test("in a test, nothing glows from choosing the name on", () => {
   const page = readFileSync(new URL("../src/app/test/SoloTest.tsx", import.meta.url), "utf8");
   // The shared screens glow only if told to, and only the practice app's first is.
   assert.deepEqual(page.match(/<\w+ isGlowing=/g), ["<PracticeHome isGlowing="]);
-  assert.equal(page.match(/data-glow=/g).length, 2);
+  // Besides that: the first slide, and the ending when there is only one button.
+  assert.equal(page.match(/data-glow=/g).length, 1);
+  assert.deepEqual(page.match(/isGlowing: .*/g), ["isGlowing: isGlowing && !canGoHome,"]);
 });
 
 test("scam choices and the stop question cannot glow", () => {

@@ -130,6 +130,22 @@ Read this first. Update it after each step.
 - No new audio and no Sarvam calls. `npm test` now has 82 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
 - Pushed on 28 December 2026. The user tried it on the laptop. Not yet tried on a real phone.
 
+### Step 9: New look for every screen
+- Only the look changed. Lesson steps, checks, help, results rules and audio are the same. No Sarvam calls, no new dependencies.
+- `src/components/Teacher.tsx`: our own drawing of the teacher. Small beside her speech bubble, large where there is only her to listen to. Sound waves show while the voice plays. Her face never changes, so she cannot give an answer away. She is not on the tests' scam screens.
+- `LessonFrame.tsx`: quiet top buttons (icon and label), the speech bubble, and `layout`: `small`, `large`, `festive` (with a garland) or `pad` (number pads, which leave the least room). Use it for new screens.
+- The main button is always at the bottom. Two choices sit side by side and look the same.
+- `PaymentParts.tsx`: the practice looks like a phone app, with a pretend balance of ₹1,000. New written words: "नकली बैलेंस" (no audio).
+- `drawings.tsx` and `icons.tsx`: our own pictures. The shop picture is only in lesson 1, after the right name is chosen. The list of names and both tests show letter circles, because a shop picture would give the right name away. A test checks this.
+- `ScamParts.tsx`: the message looks like any phone message, with the time 10:30 in the lesson and both tests. No warning signs.
+- In lesson 2, the bubble over the message shows only "क्या करना ठीक रहेगा?" (`writtenText` in `guidance.ts`). The voice and screen readers still give the full line.
+- Garland: on finished lessons, on every ending of the first test (so it says nothing about how she did), and on results only if she improved or was right both times, and did not give the scam her PIN. Ticks only beside real improvements.
+- On the results, opening `सहायक के लिए` hides her own results until it is closed, so the table fits.
+- Colours, shadows and the `tall:` variant (phones at least 740px high get larger text and pictures) are in `globals.css`.
+- When the mic is blocked, the steps get the whole width. Above a number pad only the steps are written; the voice still says the full line.
+- `npm test` now has 84 tests. Checked in headless Chrome at 360x640 and 412x800: every screen, mistake, result, help answer and mic step. Nothing is cut off and nothing needs scrolling. Also the glow and reduced motion.
+- Committed, not pushed. Not yet tried on a real phone.
+
 ## Known limits
 
 - If she stops a test before paying, the scam never appears, so "scam avoided" is "not known".
@@ -146,7 +162,8 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user tries the full path with the glow on a real phone, on the live site.
+- The user looks at the new look, then says if it can be pushed.
+- The user tries the full path with the glow and the new look on a real phone, on the live site.
 - After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started

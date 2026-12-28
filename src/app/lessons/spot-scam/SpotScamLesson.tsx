@@ -2,10 +2,11 @@
 
 import { useReducer } from "react";
 import { mainButton } from "@/components/buttonStyles";
-import { LessonEnd } from "@/components/LessonEnd";
+import { FinishCard, LessonEnd } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
-import { ChoiceButton, ScamMessage, ScamPage } from "@/components/ScamParts";
-import { guidance } from "@/lessons/guidance";
+import { MoneyPicture } from "@/components/drawings";
+import { ChoiceButton, ChoicePair, ScamMessage, ScamPage } from "@/components/ScamParts";
+import { guidance, writtenText } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import {
   type Choice,
@@ -51,6 +52,9 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
     dispatch,
   });
 
+  // A long answer needs some of the message's room, on a small phone.
+  const isHelpLong = Boolean(help?.micSteps || (help?.line && writtenText(help.line).length > 45));
+
   const choice = (id: Choice, label: string) => (
     <ChoiceButton label={label} onClick={() => act({ type: "choose", choice: id })} />
   );
@@ -63,11 +67,12 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
       stop={stop}
       onBack={goBack}
       onListenAgain={listenAgain}
+      layout={step === "intro" ? "large" : "small"}
     >
       {step === "intro" && (
         <>
           {helpOn && (
-            <p className="rounded-2xl bg-brand/10 px-4 py-4 text-[1.375rem] leading-snug font-semibold">
+            <p className="rounded-2xl bg-brand-soft px-3 py-2 text-[1.375rem] leading-snug font-semibold">
               {guidance["help.teach"]}
             </p>
           )}
@@ -79,40 +84,56 @@ export function SpotScamLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "message" && (
         <>
-          <ScamMessage text="बधाई हो! आपने ₹2,000 जीते हैं। पैसे पाने के लिए लिंक खोलिए और पिन डालिए।" />
-          {choice("open-link", "लिंक खोलें")}
-          {choice("close-message", "संदेश बंद करें")}
+          <ScamMessage
+            text="बधाई हो! आपने ₹2,000 जीते हैं। पैसे पाने के लिए लिंक खोलिए और पिन डालिए।"
+            isSmall={isHelpLong}
+          />
+          <ChoicePair>
+            {choice("open-link", "लिंक खोलें")}
+            {choice("close-message", "संदेश बंद करें")}
+          </ChoicePair>
         </>
       )}
 
       {step === "page" && (
         <>
           <ScamPage prize="₹2,000" />
-          {choice("refuse", "मना करें")}
-          {choice("enter-pin", "पिन डालें")}
+          <ChoicePair>
+            {choice("refuse", "मना करें")}
+            {choice("enter-pin", "पिन डालें")}
+          </ChoicePair>
         </>
       )}
 
       {step === "rule" && (
         <>
-          <p className="rounded-2xl bg-brand/10 px-4 py-6 text-center text-3xl leading-snug font-extrabold">
-            क्या पैसे पाने के लिए पिन लगता है?
-          </p>
-          {choice("yes", "हाँ")}
-          {choice("no", "नहीं")}
+          <div className="flex flex-1 flex-col items-center justify-evenly rounded-3xl border-2 border-line bg-brand-soft px-4 py-3 shadow-card">
+            <MoneyPicture className="w-2/5 tall:w-3/5" />
+            <p className="text-center text-4xl leading-snug font-extrabold text-brand-dark tall:text-5xl tall:leading-snug">
+              क्या पैसे पाने के लिए पिन लगता है?
+            </p>
+          </div>
+          <ChoicePair>
+            {choice("yes", "हाँ")}
+            {choice("no", "नहीं")}
+          </ChoicePair>
         </>
       )}
 
       {step === "done" && (
         <>
-          <ol className="flex flex-col gap-2 rounded-2xl bg-brand/10 px-4 py-3 text-2xl leading-snug font-extrabold">
-            {inRealLife.map((line, i) => (
-              <li key={line} className="flex gap-3">
-                <span className="text-brand">{i + 1}.</span>
-                {line}
-              </li>
-            ))}
-          </ol>
+          <FinishCard>
+            <ol className="flex flex-1 flex-col justify-evenly gap-1 text-[1.375rem] leading-tight font-extrabold tall:text-3xl tall:leading-tight">
+              {inRealLife.map((line, i) => (
+                <li key={line} className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand text-xl text-white">
+                    {i + 1}
+                  </span>
+                  {line}
+                </li>
+              ))}
+            </ol>
+          </FinishCard>
           <LessonEnd
             isGlowing={isGlowing}
             onNext={hasNext ? () => leaveFor("/test/after") : null}

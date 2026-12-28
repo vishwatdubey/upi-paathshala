@@ -1,13 +1,20 @@
 import type { ReactNode } from "react";
-import { guidance, type GuidanceId } from "@/lessons/guidance";
+import { guidance, type GuidanceId, writtenText } from "@/lessons/guidance";
 import { writtenMicSteps } from "@/lessons/micHelp";
 import type { Help } from "@/lessons/useHelp";
 import type { Stop } from "@/lessons/useLesson";
-import { plainButton } from "./buttonStyles";
+import { quietButton } from "./buttonStyles";
 import { HelpButton } from "./HelpButton";
+import { BackIcon, ListenIcon, StopIcon } from "./icons";
 import { StopQuestion } from "./StopQuestion";
+import { TeacherLarge, TeacherSmall } from "./Teacher";
 
-/** Shared by every lesson screen, so the top buttons and guidance never move. */
+/** On screens with a number pad, a line longer than this is written a little smaller. */
+const LONG_LINE = 60;
+/** There, an answer longer than this also gets the teacher's place. */
+const VERY_LONG_LINE = 95;
+
+/** Shared by every lesson and test screen, so the top buttons never move. */
 export function LessonFrame({
   guidanceId,
   isMistake,
@@ -16,6 +23,7 @@ export function LessonFrame({
   onStop = stop?.onAsk,
   onBack,
   onListenAgain,
+  layout = "small",
   children,
 }: {
   /** Null when the screen stands on its own, with nothing written above it. */
@@ -29,86 +37,117 @@ export function LessonFrame({
   onStop?: () => void;
   onBack: () => void;
   onListenAgain: () => void;
+  /**
+   * The teacher is large where there is only her to listen to, and small beside
+   * the practice. "pad" is for number pads, which leave the least room, and
+   * "festive" is a large teacher under a garland.
+   */
+  layout?: "small" | "large" | "festive" | "pad";
   children: ReactNode;
 }) {
   const isAsking = stop?.isAsking ?? false;
   const lineId = isAsking ? "test.stop" : (help?.line ?? guidanceId);
+  const isLarge = isAsking || layout === "large" || layout === "festive";
+  const isPad = !isAsking && layout === "pad";
+  const lineLength = lineId ? writtenText(lineId).length : 0;
+  // The steps for turning the mic on are long, so they get the whole width.
+  const isWide =
+    !isLarge &&
+    Boolean(help?.micSteps || (isPad && help?.line && lineLength > VERY_LONG_LINE));
+  const textSize = !isPad
+    ? "text-[1.375rem] leading-snug"
+    : help?.micSteps
+      ? "text-lg leading-[1.2]"
+      : lineLength > LONG_LINE
+        ? "text-xl leading-tight"
+        : "text-[1.375rem] leading-snug";
   const look = help?.line
-    ? "border-brand bg-brand/10"
+    ? "border-brand bg-brand-soft"
     : (isMistake && !isAsking) || help?.phase === "listening"
-      ? "border-practice bg-practice/30"
-      : "border-brand/20 bg-white";
+      ? "border-practice bg-practice-soft"
+      : "border-line bg-white";
+  const pointer = isWide ? "" : isLarge ? "bubble bubble-down" : "bubble";
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 py-2">
-      {/* With all four buttons, the middle two wrap onto two lines to fit a small phone. */}
-      <div
-        className={`grid gap-2 ${
-          help && onStop ? "grid-cols-[auto_1.2fr_1fr_6rem]" : "grid-cols-[auto_1fr_1fr]"
-        }`}
-      >
-        <button
-          type="button"
-          onClick={onBack}
-          className={`${plainButton} px-2 text-xl`}
-        >
-          <span aria-hidden="true">← </span>पीछे
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-2 px-4 pt-1 pb-3">
+      <div className="flex items-center gap-1">
+        <button type="button" onClick={onBack} className={`${quietButton} -ml-2`}>
+          <BackIcon />
+          पीछे
         </button>
-        <button
-          type="button"
-          onClick={onListenAgain}
-          className={`${plainButton} text-xl leading-[1.2]`}
-        >
+        <button type="button" onClick={onListenAgain} className={quietButton}>
+          <ListenIcon />
           फिर से सुनें
         </button>
         {onStop && !isAsking && (
-          <button
-            type="button"
-            onClick={onStop}
-            className={`${plainButton} text-xl leading-[1.2]`}
-          >
+          <button type="button" onClick={onStop} className={quietButton}>
+            <StopIcon />
             यहीं रुकें
           </button>
         )}
-        {help && <HelpButton help={help} />}
-      </div>
-
-      {(lineId || help) && <div
-        aria-live="polite"
-        className={`flex min-h-32 items-center rounded-2xl border-2 px-3 py-0.5 ${look}`}
-      >
-        {help?.phase === "listening" ? (
-          <div className="w-full text-center font-extrabold">
-            <p className="text-xl">
-              <span
-                aria-hidden="true"
-                className="mr-2 inline-block size-4 animate-pulse rounded-full bg-red-700"
-              />
-              सुन रही हूँ, बोलिए
-            </p>
-            <p className="text-3xl leading-tight">अपना असली पिन मत बोलिए।</p>
-          </div>
-        ) : help?.phase === "thinking" ? (
-          <p className="w-full text-center text-2xl font-extrabold">
-            सोच रही हूँ, ज़रा रुकिए…
-          </p>
-        ) : (
-          <div className="text-[1.375rem] leading-snug font-semibold">
-            {lineId && <p data-guidance-id={lineId}>{guidance[lineId]}</p>}
-            {help?.micSteps && (
-              <ol className="mt-1 list-decimal pl-7 text-xl leading-tight">
-                {writtenMicSteps[help.micSteps].map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ol>
-            )}
+        {help && (
+          <div className="ml-auto grid min-w-26">
+            <HelpButton help={help} />
           </div>
         )}
-      </div>}
+      </div>
 
-      <div className="flex flex-1 flex-col gap-2">
+      {(lineId || help) && (
+        <div className="flex gap-3">
+          {!isLarge && !isWide && <TeacherSmall />}
+          <div
+            aria-live="polite"
+            className={`relative flex min-h-20 flex-1 items-center rounded-2xl border-2 px-3 py-1 shadow-card ${pointer} ${look}`}
+          >
+            {help?.phase === "listening" ? (
+              <div className="w-full text-center font-extrabold">
+                <p className="text-xl leading-tight">
+                  <span
+                    aria-hidden="true"
+                    className="mr-2 inline-block size-4 animate-pulse rounded-full bg-red-700 motion-reduce:animate-none"
+                  />
+                  सुन रही हूँ, बोलिए
+                </p>
+                <p className="text-2xl leading-tight">अपना असली पिन मत बोलिए।</p>
+              </div>
+            ) : help?.phase === "thinking" ? (
+              <p className="w-full text-center text-2xl font-extrabold">
+                सोच रही हूँ, ज़रा रुकिए…
+              </p>
+            ) : (
+              <div className={`w-full font-semibold ${textSize}`}>
+                {lineId && <Line id={lineId} isHidden={isPad && Boolean(help?.micSteps)} />}
+                {help?.micSteps && (
+                  <ol className={`list-decimal pl-7 ${isPad ? "" : "text-xl leading-tight"}`}>
+                    {writtenMicSteps[help.micSteps].map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {isLarge && <TeacherLarge isFestive={!isAsking && layout === "festive"} />}
+
+      <div className={`flex flex-col gap-3 ${isLarge ? "" : "flex-1"}`}>
         {stop && isAsking ? <StopQuestion onStay={onBack} onStop={stop.onConfirm} /> : children}
       </div>
     </main>
+  );
+}
+
+/** The voice and screen readers always give the full line, even where less is written. */
+function Line({ id, isHidden }: { id: GuidanceId; isHidden: boolean }) {
+  // Above a number pad there is room only for the steps, which begin with the mic too.
+  const written = isHidden ? "" : writtenText(id);
+  if (written === guidance[id]) return <p data-guidance-id={id}>{written}</p>;
+  return (
+    <p data-guidance-id={id}>
+      <span className="sr-only">{guidance[id]}</span>
+      <span aria-hidden="true">{written}</span>
+    </p>
   );
 }

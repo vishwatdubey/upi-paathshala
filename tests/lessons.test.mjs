@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { guidance, spokenText } from "@/lessons/guidance";
+import { guidance, spokenText, writtenText } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import { helpQuestions } from "@/lessons/helpQuestions";
 import { helpScreens } from "@/lessons/helpScreens";
@@ -155,4 +155,18 @@ test("the digits are only written: the saved audio still matches every line", ()
     assert.equal(record[id].text, spokenText(line), id);
     assert.doesNotMatch(spokenText(line), /\d/, id);
   }
+});
+
+test("only the scam message's line is written shorter, and it is part of what is spoken", () => {
+  const shorter = Object.keys(guidance).filter((id) => writtenText(id) !== guidance[id]);
+  assert.deepEqual(shorter, ["spot-scam.message"]);
+  assert.equal(writtenText("spot-scam.message"), "क्या करना ठीक रहेगा?");
+  assert.ok(guidance["spot-scam.message"].endsWith(writtenText("spot-scam.message")));
+});
+
+test("no shop picture where it would give the right name away", () => {
+  const read = (file) => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  assert.doesNotMatch(read("app/test/SoloTest.tsx"), /isShop|ShopPicture/);
+  const choices = read("components/PaymentParts.tsx").match(/function PersonChoices[\s\S]*?\n}\n/)[0];
+  assert.doesNotMatch(choices, /isShop|ShopPicture|PayeePicture/);
 });

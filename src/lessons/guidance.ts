@@ -157,3 +157,17 @@ export type GuidanceId = keyof typeof guidance;
 export function spokenText(line: string): string {
   return line.replace(/ \([\d,]+\)/g, "");
 }
+
+/**
+ * Less is written where the screen already shows the rest. Here the message is
+ * right below, so only the question is needed. The voice and screen readers
+ * still give the full line.
+ */
+const writtenShorter: Partial<Record<GuidanceId, string>> = {
+  "spot-scam.message": "क्या करना ठीक रहेगा?",
+};
+
+/** What is written on screen for a line. */
+export function writtenText(id: GuidanceId): string {
+  return writtenShorter[id] ?? guidance[id];
+}

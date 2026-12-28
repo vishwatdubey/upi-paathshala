@@ -2,9 +2,9 @@
 
 import { useReducer } from "react";
 import { mainButton } from "@/components/buttonStyles";
-import { LessonEnd } from "@/components/LessonEnd";
+import { FinishCard, LessonEnd } from "@/components/LessonEnd";
 import { LessonFrame } from "@/components/LessonFrame";
-import { AmountEntry, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
+import { AmountEntry, PaymentDone, PaymentReview, PersonChoices, PinEntry, PracticeHome } from "@/components/PaymentParts";
 import { guidance } from "@/lessons/guidance";
 import { pickAnswer } from "@/lessons/helpAnswers";
 import {
@@ -19,6 +19,9 @@ import {
 import { sendMoneyAnswers } from "@/lessons/sendMoneyHelp";
 import { useLesson } from "@/lessons/useLesson";
 import { useNextPart } from "@/lessons/useNextPart";
+
+/** She has already chosen the right name when the picture first shows. */
+const shop = { ...payee, isShop: true };
 
 /** `helpOn` is the one switch for the help button and its 10-second reminder. */
 export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
@@ -56,11 +59,12 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
       stop={stop}
       onBack={goBack}
       onListenAgain={listenAgain}
+      layout={step === "intro" ? "large" : step === "amount" || step === "pin" ? "pad" : "small"}
     >
       {step === "intro" && (
         <>
           {helpOn && (
-            <p className="rounded-2xl bg-brand/10 px-4 py-4 text-[1.375rem] leading-snug font-semibold">
+            <p className="rounded-2xl bg-brand-soft px-3 py-2 text-[1.375rem] leading-snug font-semibold">
               {guidance["help.teach"]}
             </p>
           )}
@@ -80,6 +84,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "amount" && (
         <AmountEntry
+          payee={shop}
           amount={state.amount}
           onDone={() => act({ type: "submitAmount" })}
           {...typing}
@@ -88,7 +93,7 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "review" && (
         <PaymentReview
-          name={payee.name}
+          payee={shop}
           amount={amountRupees}
           isGlowing={isGlowing}
           onConfirm={() => act({ type: "next" })}
@@ -99,13 +104,9 @@ export function SendMoneyLesson({ helpOn = true }: { helpOn?: boolean }) {
 
       {step === "done" && (
         <>
-          <div className="rounded-2xl bg-brand/10 px-4 py-6 text-center">
-            <p aria-hidden="true" className="text-6xl font-extrabold text-brand">
-              ✓
-            </p>
-            <p className="mt-2 text-2xl font-extrabold">{payee.name}</p>
-            <p className="text-4xl font-extrabold">₹{amountRupees}</p>
-          </div>
+          <FinishCard>
+            <PaymentDone payee={shop} amount={amountRupees} />
+          </FinishCard>
           <LessonEnd
             isGlowing={isGlowing}
             onNext={hasNext ? () => leaveFor("/lessons/spot-scam") : null}

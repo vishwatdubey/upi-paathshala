@@ -1,4 +1,4 @@
-import { plainButton } from "./buttonStyles";
+import { appButton } from "./buttonStyles";
 
 const digits = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
 
@@ -11,22 +11,18 @@ export function NumberPad({
   onErase: () => void;
 }) {
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid flex-1 auto-rows-fr grid-cols-3 gap-1.5">
       {digits.map((digit) => (
         <button
           key={digit}
           type="button"
           onClick={() => onDigit(digit)}
-          className={`${plainButton} text-3xl ${digit === "0" ? "col-start-2" : ""}`}
+          className={`${appButton} text-3xl ${digit === "0" ? "col-start-2" : ""}`}
         >
           {digit}
         </button>
       ))}
-      <button
-        type="button"
-        onClick={onErase}
-        className={`${plainButton} text-xl`}
-      >
+      <button type="button" onClick={onErase} className={`${appButton} text-xl`}>
         मिटाएँ
       </button>
     </div>
