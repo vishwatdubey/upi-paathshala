@@ -185,6 +185,9 @@ Read this first. Update it after each step.
 - Tried in a throwaway live build with those final statuses: all five languages open, and only Gujarati and Marathi show "Beta". The changed languages' screens and help answers fit at 360x640 and 412x800. `npm test` now has 142 tests.
 - 8 voice samples of the "check name and amount" line, two for each language, at pace 0.9: 8 calls, 884 characters, about ₹1.77. They are in `/local/voice-samples/`, with the exact requests in `requests.json`. A chosen sample can be reused as the real line, so it need not be made again.
 - Sarvam gives no descriptions of its voices, only a style in each name. The teacher speaks as a woman in our lines, so her voice should be a woman's. There is no Sarvam code for Hinglish voices (`enhi`); we send `hi-IN`.
+- Voices picked by the user: English `aparna_en_edtech`, Hinglish `aparna_hi_customer`, Gujarati `pooja_gu_conversational`, Marathi `ishita_mr_conversational`, all `bulbul:v4-flash` at pace 0.9.
+- All audio is made: 292 calls, 21,997 characters, about ₹44, none failed. The four chosen samples are the "check name and amount" lines. Hindi audio is unchanged.
+- All 370 files open and play in headless Chrome. Walking through the app in the four languages played 57 of the 74 lines, always from the right language. The other 17 (results, reminders, mic problems, lines that follow another) were only played as files.
 
 ### README for judges
 - `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
@@ -208,7 +211,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- Part C: the user picks a voice for each language from samples in `/local/voice-samples/`. Then tell them the calls, characters and cost, wait for a yes, and make the audio.
+- Part C: with the user's yes, send each Gujarati and Marathi recording through Saaras once (148 calls, up to about ₹8.26) and list every line where a word, a number, "PIN" or "not" is missing or different. Remake nothing without asking. Then the user tests each language and decides when it goes live.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started

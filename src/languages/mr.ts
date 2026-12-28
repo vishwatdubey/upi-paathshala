@@ -10,7 +10,14 @@ export const mr: Language = {
   htmlLang: "mr",
   font: "mukta",
 
-  voice: null,
+  voice: {
+    model: "bulbul:v4-flash",
+    language_code: "mr-IN",
+    speaker: "ishita_mr_conversational",
+    pace: 0.9, // Slightly slower than normal.
+    speech_sample_rate: 24000,
+    output_audio_codec: "mp3",
+  },
 
   speech: {
     languageCode: "mr-IN",

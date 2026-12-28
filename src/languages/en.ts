@@ -7,7 +7,14 @@ export const en: Language = {
   htmlLang: "en-IN",
   font: "mukta",
 
-  voice: null,
+  voice: {
+    model: "bulbul:v4-flash",
+    language_code: "en-IN",
+    speaker: "aparna_en_edtech",
+    pace: 0.9, // Slightly slower than normal.
+    speech_sample_rate: 24000,
+    output_audio_codec: "mp3",
+  },
 
   speech: {
     languageCode: "en-IN",
