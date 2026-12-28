@@ -117,7 +117,7 @@ Read this first. Update it after each step.
 - `src/components/PaymentParts.tsx` and `ScamParts.tsx`: screens shared by lessons and tests. Reuse for lesson 3.
 - 20 voice lines: 20 calls, about 1,300 characters, about ₹2.60. No other Sarvam calls.
 - `npm test` now has 71 tests. The full path, stopping, back, reset, every results message and both lessons were run in headless Chrome at 360x640.
-- Pushed and live on 27 December 2026. The user tested it on the laptop. Not yet tried on a real phone.
+- Pushed and live on 27 December 2026. The user tested it on the laptop. Later tried on a real phone.
 
 ### Step 8: A glow on the one button to press
 - Why: the user watched their mother use the app. On screens with one button, it was not clear what to do once the voice stopped.
@@ -128,7 +128,7 @@ Read this first. Update it after each step.
 - `voice.ts` now says when the voice is done (`isVoiceBusy`). A missing file or blocked sound counts as done at once, a line that never starts after 5 seconds.
 - The look is in `globals.css`: only a shadow, so nothing moves. With reduced motion on, it is a steady highlight.
 - No new audio and no Sarvam calls. `npm test` now has 82 tests (`tests/glow.test.mjs` is new). Also watched in headless Chrome with the real audio, missing audio, stuck audio, blocked sound and reduced motion.
-- Pushed on 28 December 2026. The user tried it on the laptop. Not yet tried on a real phone.
+- Pushed on 28 December 2026. The user tried it on the laptop. Later tried on a real phone.
 
 ### Step 9: New look for every screen
 - Only the look changed. Lesson steps, checks, help, results rules and audio are the same. No Sarvam calls, no new dependencies.
@@ -144,7 +144,12 @@ Read this first. Update it after each step.
 - Colours, shadows and the `tall:` variant (phones at least 740px high get larger text and pictures) are in `globals.css`.
 - When the mic is blocked, the steps get the whole width. Above a number pad only the steps are written; the voice still says the full line.
 - `npm test` now has 84 tests. Checked in headless Chrome at 360x640 and 412x800: every screen, mistake, result, help answer and mic step. Nothing is cut off and nothing needs scrolling. Also the glow and reduced motion.
-- Committed, not pushed. Not yet tried on a real phone.
+- Pushed to `main`. Later tried on a real phone.
+
+### README for judges
+- `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
+- Update it when a language goes live, when lesson 3 is added, or when a Sarvam model, a help limit or the setup changes.
+- The four pictures in `docs/screenshots/` are from the step 9 look, at 360x640. The results picture uses made-up results. Retake them if the look changes.
 
 ## Known limits
 
@@ -158,13 +163,11 @@ Read this first. Update it after each step.
 - People on the same Wi-Fi or mobile network may share one visitor limit. Raise it in Vercel for judging if needed.
 - `npm start` on a laptop counts as the live site, so help is blocked there. Use `npm run dev`.
 - Browsers allow the mic only on https or localhost, so a phone test of help needs an https address.
-- Lesson 2, the tests and the results are not tested on a real phone yet. Nothing is tested on an iPhone or with a screen reader.
+- The user has tested it on a real phone. Nothing is tested on an iPhone or with a screen reader.
 
 ## Next
 
-- The user looks at the new look, then says if it can be pushed.
-- The user tries the full path with the glow and the new look on a real phone, on the live site.
-- After that, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
+- Likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started
 
