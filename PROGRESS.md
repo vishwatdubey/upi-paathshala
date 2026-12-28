@@ -187,8 +187,9 @@ Read this first. Update it after each step.
 - Sarvam gives no descriptions of its voices, only a style in each name. The teacher speaks as a woman in our lines, so her voice should be a woman's. There is no Sarvam code for Hinglish voices (`enhi`); we send `hi-IN`.
 - Voices picked by the user: English `aparna_en_edtech`, Hinglish `aparna_hi_customer`, Gujarati `pooja_gu_conversational`, Marathi `ishita_mr_conversational`, all `bulbul:v4-flash` at pace 0.9.
 - All audio is made: 292 calls, 21,997 characters, about ₹44, none failed. The four chosen samples are the "check name and amount" lines. Hindi audio is unchanged.
-- All 370 files open and play in headless Chrome. Walking through the app in the four languages played 57 of the 74 lines, always from the right language. The other 17 (results, reminders, mic problems, lines that follow another) were only played as files.
+- All 370 files open and play in headless Chrome. Walking through the app in the four languages and through the full path played all 74 lines in each, always from the right language.
 - Each Gujarati and Marathi recording was sent through Saaras once (`saaras:v4`, `verbatim`, no key terms): 148 calls, up to about ₹8.26. No number, "PIN" or "not" is missing or different. In Gujarati, `help.no-mic` was heard as "પાર્ટ" for "પાઠ", and `results.improved.faster` with an extra "એ". A few word endings also differ. What was heard is in `/local/voice-check/heard.json`. This checks the words, not how natural they sound. Nothing was remade.
+- The full path was run from start to finish in headless Chrome in all four: first test with three mistakes and the PIN given to the scam, both lessons with mistakes, second test all right, results. Mistakes, next steps, results and the helper's table were right. Also the reminder, no internet, the mic permission line and the three mic steps. Help used pretend replies, so no Sarvam calls.
 - Not done: help with real spoken questions in the four new languages.
 
 ### README for judges
