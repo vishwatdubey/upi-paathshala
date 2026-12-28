@@ -183,6 +183,8 @@ Read this first. Update it after each step.
 - Gujarati and Marathi will be `beta`, English and Hinglish `ready`. All four stay `draft` until the user says so. Never write that a native speaker checked a beta language.
 - On small phones, the amount on the "check" screen is a little smaller when the shop's name is long, so the longer Hinglish help answer fits.
 - Tried in a throwaway live build with those final statuses: all five languages open, and only Gujarati and Marathi show "Beta". The changed languages' screens and help answers fit at 360x640 and 412x800. `npm test` now has 142 tests.
+- 8 voice samples of the "check name and amount" line, two for each language, at pace 0.9: 8 calls, 884 characters, about ₹1.77. They are in `/local/voice-samples/`, with the exact requests in `requests.json`. A chosen sample can be reused as the real line, so it need not be made again.
+- Sarvam gives no descriptions of its voices, only a style in each name. The teacher speaks as a woman in our lines, so her voice should be a woman's. There is no Sarvam code for Hinglish voices (`enhi`); we send `hi-IN`.
 
 ### README for judges
 - `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
