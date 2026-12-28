@@ -57,7 +57,7 @@ export function LanguageList({
                 if (!isDoubleTap()) onChoose(choice);
               }}
             >
-              <span>
+              <span className="text-left">
                 {choice.name}
                 {/* Never on the live site, which has no drafts. */}
                 {choice.isDraft && <span className="block text-base font-semibold">draft</span>}

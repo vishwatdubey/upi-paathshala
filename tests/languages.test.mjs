@@ -39,6 +39,14 @@ const checks = {
     said: { 5: "पाँच", 0: "zero", 40: "चालीस", 50: "पचास", 60: "साठ", 500: "पाँच सौ", 600: "छह सौ", 1234: "एक, दो, तीन, चार", 1930: "एक नौ तीन zero", "2,000": "दो हज़ार" },
     pinOnly: /PIN (sirf|keval|only|सिर्फ़|केवल)|(sirf|keval|only) paise bhej|(सिर्फ़|केवल) पैसे भेज/i,
   },
+  gu: {
+    numbers: { 5: "પાંચ", 0: "શૂન્ય", 40: "ચાલીસ", 50: "પચાસ", 60: "સાઠ", 500: "પાંચસો", 600: "છસો", 1234: "એક, બે, ત્રણ, ચાર", 1930: "એક નવ ત્રણ શૂન્ય", "2,000": "બે હજાર" },
+    pinOnly: /પિન (ફક્ત|માત્ર)|(ફક્ત|માત્ર) પૈસા મોકલ|મોકલવા માટે જ(?![\u0a80-\u0aff])/,
+  },
+  mr: {
+    numbers: { 5: "पाच", 0: "शून्य", 40: "चाळीस", 50: "पन्नास", 60: "साठ", 500: "पाचशे", 600: "सहाशे", 1234: "एक, दोन, तीन, चार", 1930: "एक नऊ तीन शून्य", "2,000": "दोन हजार" },
+    pinOnly: /पिन (फक्त|केवळ)|(फक्त|केवळ) पैसे पाठव|पाठवण्यासाठीच/,
+  },
 };
 
 /** Every number in digits, in the order it is written. */
@@ -175,6 +183,8 @@ test("the PIN check finds the wrong sentence in every language", () => {
     hi: ["पिन सिर्फ़ पैसे भेजने के लिए लगता है"],
     en: ["A PIN is only for sending money", "You need a PIN only to send money"],
     hinglish: ["PIN sirf paise bhejne ke liye lagta hai", "PIN सिर्फ़ पैसे भेजने के लिए लगता है"],
+    gu: ["પિન ફક્ત પૈસા મોકલવા માટે જોઈએ", "પૈસા મોકલવા માટે જ પિન જોઈએ"],
+    mr: ["पिन फक्त पैसे पाठवण्यासाठी लागतो", "पैसे पाठवण्यासाठीच पिन लागतो"],
   };
   for (const code of languageCodes) {
     for (const words of wrong[code]) assert.match(words, checks[code].pinOnly);

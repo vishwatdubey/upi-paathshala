@@ -166,14 +166,16 @@ Read this first. Update it after each step.
 - No Sarvam calls, no new dependencies. `npm test` now has 101 tests.
 
 ### Step 10, part B: Text in more languages (drafts, branch `languages`, not pushed)
-- `en.ts` and `hinglish.ts` are written, both `draft`, with no voice yet. The user has not approved them.
+- `en.ts`, `hinglish.ts`, `gu.ts` and `mr.ts` are written, all `draft`, with no voice yet. The user has not approved them. Gujarati and Marathi must be checked by fluent friends first.
 - The practice label is now in the learner's own language. The user asked for this, and `CLAUDE.md` says so.
 - Hinglish: `show` is in English letters, `say` has Hindi words in Devanagari and English words in English letters. A test checks this. Its speech code is `hi-IN`. Sarvam also has a `codemix` mode: look at it in part C.
 - English has no short forms such as "don't". They are harder to follow, and the test for button names reads the `'`.
 - English letters are wider than Hindi ones. So in these two languages the lines sit closer (`globals.css`), and a long shop name is a little smaller (`PaymentParts.tsx`). The top buttons must be short: "Repeat" and "Stop".
+- Gujarati uses Mukta Vaani, from the same family as Mukta. With two fonts, none is preloaded, so on a slow connection the phone's own font may show for a moment first, in Hindi too.
+- Gujarati says `અસલી` for "real", because `સાચો પિન` could also mean "the correct PIN". Marathi is written the way it is spoken (`केलं`, not `केले`). Menu names in both are the ones Chrome uses. The iPhone ones are not checked.
 - For every language, `tests/languages.test.mjs` checks that the numbers match Hindi, in words and in digits, and that nothing says a PIN is only for sending money. A new language needs its line in `checks` there.
-- `npm run review` makes the review tables in `/local/review/` from the language files, with the PIN, scam and 1930 lines first. No web calls. Run it again after any change.
-- Checked in headless Chrome at 360x640 and 412x800, both languages: every screen, help answer and mic step fits, with no Hindi left over. No Sarvam calls.
+- `npm run review -- gu mr` makes the review files in `/local/review/` from the language files, with the PIN, scam and 1930 lines first: `all-languages.xlsx` for the user, and `gujarati-check.xlsx` and `marathi-check.xlsx` to send to friends. No web calls. Running it again replaces them, so first save any file with corrections under another name.
+- Checked in headless Chrome at 360x640 and 412x800, all four languages: every screen, help answer and mic step fits. Hindi screens and mic steps are the same as before, except the language button on the home page in `npm run dev`. The live build still has only Hindi. No Sarvam calls, no new dependencies. `npm test` now has 141 tests.
 
 ## Known limits
 
@@ -191,7 +193,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- The user checks the English and Hinglish text (`/local/review/all-languages.xlsx`). Then part C: voices.
+- The user checks the English and Hinglish text (`/local/review/all-languages.xlsx`), and friends check Gujarati and Marathi. Put their corrections in the language files, by the id in the last column. Then part C: voices.
 - The user tries the full path with the glow and the new look on a real phone, on the live site.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 

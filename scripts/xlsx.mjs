@@ -8,14 +8,14 @@ const main = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
 const office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
 const packages = "http://schemas.openxmlformats.org/package/2006";
 
-/** Cell looks, by their place in `cellXfs` below. */
-export const looks = { plain: 0, header: 1, urgent: 2, fillIn: 3, note: 4, small: 5 };
+/** Cell looks, by their place in `cellXfs` below. The first is Excel's own, which never wraps long lines. */
+export const looks = { plain: 1, header: 2, urgent: 3, fillIn: 4, note: 5, small: 6 };
 
 const fill = (color) => `<fill><patternFill patternType="solid"><fgColor rgb="FF${color}"/></patternFill></fill>`;
 const look = (font, fillId, border) =>
   `<xf numFmtId="49" fontId="${font}" fillId="${fillId}" borderId="${border}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>`;
 const side = (name) => `<${name} style="thin"><color rgb="FFBFBFBF"/></${name}>`;
-const styles = `${head}<styleSheet ${main}><fonts count="4"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FF9C0006"/><name val="Arial"/></font><font><sz val="9"/><color rgb="FF808080"/><name val="Arial"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${["1F3864", "FFE699", "E2F0D9", "F2F2F2"].map(fill).join("")}</fills><borders count="2"><border/><border>${["left", "right", "top", "bottom"].map(side).join("")}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6">${look(0, 0, 1)}${look(1, 2, 1)}${look(2, 3, 1)}${look(0, 4, 1)}${look(0, 5, 0)}${look(3, 0, 1)}</cellXfs></styleSheet>`;
+const styles = `${head}<styleSheet ${main}><fonts count="4"><font><sz val="12"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="12"/><color rgb="FF9C0006"/><name val="Arial"/></font><font><sz val="9"/><color rgb="FF808080"/><name val="Arial"/></font></fonts><fills count="6"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${["1F3864", "FFE699", "E2F0D9", "F2F2F2"].map(fill).join("")}</fills><borders count="2"><border/><border>${["left", "right", "top", "bottom"].map(side).join("")}</border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="7"><xf/>${look(0, 0, 1)}${look(1, 2, 1)}${look(2, 3, 1)}${look(0, 4, 1)}${look(0, 5, 0)}${look(3, 0, 1)}</cellXfs></styleSheet>`;
 
 const column = (i) => String.fromCharCode(65 + i);
 
