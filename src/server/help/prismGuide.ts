@@ -28,11 +28,11 @@ export const screenMeanings: Record<HelpScreen, string> = {
 /** When each question applies. The ways a learner may say it are in the language files. */
 export const questionMeanings: Record<HelpQuestion, string> = {
   "press-now":
-    "They want to know what to do or press next.",
+    "They want to know what to do or press next, or say they do not understand what to do.",
   repeat:
     "They want the last instruction said again, because they did not hear or follow it.",
   "this-screen":
-    "They want to know what this screen is or what it is for.",
+    "They want to know what this screen is or what it is for. Never use this if they ask what to do.",
   "real-money":
     "They ask if this is real or pretend, or if their own money will be cut.",
   "name-right":

@@ -25,7 +25,7 @@ export const hinglish: Language = {
     spokenIn: "Hinglish, which is Hindi mixed with English words",
     keyTerms: ["UPI", "PIN", "पिन", "रमेश किराना स्टोर"],
     examples: {
-      "press-now": "अब क्या करूँ? कौन सा button दबाऊँ? Next कैसे जाऊँ?",
+      "press-now": "अब क्या करूँ? कौन सा button दबाऊँ? Next कैसे जाऊँ? क्या करना है, समझ नहीं आ रहा।",
       repeat: "फिर से बोलिए। Repeat कीजिए। क्या कहा? सुनाई नहीं दिया।",
       "this-screen": "यह क्या है? इस screen पर क्या होता है? यह कौन सा page है?",
       "real-money": "क्या ये real पैसे हैं? मेरे account से पैसे कट जाएँगे क्या?",

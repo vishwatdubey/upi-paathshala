@@ -21,7 +21,7 @@ export const en: Language = {
     spokenIn: "English",
     keyTerms: ["UPI", "PIN", "Ramesh Kirana Store"],
     examples: {
-      "press-now": "What do I do now? Which button should I press? How do I go ahead?",
+      "press-now": "What do I do now? Which button should I press? How do I go ahead? I do not understand what to do.",
       repeat: "Say it again. What did you say? I could not hear.",
       "this-screen": "What is this? What happens here? Which page is this?",
       "real-money": "Is this real money? Will my money be cut?",
