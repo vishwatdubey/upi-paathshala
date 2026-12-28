@@ -6,7 +6,7 @@ import type { Language } from "./types";
  */
 export const gu: Language = {
   name: "ગુજરાતી",
-  status: "draft",
+  status: "beta",
   htmlLang: "gu",
   font: "muktaVaani",
 

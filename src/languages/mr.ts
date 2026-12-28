@@ -6,7 +6,7 @@ import type { Language } from "./types";
  */
 export const mr: Language = {
   name: "मराठी",
-  status: "draft",
+  status: "beta",
   htmlLang: "mr",
   font: "mukta",
 

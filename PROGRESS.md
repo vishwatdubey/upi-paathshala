@@ -177,10 +177,10 @@ Read this first. Update it after each step.
 - `npm run review -- gu mr` makes the review files in `/local/review/` from the language files, with the PIN, scam and 1930 lines first: `all-languages.xlsx` for the user, and `gujarati-check.xlsx` and `marathi-check.xlsx` to send to friends. No web calls. Running it again replaces them, so first save any file with corrections under another name.
 - Checked in headless Chrome at 360x640 and 412x800, all four languages: every screen, help answer and mic step fits. Hindi screens and mic steps are the same as before, except the language button on the home page in `npm run dev`. The live build still has only Hindi. No Sarvam calls, no new dependencies. `npm test` now has 141 tests.
 
-### Step 10, part C: Text fixes, Beta label and voices (waiting for the user's test)
+### Step 10, part C: Text fixes, Beta label and voices (done on the branch, not live yet)
 - The user's fixes to Hinglish, Gujarati and Marathi lines are in. Gujarati now says `કરિયાણા` for the shop, also in the key terms.
 - New status `beta`, between `draft` and `ready`. It is on the live site and works fully, with a small "Beta" label beside its name in the language list. It means no fluent speaker has checked it, only that its text was reviewed line by line against the Hindi.
-- Gujarati and Marathi will be `beta`, English and Hinglish `ready`. All four stay `draft` until the user says so. Never write that a native speaker checked a beta language.
+- Statuses are set, as the user asked: English and Hinglish `ready`, Gujarati and Marathi `beta`. Never write that a native speaker checked a beta language.
 - On small phones, the amount on the "check" screen is a little smaller when the shop's name is long, so the longer Hinglish help answer fits.
 - Tried in a throwaway live build with those final statuses: all five languages open, and only Gujarati and Marathi show "Beta". The changed languages' screens and help answers fit at 360x640 and 412x800. `npm test` now has 142 tests.
 - 8 voice samples of the "check name and amount" line, two for each language, at pace 0.9: 8 calls, 884 characters, about ₹1.77. They are in `/local/voice-samples/`, with the exact requests in `requests.json`. A chosen sample can be reused as the real line, so it need not be made again.
@@ -192,12 +192,13 @@ Read this first. Update it after each step.
 - The full path was run from start to finish in headless Chrome in all four: first test with three mistakes and the PIN given to the scam, both lessons with mistakes, second test all right, results. Mistakes, next steps, results and the helper's table were right. Also the reminder, no internet, the mic permission line and the three mic steps. Help used pretend replies, so no Sarvam calls.
 - Real help was tried with 12 questions spoken by Sarvam voices the app does not use, three in each new language: 36 calls, under ₹2. "I really lost my money from the bank" gave `lost-money` in all four (0.91 to 0.94), and "will this take my bank's money" gave `real-money` (0.82 to 0.90). "I don't understand, what should I do next?" gave "not understood" in all four: `press-now` and `this-screen` were too close.
 - Fixed in `prismGuide.ts` and the `press-now` examples of all five languages, Hindi too: not understanding what to do now counts as `press-now`. Asked again in all five: `press-now` 0.56 (Hinglish, the lowest) to 0.73, and `lost-money` still 0.91 to 0.95. 22 calls, under ₹1. `this-screen` and the other questions were not asked again after the change. Not tried with a person speaking.
+- Last check on a throwaway live build with the real statuses and audio: the full path in all five languages, no problems, and "Beta" only on Gujarati and Marathi. `/dev/results` is not in it.
 
 ### README for judges
-- `README.md` is rewritten and up to date till step 9 (new look). It covers only what is on `main`: Hindi, two lessons, two tests and results.
+- `README.md` is up to date with the `languages` branch: five languages, Beta, the voice commands and the folder guide. The live site gets it all at the same time, when the branch is merged and pushed.
 - Update it when a language goes live, when lesson 3 is added, or when a Sarvam model, a help limit or the setup changes.
-- The four pictures in `docs/screenshots/` are from the step 9 look, at 360x640. The results picture uses made-up results. Retake them if the look changes.
-- Before this branch goes to `main`, check the README again: the voice commands, the folder guide and the languages.
+- The pictures in `docs/screenshots/` are at 360x640. The welcome picture was retaken with the language button; the other three are from step 9 and still right. The results picture uses made-up results. Retake them if the look changes.
+- `main` still has the older, Hindi-only README until the merge.
 
 ## Known limits
 
@@ -215,7 +216,7 @@ Read this first. Update it after each step.
 
 ## Next
 
-- Part C: the user tests each language, listens to the lines Saaras heard differently, and decides if any is remade. Going live needs: the final statuses (English and Hinglish `ready`, Gujarati and Marathi `beta`), the README (languages, voice commands with `--lang`, folder guide), then merge and push, each only when the user says so.
+- The user listens to a few English and Hinglish files and to `public/audio/gu/help.no-mic.mp3`, then says when to merge `languages` into `main` and push. After that: a check on a real phone, on the live site, with the mic.
 - Later, likely lesson 3, "pay by QR". Wait for the user to say go. It must be added to the path in `progress.ts`.
 
 ## Not started

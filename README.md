@@ -1,13 +1,15 @@
 # UPI Paathshala
 
-**A safe place for elders and first-time users in India to practise UPI payments with pretend money, guided by a Hindi voice.**
+**A safe place for elders and first-time users in India to practise UPI payments with pretend money, guided by a voice in their own language.**
 
 Try it on your phone: **https://upi-paathshala.vercel.app**
 
 Built for the Sarvam AI hackathon. It is a learning tool, not a payment app.
 
+**Languages:** Hindi, English, Hinglish, Gujarati (Beta) and Marathi (Beta). Every screen, voice line and help answer is in the chosen language.
+
 <p align="center">
-  <img src="docs/screenshots/welcome.png" width="24%" alt="Welcome screen: a teacher, two lesson buttons and one large start button">
+  <img src="docs/screenshots/welcome.png" width="24%" alt="Welcome screen: a language button, a teacher, two lesson buttons and one large start button">
   <img src="docs/screenshots/choose-person.png" width="24%" alt="Choosing who to pay from three names, two of them similar">
   <img src="docs/screenshots/scam-message.png" width="24%" alt="A pretend scam message about winning 2,000 rupees, with buttons to open the link or close the message">
   <img src="docs/screenshots/results.png" width="24%" alt="Results screen listing what improved, with a safety reminder">
@@ -26,13 +28,13 @@ Many elders and first-time users are afraid of paying the wrong person or being 
 4. **A new test alone:** a different shop, amount and scam.
 5. **Results:** what got better, and what to remember.
 
-A Hindi voice guides the lessons, and a help button answers spoken questions.
+A voice guides the lessons, and a help button answers spoken questions, both in the learner's language.
 
 ## How it uses Sarvam
 
 | Product | Exact model | Job |
 | --- | --- | --- |
-| Bulbul | `bulbul:v4-flash` | Speaks our Hindi lines, each made once and saved |
+| Bulbul | `bulbul:v4-flash` | Speaks our lines in all five languages, each made once and saved |
 | Saaras | `saaras:v4` | Turns a spoken question into text |
 | Prism | `sarvam-prism` | Picks which question was asked, from our fixed list |
 
@@ -46,6 +48,12 @@ flowchart LR
     D --> E[Our checked<br/>answer]
     E --> F[Saved audio]
 ```
+
+## Languages
+
+- Hindi is the default. The language button on the home page changes it, and so does a link such as `/?lang=gu`.
+- All the words of a language are in one file in `src/languages/`.
+- **Beta** means no fluent speaker has checked the language yet. We reviewed its text line by line against the Hindi. We also ran each Beta recording through Saaras, to check that no number, "PIN" or "not" was lost.
 
 ## Safety choices
 
@@ -65,9 +73,10 @@ Next.js 16, React 19, TypeScript and Tailwind CSS 4, on Vercel. Upstash Redis co
 | --- | --- |
 | `src/app/` | Pages and the help API |
 | `src/components/` | Shared screen parts and drawings |
-| `src/lessons/` | Lesson and test rules, Hindi lines, results |
+| `src/languages/` | Every word and voice setting, one file per language |
+| `src/lessons/` | Lesson and test rules, results |
 | `src/server/help/` | Sarvam calls and usage limits |
-| `public/audio/` | Saved voice lines |
+| `public/audio/` | Saved voice lines, one folder per language |
 | `scripts/`, `tests/` | Voice script, automatic tests |
 
 ## Run it
@@ -94,13 +103,15 @@ Everything except help works without a key.
 The voice script makes audio only for lines that are new or changed:
 
 ```bash
-npm run voice                     # lists them, makes no calls
-npm run voice -- --max-calls 5    # makes them, 5 calls at most
+npm run voice                               # lists them, makes no calls
+npm run voice -- --lang hi --max-calls 5    # makes them for one language, 5 calls at most
 ```
 
 ## Known limits
 
-- Hindi only, with two lessons.
+- Two lessons only.
+- Gujarati and Marathi are in Beta: some words may sound unnatural.
+- Help in the four newer languages was tried only with computer voices, not yet with people.
 - Help knows a fixed list of questions, and can miss one that is worded differently.
 - People on the same network may share one help limit.
 - Tested by hand on a phone, but not yet on an iPhone or with a screen reader.
@@ -108,5 +119,5 @@ npm run voice -- --max-calls 5    # makes them, 5 calls at most
 
 ## What is next
 
-- More Indian languages. Any language not yet checked by a fluent speaker will be labelled Beta.
+- Fluent speakers to check Gujarati and Marathi, then more Indian languages. Any language not yet checked is labelled Beta.
 - A QR payment lesson.

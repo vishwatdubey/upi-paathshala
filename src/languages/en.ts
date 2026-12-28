@@ -3,7 +3,7 @@ import type { Language } from "./types";
 /** Simple spoken English for elders. No short forms such as "don't": they are harder to follow. */
 export const en: Language = {
   name: "English",
-  status: "draft",
+  status: "ready",
   htmlLang: "en-IN",
   font: "mukta",
 

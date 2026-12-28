@@ -7,7 +7,7 @@ import type { Language } from "./types";
  */
 export const hinglish: Language = {
   name: "Hinglish",
-  status: "draft",
+  status: "ready",
   htmlLang: "hi-Latn",
   font: "mukta",
 
